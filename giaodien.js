@@ -1,4 +1,4 @@
-/* ===== GIAO DIỆN: Phật giáo (vàng) =====
+/* ===== GIAO DIỆN: Phật giáo (vàng) – tiếng mõ gõ đều đến khi bấm làm bài =====
    Cách dùng: tải file này lên GitHub (trang ngoài cùng của kho), giữ tên giaodien.js.
    Muốn đổi giao diện khác: tải file giaodien.js của giao diện đó lên để ghi đè. */
 (function () {
@@ -212,4 +212,112 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", themPhat);
   else themPhat();
+})();
+
+/* ===== Tiếng gõ mõ: gõ đều liên tục ở trang chủ cho đến khi bấm vào làm bài ===== */
+(function () {
+  var KHOA_TAT = "vstep-mo-tat";
+  var NHIP = 700;             // khoảng cách giữa 2 tiếng mõ (mili giây)
+  function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ghi(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null, hen = null, daTuongTac = false;
+
+  // Một tiếng "cốc" của mõ gỗ
+  function goMotTieng(c, t, manh) {
+    var ra = c.createGain(); ra.gain.value = 0.6; ra.connect(c.destination);
+    [[560, 1, 0.22], [1270, 0.35, 0.09], [2150, 0.12, 0.05]].forEach(function (p) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(p[0] * 1.04, t);
+      o.frequency.exponentialRampToValueAtTime(p[0], t + 0.03);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(p[1] * manh, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+      o.connect(g); g.connect(ra);
+      o.start(t); o.stop(t + p[2] + 0.02);
+    });
+    var n = Math.floor(c.sampleRate * 0.02), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    var src = c.createBufferSource(), bp = c.createBiquadFilter(), gn = c.createGain();
+    src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 2.5;
+    gn.gain.value = 0.5 * manh;
+    src.connect(bp); bp.connect(gn); gn.connect(ra);
+    src.start(t);
+  }
+
+  function batGo() {
+    if (!AC || hen || doc(KHOA_TAT) === "1" || document.hidden) return;
+    try {
+      ctx = ctx || new AC();
+      var chay = function () {
+        if (hen || ctx.state !== "running") return;
+        var go = function () { goMotTieng(ctx, ctx.currentTime + 0.02, 0.85 + Math.random() * 0.1); };
+        go();
+        hen = setInterval(go, NHIP);
+      };
+      if (ctx.state === "suspended") ctx.resume().then(chay); else chay();
+    } catch (e) {}
+  }
+  function dungGo() { if (hen) { clearInterval(hen); hen = null; } }
+  window.vstepDungMo = dungGo;
+
+  // Bắt đầu ở lần chạm/bấm/gõ phím đầu tiên (trình duyệt chặn tự phát âm thanh)
+  function choTuongTac() {
+    var lan = function (e) {
+      var t = e && e.target;
+      if (t && t.closest && (t.closest(".nut-mo") || t.closest(".ds-bai a"))) return;
+      daTuongTac = true;
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.removeEventListener(ev, lan, true); });
+      batGo();
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, lan, true); });
+  }
+
+  // Bấm vào một bài để làm: dừng tiếng mõ
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(".ds-bai a")) dungGo();
+  }, true);
+
+  // Chuyển sang tab khác thì tạm dừng, quay lại thì gõ tiếp
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) dungGo(); else if (daTuongTac) batGo();
+  });
+  window.addEventListener("pagehide", dungGo);
+
+  // Nút bật/tắt tiếng mõ
+  function nutAmThanh() {
+    var st = document.createElement("style");
+    st.textContent = ".nut-mo{position:fixed;left:16px;bottom:80px;z-index:40;width:44px;height:44px;border-radius:50%;" +
+      "border:1px solid #ead39a;background:rgba(255,248,228,.95);box-shadow:0 3px 10px rgba(154,107,15,.25);cursor:pointer;" +
+      "display:grid;place-items:center;padding:0}.nut-mo svg{width:28px;height:28px}.nut-mo.tat{opacity:.55}" +
+      ".nut-mo.tat::after{content:'';position:absolute;width:30px;height:2.5px;background:#9b2c2c;transform:rotate(-40deg);border-radius:2px}";
+    document.head.appendChild(st);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "nut-mo";
+    var capNhat = function () {
+      var tat = doc(KHOA_TAT) === "1";
+      b.classList.toggle("tat", tat);
+      b.setAttribute("aria-label", tat ? "Turn wooden fish sound on" : "Turn wooden fish sound off");
+      b.title = tat ? "Sound off" : "Sound on";
+    };
+    b.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="18" cy="24" rx="14" ry="11" fill="#b5651d"/>' +
+      '<path d="M8,24 Q18,30 28,24" stroke="#6b3f12" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="13" cy="19" rx="4" ry="2.4" fill="#e09a52" opacity=".7"/>' +
+      '<path d="M28,8 L36,16" stroke="#8a5530" stroke-width="2.6" stroke-linecap="round"/><circle cx="27" cy="7" r="3.6" fill="#c8911f"/></svg>';
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var tat = doc(KHOA_TAT) === "1";
+      ghi(KHOA_TAT, tat ? "0" : "1");
+      capNhat();
+      if (tat) { daTuongTac = true; batGo(); } else dungGo();
+    });
+    capNhat();
+    document.body.appendChild(b);
+  }
+
+  function batDau() { nutAmThanh(); batGo(); choTuongTac(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", batDau);
+  else batDau();
 })();
