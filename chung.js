@@ -99,7 +99,7 @@ function hienSoNgay(oSo, khoa) {
 }
 
 function dinhDangSo(n) {
-  return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("vi-VN");
+  return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US");
 }
 
 /* ---------- Bộ nhớ tạm an toàn ---------- */

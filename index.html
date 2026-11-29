@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VSTEP – Tan.ed</title>
 <link rel="stylesheet" href="kieu.css">
 <link rel="icon" href="logo.png">
+<link rel="stylesheet" href="noel.css">
 </head>
 <body>
 <header class="dau">
@@ -19,23 +20,24 @@
 </header>
 
 <main class="khung">
-  <section class="thong-ke" aria-label="Thống kê">
-    <div class="o-so"><b id="soTruyCap">…</b><span>Lượt truy cập</span></div>
-    <div class="o-so"><b id="soLamBai">…</b><span>Lượt làm bài</span></div>
-    <div class="o-so"><b id="soBai">…</b><span>Bài tập</span></div>
+  <section class="thong-ke" aria-label="Statistics">
+    <div class="o-so"><b id="soTruyCap">…</b><span>Visits</span></div>
+    <div class="o-so"><b id="soLamBai">…</b><span>Attempts</span></div>
+    <div class="o-so"><b id="soBai">…</b><span>Exercises</span></div>
   </section>
 
-  <p class="luu-y"><b>Người phụ trách nội dung:</b> <a href="https://www.facebook.com/1x3bkmrr/" target="_blank" rel="noopener">Trang Facebook</a><br>
-  <b>Cộng đồng trên Zalo:</b> <a href="https://zalo.me/g/evls8y06p64xpntnjiop" target="_blank" rel="noopener">Tham gia nhóm Zalo</a></p>
+  <p class="luu-y"><b>Content by:</b> <a href="https://www.facebook.com/1x3bkmrr/" target="_blank" rel="noopener">Facebook page</a><br>
+  <b>Zalo community:</b> <a href="https://zalo.me/g/evls8y06p64xpntnjiop" target="_blank" rel="noopener">Join our Zalo group</a></p>
 
-  <input id="oTim" class="tim" type="search" placeholder="Tìm bài…" aria-label="Tìm bài">
+  <input id="oTim" class="tim" type="search" placeholder="Search exercises…" aria-label="Search exercises">
   <ul id="dsBai" class="ds-bai"></ul>
-  <p id="thongBao" class="thong-bao">Đang tải danh sách bài…</p>
+  <p id="thongBao" class="thong-bao">Loading exercises…</p>
 </main>
 
 <footer>VSTEP</footer>
 
 <script src="chung.js"></script>
+<script src="noel.js"></script>
 <script>
 (function () {
   var CAP_NHAT_SAU = 5 * 60 * 1000;   // tự cập nhật số mỗi 5 phút
@@ -64,7 +66,7 @@
     ds = ds.slice().sort(function (a, b) { return a.file.localeCompare(b.file, "vi", { numeric: true }); });
     document.getElementById("soBai").textContent = ds.length;
     ul.innerHTML = "";
-    if (!ds.length) { tb.style.display = ""; tb.textContent = "Chưa có bài tập nào."; return; }
+    if (!ds.length) { tb.style.display = ""; tb.textContent = "No exercises yet."; return; }
     tb.style.display = "none";
 
     ds.forEach(function (muc, i) {
@@ -75,8 +77,8 @@
       a.href = "lam-bai.html?bai=" + encodeURIComponent(muc.file);
       a.innerHTML =
         '<span class="so-tt">' + (i + 1) + '</span>' +
-        '<span class="ten-bai"><strong></strong><small>Đã làm: <span class="dl">…</span> lượt</small></span>' +
-        '<span class="nut-lam">Làm bài</span>';
+        '<span class="ten-bai"><strong></strong><small>Attempts: <span class="dl">…</span></small></span>' +
+        '<span class="nut-lam">Start</span>';
       a.querySelector("strong").textContent = muc.title || tenTuFile(muc.file);
       hienSoNgay(a.querySelector(".dl"), li.dataset.khoa);
       li.appendChild(a);

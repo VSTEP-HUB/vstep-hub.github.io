@@ -1,0 +1,188 @@
+/* ===== Giao diện Noel "núi tuyết" – xoá 2 dòng noel trong index.html để tắt ===== */
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+
+:root {
+  color-scheme: light;
+  --nen: #dbe8f1;
+  --the: rgba(255, 255, 255, .82);
+  --chu: #1f3b52;
+  --phu: #557086;
+  --vien: rgba(255, 255, 255, .95);
+  --chinh: #d7262f;
+  --chinh-nhat: rgba(255, 255, 255, .55);
+  --xanh: #2f8f5b;
+  --do: #d7262f;
+}
+
+body {
+  background: linear-gradient(180deg, #a9c3d6 0%, #cddfeb 45%, #eef4f8 100%) fixed;
+  color: var(--chu);
+}
+
+/* --- Phong cảnh núi tuyết phía sau --- */
+.noel-canh {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+.noel-canh svg { width: 100%; height: 100%; display: block; }
+
+/* --- Khung giữa dạng kính mờ --- */
+header.dau, main.khung { position: relative; z-index: 2; }
+header.dau {
+  background: rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, .7);
+}
+header.dau h1 { color: #1f3b52; }
+header.dau p { color: #3f5f78; }
+
+main.khung {
+  background: rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  border-left: 1px solid rgba(255, 255, 255, .5);
+  border-right: 1px solid rgba(255, 255, 255, .5);
+  padding-top: 4px;
+  padding-bottom: 110px;
+}
+
+.chuc-mung-khung {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin: 16px 0 2px;
+}
+.trang-tri { display: block; flex: none; }
+.trang-tri svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(31, 59, 82, .2)); }
+.tat { width: 52px; align-self: flex-start; }
+.chuong-doi { width: 62px; align-self: flex-start; }
+.chuong-doi.lat svg { transform: scaleX(-1); }
+.cau-tuyet { width: 58px; }
+.lac { transform-origin: 50% 0; animation: lac-lu 3.2s ease-in-out infinite; }
+.chuong-doi.lac { animation-delay: -1.2s; }
+@keyframes lac-lu { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+.chuc-mung-bang {
+  position: relative; width: 420px; max-width: 100%; height: 80px;
+  display: grid; place-items: center; flex: 0 1 auto;
+}
+.chuc-mung-bang svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(125, 18, 25, .3));
+}
+.chuc-mung {
+  position: relative; margin: 0 0 8px;
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-size: 44px; line-height: 1; color: #fff;
+  text-shadow: 0 2px 4px rgba(90, 0, 10, .35);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .chuong-doi { display: none; }
+}
+@media (max-width: 520px) {
+  .chuc-mung-khung { gap: 6px; }
+  .tat { width: 36px; }
+  .cau-tuyet { width: 40px; }
+  .chuc-mung-bang { height: 60px; }
+  .chuc-mung { font-size: 30px; margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .lac { animation: none; } }
+
+.o-so { background: rgba(255, 255, 255, .85); border-color: #fff; box-shadow: 0 4px 14px rgba(31, 59, 82, .08); }
+.o-so b { color: var(--do); }
+.o-so span { color: var(--phu); }
+
+.luu-y { background: rgba(255, 255, 255, .6); border: 1px solid #fff; color: var(--chu); }
+.luu-y a { color: var(--do); }
+
+.tim { background: rgba(255, 255, 255, .85); border-color: #fff; color: var(--chu); }
+.tim:focus { outline: 2px solid var(--do); outline-offset: 1px; }
+
+.ds-bai a { background: var(--the); border-color: #fff; box-shadow: 0 3px 12px rgba(31, 59, 82, .07); }
+.ds-bai a:hover { border-color: var(--do); }
+.so-tt { background: #e9f1f7; color: #1f3b52; }
+.nut-lam {
+  background: var(--do); color: #fff; border-radius: 999px;
+  padding: 7px 16px; box-shadow: 0 3px 8px rgba(215, 38, 47, .35);
+}
+
+footer { color: #3f5f78; position: relative; z-index: 3; }
+
+/* --- Ông già Noel trên đầu trang --- */
+.noel-xe {
+  margin-left: auto;
+  width: 420px; max-width: 56%;
+  flex: none;
+  animation: noel-bay 4s ease-in-out infinite;
+}
+.noel-xe svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(31, 59, 82, .25)); }
+@keyframes noel-bay {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* --- Cây thông (trái) và người tuyết (phải) --- */
+.noel-ben {
+  position: fixed; bottom: 34px; width: 170px;
+  z-index: 2; pointer-events: none;
+}
+.noel-ben svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(31, 59, 82, .2)); }
+.noel-trai { left: calc(50% - 430px - 200px); }
+.noel-phai { right: calc(50% - 430px - 200px); width: 150px; }
+
+.noel-cuoi { display: none; }
+@media (max-width: 1260px) {
+  .noel-ben { display: none; }
+  .noel-cuoi {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 28px; margin: 0 0 8px;
+  }
+  .noel-cuoi svg { width: 90px; height: auto; }
+  main.khung { padding-bottom: 70px; }
+}
+@media (max-width: 520px) {
+  .noel-xe { width: 165px; max-width: 46%; }
+}
+
+/* --- Đống tuyết dưới chân trang --- */
+.noel-tuyet-day {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 96px;
+  z-index: 1; pointer-events: none;
+}
+.noel-tuyet-day svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 1260px) { .noel-tuyet-day { height: 64px; } }
+
+/* --- Tuyết rơi --- */
+.tuyet {
+  position: fixed; top: -12px; z-index: 30;
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, .9);
+  pointer-events: none;
+  animation-name: tuyet-roi; animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.tuyet.mo { filter: blur(2px); }
+@keyframes tuyet-roi {
+  0%   { transform: translate(0, -10px); }
+  50%  { transform: translate(18px, 52vh); }
+  100% { transform: translate(-6px, 106vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuyet, .noel-xe { animation: none; }
+  .tuyet { display: none; }
+}
+
+/* --- Vòng hoa và chuông quanh logo --- */
+.noel-vong {
+  position: relative; width: 84px; height: 94px; flex: none;
+  display: grid; place-items: start center;
+  margin: -6px -6px -14px -10px;
+}
+.noel-vong svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.noel-vong .logo { position: relative; z-index: 1; margin-top: 19px; box-shadow: 0 2px 6px rgba(31,59,82,.25); }
+.noel-chuong { transform-origin: 50px 86px; animation: chuong-lac 2.6s ease-in-out infinite; }
+@keyframes chuong-lac { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+.noel-trai { left: calc(50% - 430px - 200px); }
+@media (prefers-reduced-motion: reduce) { .noel-chuong { animation: none; } }
+
+
+/* --- Tên bài màu đỏ --- */
+.ten-bai strong { color: var(--do); }
