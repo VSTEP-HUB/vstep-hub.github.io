@@ -15,7 +15,13 @@
   padding: 6px 12px; font-size: 14px; font-weight: 600; white-space: nowrap;
 }
 .khoi-nav a:hover { border-color: var(--chinh); }
-.khoi-nav b { color: var(--chinh); margin-left: 4px; }
+.khoi-nav b { color: var(--chinh); margin-left: 2px; }
+.khoi-nav a { display: inline-flex; align-items: center; gap: 6px; }
+.bt-nho { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--chinh); font-style: normal; }
+.khoi-nav svg, .khoi-dau .bieu-tuong svg {
+  width: 100%; height: 100%; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 .khoi { margin: 0 0 26px; scroll-margin-top: 12px; }
 .khoi-dau {
   display: flex; align-items: center; gap: 12px;
@@ -28,7 +34,7 @@
   width: 36px; height: 36px; border-radius: 50%; flex: none;
   background: var(--khoi-nut, rgba(255,255,255,.22));
   border: 1px solid var(--khoi-vien, transparent);
-  display: grid; place-items: center; font-size: 19px;
+  display: grid; place-items: center; padding: 8px; color: inherit;
 }
 .khoi-dau h2 { margin: 0; font-size: 18px; flex: 1; min-width: 0; color: inherit; }
 .khoi-dau .dem-khoi {
@@ -115,13 +121,13 @@
   //    Bài được xếp vào khối dựa vào chữ trong tên bài (thẻ <title>) hoặc tên file:
   //    FULL TEST / 4 SKILLS -> 4 Skills Test; LISTENING; READING; SPEAKING; WRITING.
   var KHOI = [
-    { id: "4-skills",  ten: "VSTEP 4 Skills Test", icon: "📝", mau: /(^|-)full(-|$)|4-?skills?|four-skills?|mock-test/ },
-    { id: "listening", ten: "VSTEP Listening",     icon: "🎧", mau: /listening/ },
-    { id: "reading",   ten: "VSTEP Reading",       icon: "📖", mau: /reading/ },
-    { id: "speaking",  ten: "VSTEP Speaking",      icon: "🗣️", mau: /speaking/ },
-    { id: "writing",   ten: "VSTEP Writing",       icon: "✍️", mau: /writing/ }
+    { id: "4-skills",  ten: "VSTEP 4 Skills Test", icon: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>', mau: /(^|-)full(-|$)|4-?skills?|four-skills?|mock-test/ },
+    { id: "listening", ten: "VSTEP Listening",     icon: '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>', mau: /listening/ },
+    { id: "reading",   ten: "VSTEP Reading",       icon: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v14"/></svg>', mau: /reading/ },
+    { id: "speaking",  ten: "VSTEP Speaking",      icon: '<svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/></svg>', mau: /speaking/ },
+    { id: "writing",   ten: "VSTEP Writing",       icon: '<svg viewBox="0 0 24 24"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg>', mau: /writing/ }
   ];
-  var KHOI_KHAC = { id: "khac", ten: "More exercises", icon: "📚" };
+  var KHOI_KHAC = { id: "khac", ten: "More exercises", icon: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>' };
   var khung = document.getElementById("dsKhoi");
   var nav = document.getElementById("khoiNav");
 
@@ -157,8 +163,8 @@
 
       var lien = document.createElement("a");
       lien.href = "#khoi-" + k.id;
-      lien.innerHTML = '<span></span><b>' + bai.length + '</b>';
-      lien.querySelector("span").textContent = k.icon + " " + k.ten.replace(/^VSTEP /, "");
+      lien.innerHTML = '<i class="bt-nho" aria-hidden="true">' + k.icon + '</i><span></span><b>' + bai.length + '</b>';
+      lien.querySelector("span").textContent = k.ten.replace(/^VSTEP /, "");
       nav.appendChild(lien);
 
       if (!bai.length) {
