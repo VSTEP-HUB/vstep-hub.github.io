@@ -125,10 +125,16 @@
   var khung = document.getElementById("dsKhoi");
   var nav = document.getElementById("khoiNav");
 
+  // Xếp bài vào khối: xét TÊN BÀI trước, chỉ khi tên bài không có chữ nào khớp mới xét tên file.
+  // Trong mỗi lần xét, chữ của kỹ năng (Listening/Reading/Speaking/Writing) được ưu tiên hơn chữ FULL/4 SKILLS.
+  function timKhoi(chu) {
+    if (!chu) return null;
+    for (var i = 1; i < KHOI.length; i++) if (KHOI[i].mau.test(chu)) return KHOI[i].id;
+    if (KHOI[0].mau.test(chu)) return KHOI[0].id;
+    return null;
+  }
   function xepKhoi(muc) {
-    var chu = vietTat((muc.title || "") + " " + muc.file);
-    for (var i = 0; i < KHOI.length; i++) if (KHOI[i].mau.test(chu)) return KHOI[i].id;
-    return KHOI_KHAC.id;
+    return timKhoi(vietTat(muc.title || "")) || timKhoi(vietTat(muc.file)) || KHOI_KHAC.id;
   }
 
   function veDanhSach(ds) {
