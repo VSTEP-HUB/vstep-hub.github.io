@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Tính điểm VSTEP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an exam score calculator for students
+   IDEA the VSTEP result slip: four skill boxes, one average, one level
+   PICTURE the live result panel: skill bars, the average pinned on a B1/B2/C1 scale
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 leading, level colours green/blue/red from the official badge
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: 2x2 skill cards left, sticky result panel right; phone: result bar sticky at bottom, cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5a6168,#9aa6ab);--rule:light-dark(#d9dde0,#26333a);--panel:light-dark(#f4f7f7,#131e21);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#d8eaeb,#173236);--b0:light-dark(#8a9196,#7d878c);--b1:light-dark(#1b7a43,#4cc282);--b2:light-dark(#1f5fd1,#76a5f5);--b3:light-dark(#c22636,#f08591);--warn:light-dark(#a8670c,#e3a54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+h3{font-size:22px}
+header.band{border-bottom:3px solid var(--teal);padding-bottom:18px}
+.lede{color:var(--mute);max-width:68ch;margin:10px 0 0}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.who label{font-weight:600;font-size:14px}
+input[type=text],input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px}
+input[type=text]{width:min(320px,100%)}
+input[type=number]{width:6.5em;font-variant-numeric:tabular-nums}
+input:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.skills{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ch small{color:var(--mute);font-size:13px}
+.ch .sc{text-align:right}
+.ch .sc .tag{display:block;margin-top:6px}
+.ch b{font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
+.field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.field label{font-weight:600;font-size:14px;flex:1 1 9em}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 20px Inter,sans-serif;cursor:pointer}
+.step button:hover{border-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.info{font-size:14px;color:var(--mute);margin:0}
+.info b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.tag.l0{background:var(--b0)}.tag.l1{background:var(--b1)}.tag.l2{background:var(--b2)}.tag.l3{background:var(--b3)}
+.res{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.res .big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.res .big span{display:block;font-size:14px;color:var(--mute)}
+.res .big b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(56px,9vw,80px);line-height:.95;color:var(--teal);font-variant-numeric:tabular-nums}
+.lvl{text-align:right}
+.lvl strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1}
+.lvl .tag{font-size:15px;padding:4px 10px;margin-top:4px}
+.res .big .tag{color:#fff;display:inline-block}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:4em minmax(0,1fr) 2.4em 4.4em;gap:10px;align-items:center;font-size:14px}
+.trk{height:12px;background:var(--teal2);border-radius:2px;position:relative;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--bg) calc(10% - 1px) 10%)}
+.fil{height:100%;background:var(--teal);border-radius:2px;transition:width .4s}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar .tag{font-size:12px;padding:1px 6px;text-align:center}
+.bar .no{color:var(--mute);text-align:center}
+.scale{position:relative;height:74px;margin-top:4px}
+.scale .sb{position:absolute;left:0;right:0;top:26px;height:14px;display:flex;border-radius:3px;overflow:hidden}
+.scale .sb div{height:100%;border-right:2px solid var(--bg)}
+.scale .nm,.scale .tk{position:absolute;left:0;right:0;font-size:13px}
+.scale .nm{top:4px;font-weight:600}
+.scale .tk{top:44px;color:var(--mute);font-variant-numeric:tabular-nums}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scale .tk span:first-child{transform:none}.scale .tk span:last-child{transform:translateX(-100%)}
+.pin{position:absolute;top:18px;width:3px;height:30px;background:var(--ink);transform:translateX(-50%);transition:left .4s}
+.calc{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px;margin:0}
+.calc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.next{font-size:14px;margin:0;color:var(--warn);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 15px Inter,sans-serif;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.btn:hover{border-color:var(--teal)}
+.demo{background:var(--teal2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.demo button{margin-left:auto}
+.mobilebar{display:none}
+@media(max-width:900px){.res{position:static}.mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));gap:12px;align-items:center;justify-content:space-between;font-size:15px}.mobilebar b{font-size:22px;font-variant-numeric:tabular-nums}body{padding-bottom:70px}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:var(--panel);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+.hist{font-size:14px;border-collapse:collapse;width:100%}
+.hist td,.hist th{white-space:nowrap}
+footer{color:var(--mute);font-size:13px}
+.ve-trang-chu{display:inline-block;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.ve-trang-chu:hover{border-color:var(--teal)}
+</style>
+
+<header class="band"><div class="wrap">
+<a class="ve-trang-chu" href="./">← VSTEP-HUB</a>
+<h1>Tính điểm VSTEP</h1>
+<p class="lede">Nhập số câu đúng phần Nghe, Đọc và điểm phần Viết, Nói. Trang quy đổi từng kỹ năng sang thang 10, tính điểm trung bình 4 kỹ năng và bậc năng lực (B1, B2, C1).</p>
+<div class="who"><label for="name">Họ và tên</label><input type="text" id="name" placeholder="Nhập tên của bạn" autocomplete="name"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="demo" id="demo"><span>Đang hiện một kết quả ví dụ. Hãy nhập điểm của bạn hoặc xoá để bắt đầu.</span><button class="btn" id="clearDemo">Xoá ví dụ</button></div>
+<div class="layout">
+<div class="skills">
+
+ <section class="card" id="cL">
+  <div class="ch"><div><h3>Nghe</h3><small>Listening · 35 câu</small></div><div class="sc"><b id="sL">–</b><span class="tag" id="gL" hidden></span></div></div>
+  <div class="field"><label for="iL">Số câu đúng</label>
+   <div class="step"><button data-t="iL" data-d="-1" aria-label="Bớt một câu">−</button><input type="number" id="iL" min="0" max="35" step="1" inputmode="numeric"><button data-t="iL" data-d="1" aria-label="Thêm một câu">+</button></div></div>
+  <input type="range" id="rL" min="0" max="35" step="1" aria-label="Số câu đúng phần Nghe">
+  <p class="info" id="xL"></p>
+ </section>
+
+ <section class="card" id="cR">
+  <div class="ch"><div><h3>Đọc</h3><small>Reading · 40 câu</small></div><div class="sc"><b id="sR">–</b><span class="tag" id="gR" hidden></span></div></div>
+  <div class="field"><label for="iR">Số câu đúng</label>
+   <div class="step"><button data-t="iR" data-d="-1" aria-label="Bớt một câu">−</button><input type="number" id="iR" min="0" max="40" step="1" inputmode="numeric"><button data-t="iR" data-d="1" aria-label="Thêm một câu">+</button></div></div>
+  <input type="range" id="rR" min="0" max="40" step="1" aria-label="Số câu đúng phần Đọc">
+  <p class="info" id="xR"></p>
+ </section>
+
+ <section class="card" id="cW">
+  <div class="ch"><div><h3>Viết</h3><small>Writing · 2 bài</small></div><div class="sc"><b id="sW">–</b><span class="tag" id="gW" hidden></span></div></div>
+  <div class="field"><label for="iW1">Điểm Task 1</label>
+   <div class="step"><button data-t="iW1" data-d="-0.5" aria-label="Bớt 0,5">−</button><input type="number" id="iW1" min="0" max="10" step="0.5" inputmode="decimal"><button data-t="iW1" data-d="0.5" aria-label="Thêm 0,5">+</button></div></div>
+  <div class="field"><label for="iW2">Điểm Task 2</label>
+   <div class="step"><button data-t="iW2" data-d="-0.5" aria-label="Bớt 0,5">−</button><input type="number" id="iW2" min="0" max="10" step="0.5" inputmode="decimal"><button data-t="iW2" data-d="0.5" aria-label="Thêm 0,5">+</button></div></div>
+  <p class="info" id="xW"></p>
+ </section>
+
+ <section class="card" id="cS">
+  <div class="ch"><div><h3>Nói</h3><small>Speaking · 3 phần</small></div><div class="sc"><b id="sS">–</b><span class="tag" id="gS" hidden></span></div></div>
+  <div class="field"><label for="iS">Điểm Nói (thang 10)</label>
+   <div class="step"><button data-t="iS" data-d="-0.5" aria-label="Bớt 0,5">−</button><input type="number" id="iS" min="0" max="10" step="0.5" inputmode="decimal"><button data-t="iS" data-d="0.5" aria-label="Thêm 0,5">+</button></div></div>
+  <p class="info" id="xS"></p>
+ </section>
+</div>
+
+<aside class="res" aria-live="polite">
+ <div class="big"><div><span>Điểm trung bình 4 kỹ năng</span><b id="avg">–</b></div><div class="lvl"><span style="font-size:14px;color:var(--mute)">Bậc năng lực</span><strong id="lvName">–</strong><span class="tag l0" id="lvTag" hidden></span></div></div>
+ <div class="scale" id="scale"></div>
+ <div class="bars" id="bars"></div>
+ <p class="calc" id="calc"></p>
+ <p class="next" id="next"></p>
+ <div class="btns"><button class="btn primary" id="save">Lưu vào lịch sử</button><button class="btn" id="reset">Nhập lại</button></div>
+ <p class="info" id="saved"></p>
+</aside>
+</div>
+
+<details><summary>Bảng quy đổi điểm Nghe và Đọc</summary>
+<div class="scroll"><table id="tL"></table></div><br>
+<div class="scroll"><table id="tR"></table></div>
+<p class="info">Viết = (Task 1 + Task 2 × 2) ÷ 3. Điểm từng kỹ năng và điểm trung bình được làm tròn: phần lẻ dưới 0,25 làm tròn xuống ,0; từ 0,25 đến dưới 0,75 làm tròn về ,5; từ 0,75 trở lên làm tròn lên. Bậc của từng kỹ năng và của điểm trung bình dùng cùng một thang: dưới 4,0: không cấp chứng chỉ · 4,0–5,5: Bậc 3 (B1) · 6,0–8,0: Bậc 4 (B2) · 8,5–10: Bậc 5 (C1).</p>
+</details>
+<details id="hWrap"><summary>Lịch sử kết quả trên máy này</summary><div class="scroll"><table class="hist" id="hist"></table></div><p class="info">Lịch sử chỉ lưu trên trình duyệt của máy bạn, không gửi đi đâu.</p><button class="btn" id="clearHist">Xoá lịch sử</button></details>
+</div></main>
+
+<div class="mobilebar"><span>Trung bình <b id="mAvg">–</b></span><span id="mLv">Chưa đủ 4 kỹ năng</span></div>
+
+<footer class="band"><div class="wrap">Kết quả dùng để tự ước tính khi luyện thi; điểm và chứng chỉ chính thức do đơn vị tổ chức thi VSTEP công bố.</div></footer>
+
+<script>
+{
+const LT=[[0,0,1],[.5,2,2],[1,3,3],[1.5,4,4],[2,5,6],[2.5,7,7],[3,8,9],[3.5,10,11],[4,12,13],[4.5,14,15],[5,16,17],[5.5,18,19],[6,20,21],[6.5,22,22],[7,23,24],[7.5,25,25],[8,26,27],[8.5,28,29],[9,30,31],[9.5,32,33],[10,34,35]];
+const RT=[[0,0,0],[.5,1,1],[1,2,2],[1.5,3,4],[2,5,6],[2.5,7,8],[3,9,9],[3.5,10,10],[4,11,12],[4.5,13,14],[5,15,16],[5.5,17,18],[6,19,21],[6.5,22,24],[7,25,27],[7.5,28,30],[8,31,32],[8.5,33,34],[9,35,36],[9.5,37,38],[10,39,40]];
+const LV=[[0,4,"Chưa đạt B1","Không cấp chứng chỉ","l0"],[4,6,"B1","Bậc 3","l1"],[6,8.5,"B2","Bậc 4","l2"],[8.5,10.01,"C1","Bậc 5","l3"]];
+const $=id=>document.getElementById(id);
+const fmt=x=>x==null?"–":String(Math.round(x*100)/100).replace(".",",");
+const f1=x=>x==null?"–":x.toFixed(1).replace(".",",");
+const roundV=x=>{const r=Math.round(x*1000)/1000,f=Math.floor(r),d=Math.round((r-f)*1000)/1000;return d<.25?f:d<.75?f+.5:f+1;};
+const lv=s=>LV.find(([a,b])=>s>=a&&s<b);
+const conv=(T,n)=>T.find(([,a,b])=>n>=a&&n<=b);
+const num=(id,min,max)=>{const v=$(id).value.trim();if(v==="")return null;const n=Number(v.replace(",","."));return Number.isFinite(n)?Math.min(max,Math.max(min,n)):null;};
+const range=(a,b)=>a==b?`${a}`:`${a}–${b}`;
+
+function table(T,el,n){el.innerHTML=`<tr><th>Điểm thang 10</th>${T.map(r=>`<th>${f1(r[0])}</th>`).join("")}</tr><tr><td>${n}: số câu đúng</td>${T.map(r=>`<td>${range(r[1],r[2])}</td>`).join("")}</tr>`;}
+table(LT,$("tL"),"Nghe");table(RT,$("tR"),"Đọc");
+
+function nextStep(T,n){const i=T.findIndex(([,a,b])=>n>=a&&n<=b);return T[i+1]?[T[i+1][1]-n,T[i+1][0]]:null;}
+function mcq(k,T,max){
+ const n=num("i"+k,0,max);$("r"+k).value=n??0;
+ if(n==null){$("s"+k).textContent="–";$("x"+k).textContent="Nhập số câu đúng (0–"+max+").";return null;}
+ const r=conv(T,Math.round(n));const nx=nextStep(T,Math.round(n));
+ $("s"+k).textContent=f1(r[0]);
+ $("x"+k).innerHTML=`<b>${Math.round(n)}</b> câu đúng nằm trong khoảng <b>${range(r[1],r[2])}</b> câu → <b>${f1(r[0])}</b> điểm.`+(nx?` Thêm <b>${nx[0]}</b> câu để được <b>${f1(nx[1])}</b>.`:"");
+ return r[0];
+}
+function compute(){
+ const L=mcq("L",LT,35),R=mcq("R",RT,40);
+ const w1=num("iW1",0,10),w2=num("iW2",0,10);let W=null;
+ if(w1!=null&&w2!=null){const raw=(w1+2*w2)/3;W=roundV(raw);$("xW").innerHTML=`(${fmt(w1)} + ${fmt(w2)} × 2) ÷ 3 = <b>${fmt(raw)}</b> → làm tròn <b>${f1(W)}</b>.`;}
+ else $("xW").textContent="Nhập điểm cả hai Task (0–10). Task 2 tính hệ số 2.";
+ $("sW").textContent=f1(W);
+ const s=num("iS",0,10);const S=s==null?null:roundV(s);
+ $("sS").textContent=f1(S);
+ $("xS").innerHTML=s==null?"Nhập điểm Nói giám khảo chấm, thang 10.":(S!==s?`${fmt(s)} → làm tròn <b>${f1(S)}</b>.`:"Chấm theo phát âm, từ vựng, ngữ pháp, độ trôi chảy và mạch lạc.");
+ const sk=[["Nghe",L,"L"],["Đọc",R,"R"],["Viết",W,"W"],["Nói",S,"S"]];
+ sk.forEach(([,v,k])=>{const t=$("g"+k);if(v==null){t.hidden=true;return;}const l=lv(v);t.hidden=false;t.className="tag "+l[4];t.textContent=l[4]=="l0"?"Chưa đạt B1":`${l[3]} · ${l[2]}`;});
+ $("bars").innerHTML=sk.map(([n,v])=>{const l=v==null?null:lv(v);return `<div class="bar"><span>${n}</span><div class="trk"><div class="fil" style="width:${(v??0)*10}%"></div></div><span class="v">${f1(v)}</span>${l?`<span class="tag ${l[4]}">${l[4]=="l0"?"Dưới B1":l[2]}</span>`:`<span class="no">–</span>`}</div>`;}).join("");
+ const done=sk.filter(([,v])=>v!=null);
+ let avg=null,raw=null;
+ if(done.length==4){raw=sk.reduce((a,[,v])=>a+v,0)/4;avg=roundV(raw);}
+ $("avg").textContent=f1(avg);$("mAvg").textContent=f1(avg);
+ const tag=$("lvTag");
+ if(avg==null){$("lvName").textContent="–";tag.hidden=true;$("calc").textContent=`Đã nhập ${done.length}/4 kỹ năng. Cần đủ 4 kỹ năng để tính điểm trung bình và bậc.`;$("next").textContent="";$("mLv").textContent=`Đã nhập ${done.length}/4 kỹ năng`;}
+ else{
+  const l=lv(avg);$("lvName").textContent=l[2];tag.hidden=false;tag.className="tag "+l[4];tag.textContent=l[3];
+  $("mLv").textContent=`${l[3]} · ${l[2]}`;
+  $("calc").innerHTML=`(${sk.map(([,v])=>f1(v)).join(" + ")}) ÷ 4 = <b>${fmt(raw)}</b> → làm tròn <b>${f1(avg)}</b>.`;
+  const nl=LV[LV.indexOf(l)+1];
+  if(nl){const need=Math.round((4*(nl[0]-.25)-raw*4)*100)/100;$("next").textContent=`Cần thêm tổng cộng ${fmt(need)} điểm ở các kỹ năng để đạt ${nl[3]} (${nl[2]}).`;}
+  else $("next").textContent="";
+ }
+ drawScale(avg);
+ return {L,R,W,S,avg};
+}
+function drawScale(v){
+ const p=x=>Math.min(100,x*10)+"%",col=["var(--b0)","var(--b1)","var(--b2)","var(--b3)"];
+ $("scale").innerHTML=`<div class="nm">${LV.map(([a,b,n],i)=>`<span style="left:${p((a+Math.min(b,10))/2)}">${i?n:"Chưa đạt"}</span>`).join("")}</div><div class="sb">${LV.map(([a,b],i)=>`<div style="width:${(Math.min(b,10)-a)*10}%;background:${col[i]}"></div>`).join("")}</div><div class="tk">${[0,4,6,8.5,10].map(x=>`<span style="left:${p(x)}">${String(x).replace(".",",")}</span>`).join("")}</div>`+(v==null?"":`<div class="pin" style="left:${p(v)}"></div>`);
+}
+
+const IDS=["iL","iR","iW1","iW2","iS"];
+function store(){try{localStorage.setItem("vstep-calc",JSON.stringify({name:$("name").value,v:IDS.map(i=>$(i).value)}));}catch(e){}}
+function setVals(v){IDS.forEach((id,i)=>$(id).value=v[i]??"");}
+let demo=true;
+function endDemo(){if(demo){demo=false;$("demo").hidden=true;}}
+document.querySelectorAll(".step button").forEach(b=>b.onclick=()=>{endDemo();const el=$(b.dataset.t);const d=Number(b.dataset.d);const cur=Number((el.value||"0").replace(",","."));el.value=Math.min(Number(el.max),Math.max(Number(el.min),Math.round((cur+d)*2)/2));compute();store();});
+IDS.forEach(id=>$(id).addEventListener("input",()=>{endDemo();compute();store();}));
+["L","R"].forEach(k=>$("r"+k).addEventListener("input",e=>{endDemo();$("i"+k).value=e.target.value;compute();store();}));
+$("name").addEventListener("input",store);
+$("clearDemo").onclick=()=>{endDemo();setVals([]);compute();store();};
+$("reset").onclick=()=>{endDemo();setVals([]);$("saved").textContent="";compute();store();};
+
+function loadHist(){try{return JSON.parse(localStorage.getItem("vstep-hist")||"[]");}catch(e){return [];}}
+function showHist(){
+ const h=loadHist();$("hWrap").hidden=!h.length;
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ $("hist").innerHTML=`<tr><th>Ngày</th><th>Họ tên</th><th>Nghe</th><th>Đọc</th><th>Viết</th><th>Nói</th><th>TB</th><th>Bậc</th></tr>`+h.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.n||"")}</td>${["L","R","W","S"].map(k=>`<td>${f1(r[k])}${r[k]==null?"":" ("+(lv(r[k])[4]=="l0"?"<B1":lv(r[k])[2])+")"}</td>`).join("")}<td><b>${f1(r.avg)}</b></td><td>${r.avg==null?"–":lv(r.avg)[2]}</td></tr>`).join("");
+}
+$("save").onclick=()=>{
+ const r=compute();if(r.avg==null){$("saved").textContent="Hãy nhập đủ 4 kỹ năng trước khi lưu.";return;}
+ const h=loadHist();const d=new Date();
+ h.push({d:d.toLocaleDateString("vi-VN")+" "+d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),n:$("name").value.trim(),...r});
+ try{localStorage.setItem("vstep-hist",JSON.stringify(h.slice(-50)));$("saved").textContent="Đã lưu vào lịch sử trên máy này.";}catch(e){$("saved").textContent="Trình duyệt này không cho lưu lịch sử.";}
+ showHist();
+};
+$("clearHist").onclick=()=>{try{localStorage.removeItem("vstep-hist");}catch(e){}showHist();};
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem("vstep-calc")||"null");}catch(e){}
+if(saved&&saved.v&&saved.v.some(x=>x!=="")){demo=false;$("demo").hidden=true;$("name").value=saved.name||"";setVals(saved.v);}
+else setVals(["15","15","4","4","5.5"]);
+compute();showHist();
+}
+</script>
+
+</body>
+</html>
