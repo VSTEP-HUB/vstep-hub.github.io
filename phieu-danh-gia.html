@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Phiếu đánh giá VSTEP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's assessment report on the teacher's VSTEP-HUB site
+   IDEA match the VSTEP-HUB "Giới thiệu" page: soft white cards, numbered colour tiles, navy pill nav
+   PICTURE the score card with a B1/B2/C1 scale; tab 1 the four-step feedback loop as numbered tiles
+   COLOUR white ground, navy #1e1b4b, blue #4361ee, tile colours blue/coral/green/violet/amber/sky
+   TYPE Lexend throughout (Vietnamese supported), bold headings
+   LAYOUT header bar with logo and pill tabs; hero; cards in one column up to 1000px, two-up grids that stack on phones */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f8f9fe;--card:#fafbff;--line:#e6e8f4;--ink:#1e1b4b;--text:#2b2d42;--mute:#6b6f8a;--blue:#4361ee;--blue2:#eef1fe;--red:#ef4444;--green:#10b981;--violet:#8b5cf6;--amber:#f59e0b;--sky:#0ea5e9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Lexend,"Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.25;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em}
+h2{font-size:21px}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--soft);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.logo i{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4361ee,#7c3aed);color:#fff;font-style:normal;display:grid;place-items:center;font-size:17px;box-shadow:0 4px 12px rgba(67,97,238,.3)}
+.logo b{color:var(--blue)}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.tabs button{font:500 14.5px Lexend,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{padding-block:36px 8px;display:flex;flex-direction:column;gap:10px}
+.kick{display:inline-flex;align-self:flex-start;background:var(--blue2);color:var(--blue);font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+main{padding-block:24px 60px}
+section.tab{display:flex;flex-direction:column;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:600px){.card{padding:20px 18px}}
+.ch{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.ico svg{width:20px;height:20px}
+.ico.am{background:#fbbf24;color:var(--ink)}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+.item>div{display:flex;flex-direction:column;gap:5px}
+.item h3{font-size:15.5px}
+.item .d{color:var(--mute);font-size:14px}
+.n{width:38px;height:38px;border-radius:10px;color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;background:var(--blue)}
+.c2{background:var(--red)}.c3{background:var(--green)}.c4{background:var(--violet)}.c5{background:var(--amber)}.c6{background:var(--sky)}
+.list{display:flex;flex-direction:column;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.step span{color:var(--mute);font-size:13.5px}
+.dots{list-style:none;margin:0;padding:0}
+.dots li{position:relative;padding:11px 0 11px 24px;border-bottom:1px dashed var(--line)}
+.dots li:last-child{border-bottom:0}
+.dots li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stat span{display:block;font-size:12.5px;color:var(--mute)}
+.stat b{color:var(--ink);font-weight:600}
+.score{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:620px){.score{grid-template-columns:minmax(0,1fr);gap:16px}}
+.big{font-size:76px;line-height:1;font-weight:700;color:var(--blue);letter-spacing:-.03em}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px;margin-top:10px}
+.scale .wb{position:relative}
+.scale .bar{display:flex;gap:3px;height:14px}
+.scale .bar div{border-radius:4px}
+.scale .names{position:relative;height:20px;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:6px}
+.scale .names span{position:absolute;white-space:nowrap}
+.pin{position:absolute;top:-9px;width:4px;height:32px;border-radius:2px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px #fff}
+.scale p{font-size:14px;margin-top:12px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:#f3f5fd;color:var(--mute);font-size:12.5px;font-weight:600}
+.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lo{color:var(--amber);font-weight:700}
+.trk{height:8px;background:var(--blue2);border-radius:4px;width:110px;margin-top:8px}
+.fil{height:8px;background:var(--blue);border-radius:4px}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:6px;padding:0 8px;font-weight:600;font-size:13px}
+.item p b{color:var(--ink)}
+s{color:var(--red);text-decoration-thickness:1.5px}
+.note{font-size:13px;color:var(--mute)}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:6px}
+.sign div div{border-bottom:1.5px solid var(--ink);height:40px}
+.sign span{font-size:12.5px;color:var(--mute)}
+footer{border-top:1px solid var(--line);background:var(--soft);color:var(--mute);font-size:13px;padding-block:20px 28px}
+</style>
+
+<div class="top"><div class="wrap">
+<a class="logo" href="./" title="Về trang chủ VSTEP-HUB"><i>V</i><span>VSTEP<b>-HUB</b></span></a>
+<div class="tabs" role="tablist" aria-label="Các phần của phiếu">
+<button role="tab" id="t-gioi-thieu" aria-controls="gioi-thieu" aria-selected="true">Vì sao cần chấm chi tiết</button>
+<button role="tab" id="t-writing" aria-controls="writing" aria-selected="false">Writing</button>
+<button role="tab" id="t-speaking" aria-controls="speaking" aria-selected="false">Speaking</button>
+</div>
+</div></div>
+
+<div class="wrap hero">
+<span class="kick">VSTEP Full Test 01 · Viết và Nói</span>
+<h1>Phiếu đánh giá VSTEP</h1>
+<div class="meta"><span>Thí sinh: <b>Học viên A</b></span><span>Giám khảo: <b>Lê Minh Tân</b></span><span>Ngày: <b>04/12/2026</b></span></div>
+</div>
+
+<main class="wrap">
+
+<!-- TAB 1 -->
+<section class="tab" id="gioi-thieu" role="tabpanel" aria-labelledby="t-gioi-thieu">
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h2>Vì sao bài Nói và Viết cần được chấm chi tiết</h2></div>
+<p style="font-size:16px">Nghe và Đọc có đáp án, nên tự chấm được. Nói và Viết thì không: chỉ khi giám khảo đối chiếu bài với từng tiêu chí của thang điểm, người học mới biết mình đang ở band nào, vì sao, và cần sửa gì để lên band tiếp theo.</p>
+<div class="grid4">
+<div class="step"><span class="n">01</span><h3>Làm bài</h3><span>Viết hai task, hoặc nói đủ ba phần, trong thời gian thi thật.</span></div>
+<div class="step"><span class="n c2">02</span><h3>Chấm theo tiêu chí</h3><span>Mỗi tiêu chí một band, kèm lý do và dẫn chứng từ bài làm.</span></div>
+<div class="step"><span class="n c3">03</span><h3>Sửa lỗi cụ thể</h3><span>Chỉ ra từng lỗi, cách sửa và loại lỗi để không lặp lại.</span></div>
+<div class="step"><span class="n c4">04</span><h3>Luyện đúng chỗ yếu</h3><span>Dồn thời gian vào tiêu chí kéo điểm xuống, rồi làm bài mới.</span></div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h2>Với bài Viết</h2></div>
+<p>Lỗi nằm trên giấy, nên phiếu có thể chỉ ra từng chữ: chính tả, cấu trúc, từ nối dùng sai nghĩa. Task 2 tính hệ số 2, nên một tiêu chí yếu ở Task 2 ảnh hưởng gấp đôi.</p>
+</div>
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span><h2>Với bài Nói</h2></div>
+<p>Lời nói trôi qua ngay, người nói khó tự nghe lại lỗi phát âm, ngập ngừng hay câu sai. Ghi âm và nhận xét theo từng tiêu chí giúp người học “nghe thấy” chính mình.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico am"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></span><h2>Lợi ích của việc chấm chi tiết</h2></div>
+<div class="list">
+<div class="item"><span class="n">01</span><div><h3>Biết chính xác mình đang ở đâu</h3><p class="d">Điểm Viết gồm 4 tiêu chí, điểm Nói gồm 5. Một con số tổng không cho biết tiêu chí nào mạnh, tiêu chí nào yếu; bảng điểm theo tiêu chí thì có.</p></div></div>
+<div class="item"><span class="n c2">02</span><div><h3>Nhìn thấy lỗi mình không tự thấy</h3><p class="d">Người học thường không nhận ra lỗi của chính mình. Lỗi chỉ được sửa khi người học thấy và chú ý đến nó.</p></div></div>
+<div class="item"><span class="n c3">03</span><div><h3>Biết bước tiếp theo</h3><p class="d">Phản hồi có tác dụng khi trả lời được ba câu: mục tiêu là gì, mình đang ở đâu, cần làm gì tiếp. Ô “Để lên band…” trả lời câu thứ ba.</p></div></div>
+<div class="item"><span class="n c4">04</span><div><h3>Ôn tập đỡ tốn thời gian</h3><p class="d">Biết tiêu chí nào kéo điểm xuống thì luyện đúng chỗ đó, thay vì viết thật nhiều bài mà vẫn lặp lại cùng một lỗi.</p></div></div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="ch"><span class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h2>Ví dụ từ một bài làm</h2></div>
+<p>Ý, bố cục và vốn từ trong bài Viết đã ở mức C1. Nhưng khoảng 10 lỗi chính tả ở Task 2 kéo tiêu chí Vocabulary xuống band 7, và điểm Viết dừng ở 8,0 (B2). Nếu chỉ nhận một con số, em sẽ không biết phần còn thiếu nằm ở việc soát lỗi và phát triển ý, chứ không phải ở vốn từ.</p>
+</div>
+<div class="card">
+<div class="ch"><span class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><h2>Cách đọc phiếu này</h2></div>
+<ul class="dots">
+<li>Xem điểm và bậc ở đầu mỗi tab.</li>
+<li>Đọc nhận xét từng tiêu chí, nhất là các ô “Để lên band…”.</li>
+<li>Viết lại các câu trong bảng Sửa lỗi cho đúng, không nhìn đáp án.</li>
+<li>Làm bài mới và so sánh với phiếu lần này.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- TAB 2 -->
+<section class="tab" id="writing" role="tabpanel" aria-labelledby="t-writing" hidden>
+<div class="stats">
+<div class="stat"><span>Thí sinh</span><b>Học viên A</b></div>
+<div class="stat"><span>Nộp bài</span><b>10:45 · 04/12/2026</b></div>
+<div class="stat"><span>Số từ</span><b>T1: 145 · T2: 251</b></div>
+<div class="stat"><span>Giám khảo</span><b>Lê Minh Tân</b></div>
+</div>
+
+<div class="card score">
+<div><div class="note">Điểm Viết (thang 10)</div><div class="big">8,0</div><span class="pill">Bậc 4 · B2</span></div>
+<div class="scale" data-pin="8"><p>(8,0 + 7,75 × 2) ÷ 3 = 7,83 → làm tròn <b>8,0</b>: mức cao nhất của B2, cách C1 một bậc làm tròn. Ý, bố cục và từ vựng đã ở mức C1; điểm bị kéo xuống chủ yếu do lỗi chính tả, dính chữ và một đoạn bị lặp ở Task 2.</p></div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h2>Bảng điểm theo tiêu chí</h2></div>
+<div class="tbl"><table>
+<tr><th>Task</th><th class="num">Task Fulfilment</th><th class="num">Organization</th><th class="num">Vocabulary</th><th class="num">Grammar</th><th class="num">Điểm Task</th></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Task 1 · Thư (145 từ)</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num" style="font-weight:700;color:var(--ink)">8,0</td></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Task 2 · Bài luận (251 từ)</td><td class="num">8</td><td class="num">8</td><td class="num lo">7</td><td class="num">8</td><td class="num" style="font-weight:700;color:var(--ink)">7,75</td></tr>
+</table></div>
+<p class="note">Bài nộp không kèm đề; Task Fulfilment chấm theo yêu cầu suy ra từ bài: Task 1 là thư trả lời Sarah, bạn vừa đi làm toàn thời gian; Task 2 bàn nguyên nhân và giải pháp cho tắc đường ở thành phố lớn.</p>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h2>Task 1 · Thư</h2></div>
+<div class="list">
+<div class="item"><span class="n">8</span><div><h3>Task Fulfilment</h3><p class="d">Đủ các ý: chúc mừng và trấn an, cách tự quản lý thời gian (lên lịch tối Chủ nhật, xếp sở thích như một cuộc họp), lời khuyên về bữa ăn và tập thể dục. Giọng thân mật, nhất quán.</p><p><span class="tag">Để lên 9</span> Phát triển thêm lời khuyên tập thể dục.</p></div></div>
+<div class="item"><span class="n c2">8</span><div><h3>Organization</h3><p class="d">Bốn đoạn rõ: mở thư, cách của bản thân, lời khuyên, kết thư; liên kết tự nhiên (<i>so, which, Also, instead of</i>).</p><p><span class="tag">Để lên 9</span> Đa dạng hơn phương tiện liên kết.</p></div></div>
+<div class="item"><span class="n c3">8</span><div><h3>Vocabulary</h3><p class="d">Từ và thành ngữ đúng văn phong thân mật: <i>overwhelmed, don’t be too hard on yourself, taking over my whole day, prepping simple meals, catch up</i>.</p><p><span class="tag">Để lên 9</span> Loại bỏ lỗi chính tả và dính chữ (<i>iss, thesse, meetingsby, beforeyour</i>).</p></div></div>
+<div class="item"><span class="n c4">8</span><div><h3>Grammar</h3><p class="d">Câu phức tốt: <i>“which stops work from taking over my whole day”</i>, <i>“so you don’t have to cook when you are exhausted”</i>.</p><p><span class="tag">Để lên 9</span> Sửa <i>“trying go to the gym… or start with”</i> thành <i>try going… or start with</i> cho song song.</p></div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><h2>Task 2 · Bài luận</h2></div>
+<div class="list">
+<div class="item"><span class="n">8</span><div><h3>Task Fulfilment</h3><p class="d">Trả lời đủ nguyên nhân và giải pháp, quan điểm rõ từ đầu đến cuối; giải pháp có ví dụ Singapore và Tokyo.</p><p><span class="tag">Để lên 9</span> Viết khoảng 280–300 từ, mỗi nguyên nhân thêm hệ quả hoặc ví dụ cụ thể.</p></div></div>
+<div class="item"><span class="n c2">8</span><div><h3>Organization</h3><p class="d">Bố cục chuẩn với <i>First, Second, To tackle this problem, For instance, In addition</i>. Hai lỗi: <i>“However, by improving…”</i> dùng sai vì không có ý đối lập; một cụm từ bị lặp làm câu khó đọc.</p><p><span class="tag">Để lên 9</span> Dùng câu chuyển ý và từ quy chiếu (<i>This trend…, Such measures…</i>).</p></div></div>
+<div class="item"><span class="n c5">7</span><div><h3>Vocabulary</h3><p class="d">Vốn từ ở mức band 8–9: <i>rapid urbanization, puts heavy pressure on, commuters, dedicated bus lanes, punctual, well-connected, tackle, inadequate</i>. Nhưng có khoảng 10 lỗi chính tả trong 251 từ; không cản trở hiểu nghĩa nhưng quá dày để coi là thỉnh thoảng.</p><p><span class="tag">Để lên 8</span> Soát chính tả trước khi nộp.</p></div></div>
+<div class="item"><span class="n c4">8</span><div><h3>Grammar</h3><p class="d">Đa dạng cấu trúc phức đúng: mệnh đề quan hệ, cụm phân từ (<i>leaving residents with few practical choices</i>), danh động từ làm chủ ngữ (<i>Allowing people to travel… would…</i>), bị động.</p><p><span class="tag">Để lên 9</span> Soát kỹ câu có đoạn lặp bị vỡ cấu trúc.</p></div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h2>Sửa lỗi</h2></div>
+<div class="tbl"><table style="min-width:560px">
+<tr><th>Bài</th><th>Viết trong bài</th><th>Sửa thành</th><th>Loại lỗi</th></tr>
+<tr><td>T1</td><td><s>It iss</s> · <s>thesse ideas</s></td><td>It is · these ideas</td><td>Chính tả</td></tr>
+<tr><td>T1</td><td><s>meetingsby</s> · <s>beforeyour</s></td><td>meetings by · before your</td><td>Dính chữ</td></tr>
+<tr><td>T1</td><td><s>trying go to the gym… or start with</s></td><td>try going to the gym… or start with</td><td>Cấu trúc song song</td></tr>
+<tr><td>T1/T2</td><td><s>full - time</s> · <s>well - connected</s></td><td>full-time · well-connected</td><td>Dấu gạch nối</td></tr>
+<tr><td>T2</td><td><s>enviroment, eassy, motobikes, wwith, shouls</s></td><td>environment, essay, motorbikes, with, should</td><td>Chính tả</td></tr>
+<tr><td>T2</td><td><s>puplic, traffis, shedules, emhance</s></td><td>public, traffic, schedules, enhance</td><td>Chính tả</td></tr>
+<tr><td>T2</td><td><s>affordable ticket lines, dedicatated bus lanes,</s> and affordable ticket systems</td><td>dedicated bus lanes, and affordable ticket systems</td><td>Đoạn bị lặp</td></tr>
+<tr><td>T2</td><td><s>However,</s> by improving public transit…</td><td>Therefore, by improving public transit…</td><td>Từ nối sai nghĩa</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico am"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></span><h2>Để đạt C1 (8,5)</h2></div>
+<p>Chỉ sửa chính tả thì điểm Viết vẫn là 8,0. Cần điểm Task 2 khoảng 8,5, tức là thêm hai tiêu chí lên band 9.</p>
+<div class="list">
+<div class="item"><span class="n">01</span><div><p>Dành 3–4 phút cuối soát chính tả, dấu cách và đoạn lặp.</p></div></div>
+<div class="item"><span class="n c2">02</span><div><p>Task 2 khoảng 280–300 từ, mỗi ý có hệ quả hoặc ví dụ cụ thể.</p></div></div>
+<div class="item"><span class="n c3">03</span><div><p>Đa dạng hóa liên kết ngoài <i>First, Second, In addition</i>.</p></div></div>
+<div class="item"><span class="n c4">04</span><div><p>Task 1: phát triển đều mọi ý được hỏi.</p></div></div>
+</div>
+</div>
+
+<div class="sign"><div><div></div><span>Chữ ký giám khảo</span></div><div><div></div><span>Chữ ký thí sinh</span></div></div>
+<p class="note">Điểm Task = trung bình 4 tiêu chí; điểm Viết = (Task 1 + Task 2 × 2) ÷ 3, làm tròn về ,0 hoặc ,5. Cùng bài thi: Nghe 18/35 → 5,5 · Đọc 37/40 → 9,5.</p>
+</section>
+
+<!-- TAB 3 -->
+<section class="tab" id="speaking" role="tabpanel" aria-labelledby="t-speaking" hidden>
+<div class="stats">
+<div class="stat"><span>Thí sinh</span><b>Học viên A</b></div>
+<div class="stat"><span>Ngày chấm</span><b>04/12/2026</b></div>
+<div class="stat"><span>Thời lượng</span><b>khoảng 12 phút</b></div>
+<div class="stat"><span>Giám khảo</span><b>Lê Minh Tân</b></div>
+</div>
+
+<div class="card score">
+<div><div class="note">Điểm Nói (thang 10)</div><div class="big">6,5</div><span class="pill">Bậc 4 · B2</span></div>
+<div class="scale" data-pin="6.5"><p>(6 + 7 + 6 + 7 + 7) ÷ 5 = 6,6 → làm tròn <b>6,5</b>. Nói trôi chảy, phát triển ý tốt và dùng từ khá rộng; câu phức còn lỗi, trọng âm câu và ngữ điệu chưa được chú ý.</p></div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h2>Đề thi</h2></div>
+<div class="list">
+<div class="item"><span class="n">P1</span><div><h3>Social interaction</h3><p class="d">Quê hương; thói quen đọc sách (6 câu hỏi)</p></div></div>
+<div class="item"><span class="n c2">P2</span><div><h3>Solution discussion</h3><p class="d">Nhóm bạn chọn hoạt động cuối tuần: cắm trại, đi bảo tàng hay đi biển</p></div></div>
+<div class="item"><span class="n c3">P3</span><div><h3>Topic development</h3><p class="d">Học trực tuyến có nên thay thế học trên lớp? Gợi ý: sự linh hoạt, chi phí, tương tác; kèm câu hỏi mở rộng</p></div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h2>Bảng điểm theo tiêu chí</h2></div>
+<div class="tbl"><table style="min-width:520px">
+<tr><th style="width:170px">Tiêu chí</th><th style="width:140px">Band</th><th>Mô tả band khớp nhất</th></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Grammar</td><td><b style="color:var(--ink)">6</b><div class="trk"><div class="fil" style="width:60%"></div></div></td><td>Dùng câu đơn linh hoạt, chính xác; kiểm soát được một số cấu trúc phức; lỗi không hệ thống, không gây hiểu lầm</td></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Vocabulary</td><td><b style="color:var(--ink)">7</b><div class="trk"><div class="fil" style="width:70%"></div></div></td><td>Vốn từ rộng cho hầu hết chủ đề; có cố gắng tránh lặp từ; độ chính xác nhìn chung cao dù còn chọn từ sai</td></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Pronunciation</td><td><b style="color:var(--ink)">6</b><div class="trk"><div class="fil" style="width:60%"></div></div></td><td>Dễ hiểu, khá rõ và tự nhiên; trọng âm từ nhìn chung đúng nhưng chưa chú ý trọng âm câu; ít cố gắng với ngữ điệu</td></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Fluency</td><td><b style="color:var(--ink)">7</b><div class="trk"><div class="fil" style="width:70%"></div></div></td><td>Xử lý chủ đề quen và lạ dễ dàng, nhịp đều; ngập ngừng không quá rõ; nói dài, thỉnh thoảng lặp và tự sửa</td></tr>
+<tr><td style="font-weight:600;color:var(--ink)">Discourse Management</td><td><b style="color:var(--ink)">7</b><div class="trk"><div class="fil" style="width:70%"></div></div></td><td>Phát triển ý liên quan, nhiều chi tiết và ví dụ phù hợp; dùng nhiều từ nối để đánh dấu rõ quan hệ giữa các ý</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<div class="ch"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span><h2>Nhận xét chi tiết</h2></div>
+<div class="list">
+<div class="item"><span class="n">6</span><div><h3>Grammar</h3><p class="d"><b>Điểm mạnh.</b> Câu đơn, câu ghép gần như không lỗi; dùng đúng hiện tại hoàn thành: <i>“I have read about ten novels this year.”</i></p><p class="d"><b>Hạn chế.</b> Câu điều kiện và mệnh đề quan hệ còn sai: <i>“If I have more free time, I would go…”</i> (đúng: <i>If I had…</i>); <i>“The museum which I visited it…”</i> (thừa <i>it</i>); <i>“people is”</i> lặp hai lần.</p><p><span class="tag">Để lên 7</span> Kiểm soát tốt câu phức; hiện khoảng một nửa câu phức còn lỗi.</p></div></div>
+<div class="item"><span class="n c2">7</span><div><h3>Vocabulary</h3><p class="d"><b>Điểm mạnh.</b> Collocation tốt: <i>a cost-effective option, face-to-face interaction, broaden my horizons</i>; biết đổi từ để tránh lặp: <i>cheap → affordable → inexpensive</i>.</p><p class="d"><b>Hạn chế.</b> <i>discuss about</i> (bỏ <i>about</i>), <i>make a research</i> (đúng: <i>do research</i>), <i>economic</i> thay cho <i>economical</i>.</p><p><span class="tag">Để lên 8</span> Dùng thêm từ ít phổ biến và thành ngữ, nhất là ở Part 3.</p></div></div>
+<div class="item"><span class="n c3">6</span><div><h3>Pronunciation</h3><p class="d"><b>Điểm mạnh.</b> Người nghe hiểu toàn bộ bài; âm riêng lẻ rõ; trọng âm đúng ở từ thường gặp (<i>enVIronment, eDUcation</i>).</p><p class="d"><b>Hạn chế.</b> Hay nuốt âm cuối <i>-ed, -s</i> (<i>visited, books</i>); sai trọng âm <i>deVElop, COMfortable</i>; ngữ điệu đi ngang khi liệt kê ở Part 2.</p><p><span class="tag">Để lên 7</span> Nhấn từ khóa trong câu và lên xuống giọng có chủ đích.</p></div></div>
+<div class="item"><span class="n c4">7</span><div><h3>Fluency</h3><p class="d"><b>Điểm mạnh.</b> Nói liên tục hết thời gian ở cả ba phần, nhịp khá đều; trả lời ngay cả câu hỏi lạ (<i>“Should schools ban phones?”</i>).</p><p class="d"><b>Hạn chế.</b> Ngập ngừng <i>“uhm…”</i> giữa câu khi tìm từ; tự sửa 5–6 lần: <i>“she go… she goes to work by bus”</i>.</p><p><span class="tag">Để lên 8</span> Giảm tự sửa xuống mức hiếm khi.</p></div></div>
+<div class="item"><span class="n c6">7</span><div><h3>Discourse Management</h3><p class="d"><b>Điểm mạnh.</b> Part 2 chọn cắm trại và giải thích vì sao loại hai phương án kia; Part 3 có ví dụ cụ thể (học phí, thời gian đi lại); từ nối đa dạng: <i>On the other hand, As a result, That is why</i>.</p><p class="d"><b>Hạn chế.</b> Part 3 kết thúc đột ngột, chưa có câu kết luận.</p><p><span class="tag">Để lên 8</span> Phát triển ý mạch lạc hơn, tránh chỉ liệt kê; luôn có câu kết.</p></div></div>
+</div>
+</div>
+
+<div class="sign"><div><div></div><span>Chữ ký giám khảo</span></div><div><div></div><span>Chữ ký thí sinh</span></div></div>
+<p class="note">Điểm Nói = trung bình 5 tiêu chí, làm tròn về ,0 hoặc ,5. Quy đổi: dưới 4,0 chưa đạt B1 · 4,0–5,5 B1 · 6,0–8,0 B2 · 8,5–10 C1.</p>
+</section>
+</main>
+
+<footer><div class="wrap">VSTEP-HUB · Kết quả dùng cho luyện tập, không thay thế điểm chính thức của kỳ thi VSTEP.</div></footer>
+
+<script>
+{
+const LV=[[0,4,"Chưa đạt","#d9dce8"],[4,6,"B1","#a5b4fc"],[6,8.5,"B2","#4361ee"],[8.5,10,"C1","#1e1b4b"]];
+document.querySelectorAll(".scale").forEach(el=>{
+ const v=Number(el.dataset.pin);
+ const bar=LV.map(([a,b,,c])=>`<div style="flex:${b-a};background:${c}"></div>`).join("");
+ const names=LV.map(([a,,n])=>`<span style="left:${a*10}%">${n}</span>`).join("");
+ el.insertAdjacentHTML("afterbegin",`<div class="wb"><div class="bar">${bar}</div><div class="pin" style="left:${v*10}%"></div></div><div class="names">${names}</div>`);
+});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id,push){
+ if(!tabs.some(t=>t.getAttribute("aria-controls")===id))id="gioi-thieu";
+ tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;});
+ if(push)history.replaceState(null,"","#"+id);
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener("click",()=>{show(t.getAttribute("aria-controls"),true);window.scrollTo({top:0});});
+ t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];n.focus();n.click();}});
+});
+show(location.hash.slice(1),false);
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+}
+</script>
+
+</body>
+</html>
