@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSTEP READING TEST 6</title>
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#ffffff; --surface-2:#faf8f3; --ink:#1d2433; --muted:#5b6474; --line:#e3ddd0;
+  --accent:#1f4e79; --accent-ink:#ffffff; --accent-soft:#e6eef7;
+  --ok:#1e7b4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#a85f00; --warn-soft:#fff1d6;
+  --ref:#8a5a00; --ref-soft:#fff3d1; --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 16px rgba(20,30,50,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171d; --surface:#1d2129; --surface-2:#191c23; --ink:#e8e6e1; --muted:#9aa3b2; --line:#2e3440;
+    --accent:#8fb8e8; --accent-ink:#0f1620; --accent-soft:#1f2a3a;
+    --ok:#5cc28a; --ok-soft:#173022; --bad:#f08a80; --bad-soft:#3a1d1b; --warn:#f0b860; --warn-soft:#382a12;
+    --ref:#f0c46a; --ref-soft:#3a2f14; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171d; --surface:#1d2129; --surface-2:#191c23; --ink:#e8e6e1; --muted:#9aa3b2; --line:#2e3440;
+  --accent:#8fb8e8; --accent-ink:#0f1620; --accent-soft:#1f2a3a;
+  --ok:#5cc28a; --ok-soft:#173022; --bad:#f08a80; --bad-soft:#3a1d1b; --warn:#f0b860; --warn-soft:#382a12;
+  --ref:#f0c46a; --ref-soft:#3a2f14; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.hidden{display:none !important}
+
+/* ---------- Header ---------- */
+.top{flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:600}
+.tab:hover{background:var(--surface-2);color:var(--ink)}
+.tab.active{background:var(--accent);color:var(--accent-ink)}
+.tab .cnt{font-weight:500;opacity:.8;margin-left:4px;font-size:12px}
+.timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:6px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.timer svg{width:18px;height:18px}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.danger{background:var(--bad-soft);color:var(--bad);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+
+/* ---------- Main ---------- */
+main{flex:1 1 auto;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow:auto}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+.panel{overflow:auto;padding:24px 28px 40px;min-height:0}
+.passage-panel{background:var(--surface);border-right:1px solid var(--line)}
+.q-panel{background:var(--bg)}
+.mobile-switch{display:none}
+
+.p-label{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px}
+.passage h2{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.25;margin:0 0 6px}
+.passage h3{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:18px 0 4px;font-style:italic;font-weight:600}
+.passage .hint{font-size:13px;color:var(--muted);margin:0 0 18px;padding:8px 12px;background:var(--surface-2);border-radius:8px;border:1px dashed var(--line)}
+.passage p{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.8;margin:0 0 16px;max-width:68ch;text-align:justify;hyphens:auto}
+.passage p.p-label{font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;line-height:1.4;margin:0 0 6px;text-align:left}
+.passage p.hint{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;line-height:1.5;margin:0 0 18px;text-align:left;max-width:none}
+.ref{background:var(--ref-soft);border-bottom:2px solid var(--ref);padding:0 2px;border-radius:3px;cursor:pointer}
+.ref::after{content:attr(data-q);font-family:"Segoe UI",system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--ref);vertical-align:super;margin-left:2px}
+.ref.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:var(--ref);color:var(--surface)}100%{background:var(--ref-soft)}}
+.slot{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:5px;padding:0 6px;margin:0 2px;line-height:1.5}
+
+/* ---------- Questions ---------- */
+.q-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+.q-head h2{margin:0;font-size:18px}
+.q-head .muted{color:var(--muted);font-size:14px}
+.review-bar{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.q.focus{outline:2px solid var(--accent);outline-offset:2px}
+.q-top{display:flex;gap:12px;align-items:flex-start}
+.qnum{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.q.answered .qnum{background:var(--accent);color:var(--accent-ink)}
+.qtext{margin:4px 0 0;font-weight:600;line-height:1.45}
+.quote{margin:10px 0 0 44px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2);font-family:Georgia,serif;font-style:italic;border-radius:0 8px 8px 0}
+.find{margin:6px 0 0 44px;background:none;border:0;padding:0;color:var(--ref);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:12px 0 0 44px}
+.opt{position:relative;display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.letter{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:1px}
+.opt input:checked + .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input:focus-visible + .letter{outline:2px solid var(--accent);outline-offset:2px}
+.reviewing .opt{cursor:default}
+.reviewing .opt:hover{border-color:var(--line)}
+.opt.correct{border-color:var(--ok) !important;background:var(--ok-soft) !important}
+.opt.correct .letter{background:var(--ok) !important;border-color:var(--ok) !important;color:#fff !important}
+.opt.wrong{border-color:var(--bad) !important;background:var(--bad-soft) !important}
+.opt.wrong .letter{background:var(--bad) !important;border-color:var(--bad) !important;color:#fff !important}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.skip{background:var(--warn-soft);color:var(--warn)}
+.exp{margin:12px 0 0 44px;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:15px;line-height:1.6}
+.exp b.key{color:var(--ok)}
+.exp em{font-family:Georgia,serif}
+
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:14px 28px;font-size:17px;border-radius:12px}
+
+/* ---------- Start / Summary / Results ---------- */
+.center{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h1{font-family:Georgia,serif;font-size:32px;margin:0 0 6px;line-height:1.2}
+.card h2{margin:0 0 14px;font-size:20px}
+.lead{color:var(--muted);margin:0 0 20px}
+.lvl-note{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:4px 0 14px;font-size:15px;line-height:1.5}
+.lvl-badge{flex:none;background:var(--accent);color:#fff;font-weight:700;font-size:15px;border-radius:8px;padding:6px 10px;letter-spacing:.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.fact{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.fact b{display:block;font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+.rules{margin:0 0 24px;padding-left:20px;color:var(--ink)}
+.rules li{margin-bottom:6px}
+.parts-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px}
+.parts-list div{padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:14px}
+.parts-list b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.stat{border-radius:14px;padding:16px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-size:34px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:13px;font-weight:600}
+.stat.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.stat.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.stat.skip{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.stat.info{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.grid40{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:6px 0 18px}
+.cell{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:14px;display:grid;place-items:center;padding:0}
+.cell:hover{border-color:var(--accent)}
+.cell.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cell.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.cell.skip{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.missing{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:15px}
+.missing.all{background:var(--ok-soft);color:var(--ok)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.score-hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.ring{width:132px;height:132px;flex:0 0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .num b{font-size:34px;font-variant-numeric:tabular-nums}
+.ring .num span{font-size:13px;color:var(--muted)}
+.score-meta p{margin:4px 0;color:var(--muted)}
+.score-meta .ten{font-size:22px;color:var(--ink);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.bar-row{display:grid;grid-template-columns:90px 1fr 54px auto;align-items:center;gap:12px;font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.bar-row .link{background:none;border:0;color:var(--accent);font-weight:600;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.banner{border-radius:12px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- Modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,25,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal{background:var(--surface);border-radius:16px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px;font-size:20px}
+.modal p{margin:0 0 20px;color:var(--muted)}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px){
+  .top{padding:8px 12px;gap:8px}
+  .brand small{display:none}
+  .tabs{order:3;flex-basis:100%}
+  .tab{padding:6px 10px;font-size:13px}
+  .timer{margin-left:auto;font-size:16px;padding:5px 12px}
+  .split{display:flex;flex-direction:column}
+  .mobile-switch{display:flex;gap:6px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);flex:0 0 auto}
+  .mobile-switch button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px;padding:8px;font-weight:600;font-size:14px}
+  .mobile-switch button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .panel{flex:1 1 auto;padding:18px 16px 32px;border-right:0}
+  .split[data-show="passage"] .q-panel{display:none}
+  .split[data-show="questions"] .passage-panel{display:none}
+  .passage p{font-size:17px;text-align:left}
+  .opts,.exp,.find,.quote{margin-left:0}
+  .q{padding:14px}
+  .facts,.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fact b{font-size:22px}
+  .stat b{font-size:26px}
+  .parts-list{grid-template-columns:1fr}
+  .grid40{grid-template-columns:repeat(8,1fr)}
+  .card{padding:20px 16px}
+  .card h1{font-size:26px}
+  .bar-row{grid-template-columns:70px 1fr 44px;row-gap:2px}
+  .bar-row .link{grid-column:1/-1;justify-self:start}
+  .center{padding:16px 16px 40px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="brand">VSTEP READING TEST 6<small>4 bài đọc C1 · 40 câu · 60 phút</small></div>
+  <nav class="tabs" id="tabs" aria-label="Các phần"></nav>
+  <div class="timer hidden" id="timer" aria-live="off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+    <span id="timerText">60:00</span>
+  </div>
+</header>
+
+<main>
+  <!-- Start -->
+  <section class="view" id="startView">
+    <div class="center">
+      <div class="card">
+        <p class="p-label">Reading Comprehension · Level C1</p>
+        <h1>VSTEP READING TEST 6</h1>
+        <div class="lvl-note"><span class="lvl-badge">C1</span><div>Đây là <b>đề tổng hợp 4 bài đọc ở trình độ C1</b>, cả 4 bài đều thuộc <b>chủ đề khoa học</b>. Mỗi bài có 10 câu hỏi trắc nghiệm theo định dạng VSTEP.</div></div>
+        <p class="lead">Đọc 4 bài đọc và chọn đáp án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi.</p>
+        <div class="facts">
+          <div class="fact"><b>4</b><span>bài đọc · level C1</span></div>
+          <div class="fact"><b>40</b><span>câu hỏi</span></div>
+          <div class="fact"><b>60'</b><span>thời gian làm bài</span></div>
+        </div>
+        <div class="parts-list">
+          <div><b>Phần 1</b> · The Hidden World Within · Câu 1–10</div>
+          <div><b>Phần 2</b> · Cultivated Meat · Câu 11–20</div>
+          <div><b>Phần 3</b> · Space Debris · Câu 21–30</div>
+          <div><b>Phần 4</b> · Why Do We Have Fingerprints? · Câu 31–40</div>
+        </div>
+        <ul class="rules">
+          <li>Đồng hồ <b>60 phút</b> tính chung cho cả 4 bài và bắt đầu chạy khi bạn bấm “Bắt đầu làm bài”.</li>
+          <li>Bạn có thể chuyển qua lại giữa các phần bất cứ lúc nào.</li>
+          <li>Từ/cụm từ được hỏi đã được <span class="ref" data-q="#" style="cursor:default">gạch chân</span> trong bài đọc, kèm số câu hỏi.</li>
+          <li>Hết giờ, bài sẽ được <b>tự động nộp</b>. Sau khi nộp, bạn sẽ thấy điểm và giải thích đáp án.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn big" id="exitBtn">Thoát</button>
+          <button class="btn primary big" id="startBtn">Bắt đầu làm bài</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Part (passage + questions) -->
+  <section class="view split hidden" id="partView" data-show="passage">
+    <div class="mobile-switch" id="mswitch">
+      <button data-show="passage" class="on">Bài đọc</button>
+      <button data-show="questions">Câu hỏi <span id="mcnt"></span></button>
+    </div>
+    <article class="panel passage-panel passage" id="passagePanel"></article>
+    <section class="panel q-panel" id="qPanel"></section>
+  </section>
+
+  <!-- Summary -->
+  <section class="view hidden" id="summaryView"></section>
+
+  <!-- Results -->
+  <section class="view hidden" id="resultsView"></section>
+</main>
+
+<div class="modal-bg hidden" id="modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="actions">
+      <button class="btn" id="mCancel">Quay lại</button>
+      <button class="btn primary" id="mOk">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DỮ LIỆU BÀI ĐỌC
+   ========================================================= */
+const PARTS = [
+{ id:1, label:"Passage 1", title:"The Hidden World Within", from:1, to:10, html:`
+<p>Each of us carries around a remarkable population of passengers. The human gut is home to trillions of microorganisms, mostly bacteria, belonging to hundreds of different species. <span class="ref" data-q="2">Collectively</span> known as the gut microbiome, this community contains roughly as many cells as the human body itself and far more genes than the human genome. For most of the twentieth century, however, these microbes were largely ignored, regarded as harmless hitchhikers or, at worst, potential sources of infection.</p>
+<p>That view has changed dramatically. Advances in genetic sequencing, which allow scientists to identify microbes without having to grow them in a laboratory, have revealed that gut bacteria perform a wide range of essential tasks. They break down fibres that our own enzymes cannot digest, producing compounds that nourish the cells lining the gut. They also help to train the immune system and produce certain vitamins, including vitamin K.</p>
+<p>More surprisingly, the microbiome appears to communicate with the brain. Researchers have found that mice raised in completely sterile conditions, without any gut bacteria, behave differently from ordinary mice and respond to stress in unusual ways. In other experiments, transferring gut bacteria from timid mice into bolder ones appeared to make the recipients more cautious. This so-called <span class="ref" data-q="7">gut-brain axis</span> has <span class="ref" data-q="6">prompted</span> speculation that microbes may influence mood and behaviour in humans too, although the evidence in people remains far more limited than in animals.</p>
+<p>Diet is one of the most powerful factors shaping this inner ecosystem. Populations that eat traditional, fibre-rich diets tend to host a more diverse range of microbes than those living on processed Western food, and diversity is generally associated with better health. Antibiotics, while often essential, can also cause lasting disruption, wiping out beneficial species along with harmful ones. Even early life leaves a mark: whether a baby is born naturally or by caesarean section, and whether it grows up around pets, seems to influence the microbes it carries for years.</p>
+<p>Not surprisingly, the commercial world has rushed to exploit these discoveries. Supermarket shelves are now crowded with probiotic yoghurts and supplements promising to restore a healthy balance. Many scientists, <span class="ref" data-q="4">however</span>, urge caution. The microbes in most products belong to only a handful of species, and <span class="ref" data-q="10">they</span> rarely settle permanently in the gut; for healthy people, the benefits of many such products remain unproven.</p>
+<p>What is clear is that the human body is not a solitary organism but an ecosystem. One striking application is already in use: transplanting gut bacteria from a healthy donor has proved highly effective against a dangerous intestinal infection that does not respond to antibiotics. Understanding our microbial partners may one day transform the treatment of conditions ranging from digestive disorders to allergies.</p>
+`},
+{ id:2, label:"Passage 2", title:"", from:11, to:20, html:`
+<p>In 2013, a hamburger was cooked and eaten in front of journalists in London. It looked and tasted much like any other burger, but it had cost more than $300,000 to produce, because its beef had been grown not on a farm but from animal cells in a laboratory. A decade later, so-called cultivated meat has moved from science fiction towards the supermarket shelf, with products approved for sale in a small number of countries, including Singapore and the United States. <span class="slot">A</span></p>
+<p>“Nearly everyone who hears about it imagines that we’ll all be eating lab-grown steaks within a few years,” said Dr. Marta Kowalski, a food scientist who has worked on several cultivated meat projects. “The science is real, but the engineering challenge is enormous.”</p>
+<p>The first obstacle is cost. Growing cells requires large steel tanks called bioreactors, kept at precise temperatures and filled with a nutrient-rich liquid in which the cells multiply. Although prices have fallen sharply since 2013, producing cultivated meat on a large scale remains far more expensive than conventional farming, and some analysts doubt that it will ever compete on price. <span class="slot">B</span></p>
+<p>Dr. Kowalski said that when investors grasp how much it would cost to build enough factories to supply even a small share of the global meat market, some are so <span class="ref" data-q="13">daunted</span> that “<span class="ref" data-q="19">they</span> withdraw their money and put it into plant-based alternatives instead.”</p>
+<p>Others adjust their strategy. Rather than aiming to replace steaks and chicken breasts, some companies focus on minced products such as burgers and sausages, which are easier to produce, blend animal cells with plant ingredients to reduce costs, or license their technology to large food manufacturers. “Hybrid products are probably the most realistic route to the market in the near future,” Dr. Kowalski said.</p>
+<p>Even companies that solve the technical problems will still have to win over customers. <span class="slot">C</span></p>
+<p>The second obstacle is public acceptance. Many consumers are uneasy about food produced in laboratories and question whether it is natural or safe. Farmers’ groups, meanwhile, fear for their livelihoods, and in 2023 Italy became one of the first countries to ban the production and sale of cultivated meat.</p>
+<p><span class="slot">D</span> Supporters argue that the environmental case is compelling. Livestock farming is responsible for a significant share of global greenhouse gas emissions and uses vast areas of land. In one survey of consumers in five countries, around 40 per cent said they would be willing to try cultivated meat, although far fewer said they would eat it regularly, and most expected it to cost no more than conventional meat.</p>
+<p>Whether cultivated meat becomes an everyday food may therefore depend less on laboratory breakthroughs than on price and trust. Some researchers also caution that its environmental benefits depend heavily on the source of the energy used to power the bioreactors.</p>
+`},
+{ id:3, label:"Passage 3", title:"", from:21, to:30, html:`
+<p>Shortly after midnight, the astronomer pointed her telescope at a patch of sky that should have contained nothing but distant galaxies. Instead, the image on her screen was crossed by a series of bright streaks. “Satellites,” she sighed, deleting the frame. “Ten years ago, this would have been a rare annoyance. Now it happens almost every night.” Somewhere among those streaks, she added, were pieces of rubbish travelling at more than seven kilometres per second.</p>
+<p>Since the launch of Sputnik in 1957, humans have sent thousands of satellites into orbit, and the pace has accelerated dramatically in recent years as companies launch vast networks to provide internet access from space. Alongside working satellites, Earth’s orbit now contains <span class="ref" data-q="23">spent</span> rocket stages, dead satellites and countless fragments created by explosions and collisions. Space agencies are currently tracking tens of thousands of objects larger than ten centimetres, and there are many millions of smaller pieces too small to monitor.</p>
+<p>At such speeds, even a fragment the size of a coin can cause serious damage. <span class="slot">A</span> The International Space Station regularly fires its engines to move out of the path of approaching debris. In 2009, an inactive Russian satellite collided with a working American communications satellite, scattering thousands of new fragments, and tests in which countries have deliberately destroyed their own satellites with missiles have added thousands more. Scientists fear a chain reaction known as the Kessler syndrome, in which each collision produces debris that causes further collisions, until some orbits become too dangerous to use. <span class="slot">B</span> Yet because orbit is shared by everyone and owned by no one, no single country or company has a strong incentive to pay the cost of cleaning it up.</p>
+<p>Some regulators have begun to act. In 2022, the US Federal Communications Commission ruled that satellites in low orbit must be removed within five years of the end of their missions, rather than the previously recommended twenty-five. The European Space Agency has launched a “Zero Debris” initiative, encouraging organisations to commit to creating no new debris in orbit by 2030. Supporters argue that <span class="ref" data-q="25">such rules</span> are essential if space is to remain usable for future generations. Critics point out that they apply only to some operators, and that removing the debris already in orbit remains technically difficult and extremely expensive. As one space lawyer told me, “We have rules for new cars, but nobody has worked out who should <span class="ref" data-q="28">tow away</span> the old ones.” <span class="slot">C</span></p>
+<p>Several companies are now testing ways to capture dead satellites, using magnets, nets or robotic arms. <span class="slot">D</span> Until such methods become routine, the streaks across the astronomer’s screen will keep multiplying, a reminder that even the vast emptiness of space can be polluted.</p>
+`},
+{ id:4, label:"Passage 4", title:"", from:31, to:40, html:`
+<p>Look closely at the tip of any finger and you will see a pattern of tiny ridges arranged in loops, whorls or arches. No two people, not even identical twins, share exactly the same prints, a fact that has made fingerprints one of the most valuable tools in criminal investigation for more than a century. Yet the question of why we have fingerprints at all has proved surprisingly difficult to answer.</p>
+<p>The most obvious explanation is that the ridges improve our grip, much like the tread on a tyre. For a long time, this was simply assumed to be true. However, when researchers in 2009 measured the friction between fingertips and a smooth sheet of plastic, <span class="ref" data-q="31">they</span> found that fingerprints actually reduced friction, because the ridges decreased the area of skin in contact with the surface.</p>
+<p>This does not necessarily mean that the grip theory is wrong. Fingerprints may help on rough or wet surfaces, where the grooves between the ridges allow water to drain away, much as the channels in a tyre prevent a car from sliding on a wet road. They may also allow the skin to stretch and deform, reducing the risk of blisters.</p>
+<p>A second theory focuses on touch. In 2009, a team of physicists built an artificial fingertip and found that a ridged surface greatly <span class="ref" data-q="33">amplified</span> the vibrations produced when it was moved across a finely textured material. This suggests that fingerprints may help us to detect fine textures, such as the difference between silk and cotton. Nerve endings that are especially sensitive to vibration lie just beneath the skin, which would support this idea.</p>
+<p>“Our fingertips may be less like the tread of a tyre and more like the needle of a record player,” says Dr. Owen Hartley, a biologist who studies the sense of touch. “The ridges turn texture into vibration, and vibration into information.”</p>
+<p>How the patterns form in the first place has been another long-standing puzzle. Fingerprints develop in the womb between roughly the tenth and sixteenth weeks of pregnancy. A study published in 2023 suggested that ridges begin to form at a few starting points and spread outwards in waves, and that the meeting of these waves creates each person’s unique pattern, a process similar to one proposed by the mathematician Alan Turing to explain stripes and spots in animals. Because tiny variations in timing and conditions in the womb affect this process, even identical twins end up with different prints.</p>
+<p>Some scientists argue that the debate between grip and touch is misleading, since the two functions are not mutually exclusive. Ridges that help us to feel an object may also help us to hold it securely. For a feature that we carry on every finger, fingerprints remain remarkably mysterious.</p>
+`}
+];
+
+const QS = [
+// ---------- PASSAGE 1 ----------
+{n:1, q:`According to paragraph 1, how were gut microbes viewed for most of the twentieth century?`,
+ o:[`As the main source of all the body’s vitamins`,`As essential partners in human digestion`,`As the key to understanding human genes`,`As insignificant guests or possible threats`], a:"D",
+ e:`Đoạn 1: các vi sinh vật này <em>“were largely ignored, regarded as harmless hitchhikers or, at worst, potential sources of infection”</em> → bị coi là <b>những “vị khách” không quan trọng hoặc mối đe dọa tiềm tàng</b> (hitchhikers ≈ guests; sources of infection ≈ threats). Các phương án còn lại là quan điểm hiện đại, không phải của thế kỷ 20.`},
+{n:2, q:`The word “Collectively” in paragraph 1 is closest in meaning to ________.`,
+ o:[`Rarely`,`Officially`,`Together`,`Wrongly`], a:"C",
+ e:`<em>Collectively known as the gut microbiome</em> = khi gộp tất cả lại, cả cộng đồng được gọi là hệ vi sinh vật đường ruột → collectively = <b>together</b> (tính chung, gộp lại).`},
+{n:3, q:`Which of the following is <u>not</u> mentioned as a task performed by gut bacteria?`,
+ o:[`Producing our own digestive enzymes`,`Breaking down fibre we cannot digest`,`Helping to train the immune system`,`Making vitamins such as vitamin K`], a:"A",
+ e:`Đoạn 2 nêu: phân giải chất xơ (<em>break down fibres</em>), huấn luyện hệ miễn dịch (<em>train the immune system</em>), tạo vitamin K. Bài còn nói vi khuẩn phân giải chất xơ <em>“that our own enzymes cannot digest”</em> — tức enzyme là của cơ thể người, vi khuẩn <b>không</b> tạo ra enzyme tiêu hoá của chúng ta.`},
+{n:4, q:`The word “however” in paragraph 5 can best be replaced by ________.`,
+ o:[`consequently`,`nonetheless`,`similarly`,`above all`], a:"B",
+ e:`<em>Many scientists, however, urge caution</em>: “however” thể hiện sự tương phản với câu trước (thị trường đổ xô khai thác) → <b>nonetheless</b> (tuy nhiên, dù vậy). Consequently = vì vậy; similarly = tương tự; above all = trên hết.`},
+{n:5, q:`According to paragraph 3, what did research on mice raised in sterile conditions show?`,
+ o:[`Mice raised in sterile rooms grew faster than others.`,`Gut bacteria made the mice more aggressive than usual.`,`Mice lacking gut microbes reacted oddly to stress.`,`Sterile mice were unable to digest any plant fibre.`], a:"C",
+ e:`Đoạn 3: chuột nuôi trong môi trường vô trùng <em>“behave differently … and respond to stress in unusual ways”</em> → <b>phản ứng bất thường với căng thẳng</b> (unusual ways ≈ oddly). Không có thông tin về tăng trưởng, tính hung hăng hay tiêu hoá chất xơ.`},
+{n:6, q:`The word “prompted” in paragraph 3 is closest in meaning to ________.`,
+ o:[`led to`,`prevented`,`delayed`,`ended`], a:"A",
+ e:`<em>has prompted speculation</em> = đã làm nảy sinh, dẫn đến những suy đoán → prompted = <b>led to</b>.`},
+{n:7, q:`The phrase “gut-brain axis” in paragraph 3 refers to ________.`,
+ o:[`a region of the brain that controls our appetite`,`two-way communication between the gut and the brain`,`a surgical connection between the stomach and spine`,`a technique for raising laboratory mice without germs`], a:"B",
+ e:`<em>gut-brain axis</em> được giới thiệu ngay sau câu <em>“the microbiome appears to communicate with the brain”</em> → chỉ <b>sự liên lạc qua lại giữa ruột và não</b>. Không phải vùng não, phẫu thuật hay kỹ thuật nuôi chuột.`},
+{n:8, q:`According to paragraph 4, which of the following is associated with a more diverse microbiome?`,
+ o:[`Following a modern, processed Western diet`,`Taking regular courses of antibiotics`,`A diet based on traditional, fibrous food`,`Living in large and wealthy modern cities`], a:"C",
+ e:`Đoạn 4: <em>“Populations that eat traditional, fibre-rich diets tend to host a more diverse range of microbes”</em> → <b>chế độ ăn truyền thống, giàu chất xơ</b> (fibre-rich ≈ fibrous). Thực phẩm chế biến kiểu phương Tây và kháng sinh được nêu là yếu tố tiêu cực.`},
+{n:9, q:`The main purpose of this passage is to ________.`,
+ o:[`persuade readers to buy probiotic products to improve their health.`,`warn readers about the dangers of taking antibiotics too often.`,`describe how mice are raised in sterile laboratory conditions.`,`explain what gut microbes do and why interest in them has grown.`], a:"D",
+ e:`Cả bài giải thích vi khuẩn đường ruột làm gì (tiêu hoá, miễn dịch, liên hệ với não) và vì sao chúng được quan tâm nhiều hơn (nhờ giải trình tự gen, ứng dụng y học) → <b>explain what gut microbes do and why interest has grown</b>. Bài thậm chí còn khuyên thận trọng với men vi sinh, nên không nhằm thuyết phục mua sản phẩm.`},
+{n:10, q:`The word “they” in paragraph 5 refers to ________.`,
+ o:[`the scientists urging caution`,`the microbes in these products`,`the shelves in supermarkets`,`the healthy people who buy them`], a:"B",
+ e:`<em>The microbes in most products belong to only a handful of species, and <u>they</u> rarely settle permanently in the gut</em> → “they” = <b>các vi khuẩn trong những sản phẩm này</b> (chỉ vi khuẩn mới có thể “cư trú” trong ruột).`},
+// ---------- PASSAGE 2 ----------
+{n:11, q:`Which of the following would be the best title for this article?`,
+ o:[`How to Cook the Perfect Laboratory Burger`,`Why Farmers Are Switching to Lab-Grown Beef`,`Italy Leads the World in Cultivated Meat`,`Cultivated Meat: Promise Meets Hard Reality`], a:"D",
+ e:`Bài vừa nêu triển vọng (sản phẩm đã được phép bán, lợi ích môi trường) vừa nêu khó khăn thực tế (chi phí, sự chấp nhận của công chúng) → <b>Cultivated Meat: Promise Meets Hard Reality</b>. Italy cấm thịt nuôi cấy chứ không “dẫn đầu”; nông dân lo ngại chứ không chuyển sang thịt nuôi cấy.`},
+{n:12, q:`According to the passage, how much did the first laboratory burger cost to produce?`,
+ o:[`Upwards of $300,000 in total`,`Around $30,000 in total`,`Less than $3,000 overall`,`Roughly the price of a fine steak`], a:"A",
+ e:`Đoạn 1: <em>“it had cost more than $300,000 to produce”</em> → more than = <b>upwards of</b> (hơn) $300,000.`},
+{n:13, q:`Which of the following words can best replace the word “daunted” in paragraph 4?`,
+ o:[`Encouraged`,`Offended`,`Intimidated`,`Embarrassed`], a:"C",
+ e:`<em>some are so daunted that they withdraw their money</em> = nản lòng, e sợ trước chi phí khổng lồ đến mức rút vốn → daunted = <b>intimidated</b>.`},
+{n:14, q:`Which of the following is <u>not</u> mentioned as a way companies adjust their strategy?`,
+ o:[`Opening their own chains of restaurants`,`Concentrating on minced meat products`,`Mixing animal cells with plant ingredients`,`Selling their know-how to food firms`], a:"A",
+ e:`Đoạn 5 nêu: tập trung vào sản phẩm xay (<em>minced products</em>), trộn tế bào động vật với nguyên liệu thực vật (<em>blend animal cells with plant ingredients</em>), cấp phép công nghệ cho hãng thực phẩm (<em>license their technology</em>). <b>Mở chuỗi nhà hàng riêng</b> không được nhắc đến.`},
+{n:15, q:`According to Dr. Kowalski, what do most people wrongly expect?`,
+ o:[`Cultivated meat will taste worse than farm meat.`,`Laboratory food will be banned in most countries.`,`Cultivated steak will soon be an everyday meal.`,`Scientists will give up on the research quickly.`], a:"C",
+ e:`Đoạn 2: <em>“Nearly everyone … imagines that we’ll all be eating lab-grown steaks within a few years”</em>, sau đó bà nói thách thức kỹ thuật là rất lớn → mọi người lầm tưởng <b>bít tết nuôi cấy sẽ sớm thành món ăn hằng ngày</b>.`},
+{n:16, q:`Which of the following best describes Dr. Kowalski’s attitude toward hybrid products?`,
+ o:[`Strongly opposed`,`Cautiously positive`,`Completely uninterested`,`Wildly enthusiastic`], a:"B",
+ e:`<em>“Hybrid products are <u>probably</u> the most realistic route to the market in the near future”</em> → tích cực (realistic route) nhưng có chừng mực (probably) → <b>cautiously positive</b>.`},
+{n:17, q:`In which space (marked A, B, C and D in the passage) will the following sentence fit?`,
+ quote:`Even so, it remains a rarity, served in only a handful of restaurants.`,
+ o:[`A`,`B`,`C`,`D`], a:"A",
+ e:`Vị trí [A] nằm sau câu nói thịt nuôi cấy đã được phép bán ở một số nước. Câu chèn bắt đầu bằng <em>“Even so”</em> (dù vậy) → tạo đối lập: dù đã được phép bán, <em>it</em> (cultivated meat) vẫn hiếm, chỉ có ở vài nhà hàng → <b>A</b>.`},
+{n:18, q:`Why did the writer mention the survey of consumers in five countries?`,
+ o:[`To prove that most consumers refuse to eat any laboratory food at all`,`To show that interest in trying it exceeds willingness to buy it often`,`To argue that cultivated meat is already cheaper than conventional meat`,`To suggest that only people in five countries know about the product`], a:"B",
+ e:`Khảo sát cho thấy khoảng 40% sẵn sàng <em>thử</em>, nhưng <em>“far fewer said they would eat it regularly”</em> → nhằm chỉ ra <b>sự quan tâm muốn thử lớn hơn nhiều so với ý định mua thường xuyên</b>.`},
+{n:19, q:`What does the word “they” in paragraph 4 refer to?`,
+ o:[`Factories`,`Food scientists`,`Plant-based firms`,`Investors`], a:"D",
+ e:`<em>when investors grasp how much it would cost …, some are so daunted that “they withdraw their money …”</em> → người rút tiền là <b>investors</b> (nhà đầu tư).`},
+{n:20, q:`Which of the following sentences would best complete the last paragraph?`,
+ o:[`So readers had better stop eating meat of every kind and become vegetarians today.`,`On top of that, plant-based burgers are now sold in most large supermarkets.`,`If that power comes from fossil fuels, its climate advantage may largely vanish.`,`Most bioreactors are made from steel and can hold thousands of litres of liquid.`], a:"C",
+ e:`Câu cuối nói lợi ích môi trường <em>“depend heavily on the source of the energy used to power the bioreactors”</em> → câu nối tiếp hợp lý: <b>nếu điện đến từ nhiên liệu hoá thạch, lợi thế khí hậu có thể gần như biến mất</b>. Các phương án khác lạc đề hoặc sai giọng văn.`},
+// ---------- PASSAGE 3 ----------
+{n:21, q:`In paragraph 1, what does the astronomer mean by saying, “Now it happens almost every night”?`,
+ o:[`She now works every night instead of occasionally.`,`Rubbish now falls from the sky on most nights.`,`Satellite trails now spoil her images routinely.`,`The galaxies she studies have become harder to find.`], a:"C",
+ e:`Ngay trước đó nhà thiên văn nói <em>“Ten years ago, this would have been a rare annoyance”</em> → giờ đây vệt vệ tinh <b>làm hỏng ảnh của bà gần như thường xuyên</b> (almost every night ≈ routinely).`},
+{n:22, q:`What is the author’s purpose when describing the astronomer’s night of work?`,
+ o:[`To explain how telescopes record images of distant galaxies`,`To complain that astronomers delete too much useful data`,`To describe the daily routine of a professional astronomer`,`To show the growing clutter in orbit through a vivid scene`], a:"D",
+ e:`Tác giả mở bài bằng một cảnh cụ thể, sinh động (bức ảnh bị các vệt sáng cắt ngang, có cả mảnh rác bay 7 km/giây) để dẫn vào vấn đề <b>quỹ đạo ngày càng chật chội rác thải</b>. Bài không nhằm giải thích kỹ thuật chụp ảnh hay mô tả công việc hằng ngày.`},
+{n:23, q:`What is “spent” in paragraph 2 closest in meaning to?`,
+ o:[`Expensive`,`Used up`,`Brand-new`,`Stolen`], a:"B",
+ e:`<em>spent rocket stages</em> = các tầng tên lửa đã dùng hết nhiên liệu, không còn sử dụng → spent = <b>used up</b>.`},
+{n:24, q:`What is the main idea of paragraph 3?`,
+ o:[`Debris poses growing dangers, yet no one has reason to fund its removal.`,`The space station is regularly damaged by small fragments of debris.`,`Missile tests are now the single largest cause of debris in orbit.`,`The Kessler syndrome has already made most low orbits completely unusable.`], a:"A",
+ e:`Đoạn 3 nêu các nguy hiểm (va chạm, hội chứng Kessler) và kết thúc bằng: <em>“no single country or company has a strong incentive to pay the cost of cleaning it up”</em> → <b>rác vũ trụ ngày càng nguy hiểm nhưng không ai có động lực trả tiền dọn dẹp</b>. Kessler syndrome chỉ là nỗi lo, chưa xảy ra.`},
+{n:25, q:`What does “such rules” in paragraph 4 refer to?`,
+ o:[`Methods of capturing dead satellites with nets and arms`,`Laws governing the sale and safety of new cars on the roads`,`Shorter deadlines and pledges to stop creating new debris`,`Tests in which countries destroy their own satellites`], a:"C",
+ e:`“such rules” chỉ các quy định vừa nêu: FCC yêu cầu đưa vệ tinh ra khỏi quỹ đạo trong 5 năm (thay vì 25) và sáng kiến “Zero Debris” cam kết không tạo rác mới → <b>thời hạn ngắn hơn và cam kết không tạo thêm rác</b>.`},
+{n:26, q:`In which space (marked A, B, C and D in the passage) will the following sentence fit?`,
+ quote:`Most of these missions, however, are still experiments involving a single target.`,
+ o:[`A`,`B`,`C`,`D`], a:"D",
+ e:`Câu chèn nói <em>“these missions … are still experiments involving a single target”</em> → phải đứng sau câu về các công ty đang <b>thử nghiệm</b> cách bắt vệ tinh chết (nam châm, lưới, cánh tay robot) → <b>D</b>.`},
+{n:27, q:`According to paragraph 4, the author’s attitude toward the new regulations can be best described as`,
+ o:[`even-handed`,`scornful`,`enthusiastic`,`indifferent`], a:"A",
+ e:`Tác giả nêu cả ý kiến ủng hộ (<em>Supporters argue …</em>) và phê phán (<em>Critics point out …</em>) mà không đứng hẳn về phía nào → <b>even-handed</b> (khách quan, cân bằng).`},
+{n:28, q:`What can the phrase “tow away” in paragraph 4 be best replaced by?`,
+ o:[`repair`,`remove`,`sell`,`insure`], a:"B",
+ e:`<em>“nobody has worked out who should tow away the old ones”</em> — “kéo đi” những chiếc xe cũ ám chỉ việc dọn bỏ rác vũ trụ có sẵn → tow away = <b>remove</b>.`},
+{n:29, q:`Which of the following best describes the tone of the author in this passage?`,
+ o:[`playful`,`triumphant`,`indifferent`,`concerned`], a:"D",
+ e:`Tác giả liên tục nhấn mạnh nguy cơ (va chạm, chuỗi phản ứng, quỹ đạo không dùng được) và kết bằng hình ảnh <em>“even the vast emptiness of space can be polluted”</em> → giọng <b>lo ngại (concerned)</b>.`},
+{n:30, q:`Which of the following could best describe the message that the author wants to pass to readers?`,
+ o:[`Companies should stop launching internet satellites immediately.`,`Keeping space usable requires both stricter rules and real clean-up.`,`Astronomers should move all of their telescopes far into outer space.`,`Space debris is only a minor problem that will soon solve itself.`], a:"B",
+ e:`Bài nêu quy định mới là cần thiết nhưng chưa đủ, và việc dọn rác cũ vẫn khó khăn → thông điệp: <b>giữ cho không gian dùng được cần cả quy định chặt hơn lẫn việc dọn dẹp thực sự</b>.`},
+// ---------- PASSAGE 4 ----------
+{n:31, q:`The word “they” in paragraph 2 refers to`,
+ o:[`the fingertips`,`the ridges`,`the plastic sheets`,`the researchers`], a:"D",
+ e:`<em>when researchers in 2009 measured the friction …, <u>they</u> found that fingerprints actually reduced friction</em> → người “phát hiện” là <b>the researchers</b>.`},
+{n:32, q:`According to the passage, when do fingerprints develop?`,
+ o:[`During the first half of pregnancy`,`In the first few months after birth`,`During the final weeks before birth`,`Gradually throughout early childhood`], a:"A",
+ e:`Đoạn 6: vân tay hình thành <em>“between roughly the tenth and sixteenth weeks of pregnancy”</em> → tuần 10–16 thuộc <b>nửa đầu thai kỳ</b> (thai kỳ khoảng 40 tuần).`},
+{n:33, q:`The word “amplified” in paragraph 4 is closest in meaning to`,
+ o:[`reduced`,`recorded`,`concentrated`,`strengthened`], a:"D",
+ e:`<em>a ridged surface greatly amplified the vibrations</em> = bề mặt có vân làm rung động mạnh lên rất nhiều → amplified = <b>strengthened</b>.`},
+{n:34, q:`According to the passage, what is <u>not</u> true about the grip theory?`,
+ o:[`Experiments confirmed it on smooth plastic surfaces.`,`It likens fingertip ridges to the tread on tyres.`,`For many years it was accepted without being tested.`,`It may still hold true for rough or wet surfaces.`], a:"A",
+ e:`Đoạn 2: thí nghiệm năm 2009 trên tấm nhựa trơn cho thấy vân tay <em>“actually reduced friction”</em> → thí nghiệm <b>không</b> xác nhận mà còn đi ngược lại thuyết “bám”. Các ý còn lại đều đúng: so với gai lốp, được mặc định đúng lâu nay, có thể đúng trên bề mặt ráp/ướt.`},
+{n:35, q:`What does Dr. Hartley mean when he says, “Our fingertips may be less like the tread of a tyre and more like the needle of a record player”?`,
+ o:[`Fingertips work best while people are listening to vinyl records.`,`The ridges may serve feeling surfaces more than gripping them.`,`Fingerprints gradually wear down over time like car tyres.`,`Record players were designed by copying human fingertips.`], a:"B",
+ e:`Gai lốp tượng trưng cho độ bám; kim máy hát tượng trưng cho việc “đọc” bề mặt. Ông nói tiếp: <em>“The ridges turn texture into vibration, and vibration into information”</em> → <b>vân tay có thể dùng để cảm nhận bề mặt hơn là để bám</b>.`},
+{n:36, q:`Which of the following statements would the physicists who built the artificial fingertip most probably support?`,
+ o:[`Fingerprints exist mainly to protect the skin from blisters.`,`Ridged skin makes vibrations from fine textures easier to detect.`,`Smooth fingertips are far better at sensing silk than ridged ones.`,`Fingerprints serve no real purpose in the human body at all.`], a:"B",
+ e:`Nhóm vật lý thấy bề mặt có vân <em>“greatly amplified the vibrations … across a finely textured material”</em>, gợi ý vân tay giúp nhận biết kết cấu mịn → họ sẽ ủng hộ: <b>da có vân giúp phát hiện rung động từ kết cấu mịn dễ hơn</b>.`},
+{n:37, q:`According to the passage, which is most likely supported by the scientists who call the debate misleading?`,
+ o:[`The touch theory has been completely disproved by experiments.`,`Grip is the only function that fingerprints really perform.`,`The ridges probably assist both in feeling and in holding objects.`,`Fingerprints are too mysterious to be studied scientifically.`], a:"C",
+ e:`Các nhà khoa học này cho rằng hai chức năng <em>“are not mutually exclusive”</em>: <em>“Ridges that help us to feel an object may also help us to hold it securely”</em> → <b>vân tay có thể vừa giúp cảm nhận vừa giúp cầm nắm</b>.`},
+{n:38, q:`Which of the following is <u>not</u> mentioned as a possible function of fingerprints?`,
+ o:[`Draining water from wet surfaces`,`Helping to control body temperature`,`Preventing blisters on the skin`,`Sensing fine differences in texture`], a:"B",
+ e:`Bài nêu: thoát nước trên bề mặt ướt (<em>allow water to drain away</em>), giảm phồng rộp (<em>reducing the risk of blisters</em>), cảm nhận kết cấu mịn (<em>detect fine textures</em>). <b>Điều hoà thân nhiệt</b> không được nhắc đến.`},
+{n:39, q:`Which of the following conclusions can be drawn from this passage?`,
+ o:[`Their purpose remains uncertain, though several roles seem plausible.`,`Fingerprints have been proved to improve grip on every kind of surface.`,`Identical twins have been shown to share exactly the same fingerprints.`,`Alan Turing personally discovered how human fingerprints form in the womb.`], a:"A",
+ e:`Câu kết: <em>“fingerprints remain remarkably mysterious”</em>, trong khi bài đã nêu nhiều chức năng khả dĩ (bám trên bề mặt ướt, cảm nhận) → <b>chức năng thật sự vẫn chưa rõ, dù có vài vai trò hợp lý</b>. Turing chỉ đề xuất cơ chế cho sọc/đốm ở động vật; cặp song sinh có vân tay khác nhau.`},
+{n:40, q:`Which of the following best describes the organization of this passage?`,
+ o:[`A single theory is described and then confirmed by several independent experiments.`,`The history of fingerprinting in police work is presented in chronological order.`,`A question is raised, rival theories are tested, and pattern formation is explained.`,`Two types of fingerprint are compared, and their many differences are listed in detail.`], a:"C",
+ e:`Bài mở bằng câu hỏi “vì sao có vân tay”, rồi xem xét lần lượt các thuyết (bám – cảm nhận) cùng thí nghiệm kiểm chứng, sau đó giải thích vân tay hình thành thế nào → <b>đặt câu hỏi – kiểm tra các thuyết – giải thích sự hình thành</b>.`},
+];
+
+/* =========================================================
+   TRẠNG THÁI
+   ========================================================= */
+const TOTAL = QS.length, DURATION = 60*60*1000, STORE = "reading-test-6-v1";
+const QMAP = {}; QS.forEach(q => QMAP[q.n] = q);
+const partOf = n => PARTS.find(p => n >= p.from && n <= p.to).id;
+
+let S = load() || fresh();
+let view = "start", curPart = 1, onlyWrong = false, tick = null;
+
+function fresh(){ return {answers:{}, endTime:null, submitted:false, submittedAt:null, auto:false}; }
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const answeredCount = (from=1,to=TOTAL) => { let c=0; for(let i=from;i<=to;i++) if(S.answers[i]) c++; return c; };
+
+/* =========================================================
+   TABS
+   ========================================================= */
+function renderTabs(){
+  if(view === "start"){ $("tabs").innerHTML = ""; return; }
+  let h = PARTS.map(p => {
+    const c = S.submitted ? scorePart(p).ok : answeredCount(p.from,p.to);
+    const active = (view==="part" && curPart===p.id) ? " active" : "";
+    return `<button class="tab${active}" data-part="${p.id}">Phần ${p.id}<span class="cnt">${c}/10${S.submitted?" đúng":""}</span></button>`;
+  }).join("");
+  if(S.submitted) h += `<button class="tab${view==="results"?" active":""}" data-go="results">Kết quả</button>`;
+  else h += `<button class="tab${view==="summary"?" active":""}" data-go="summary">Kiểm tra &amp; Nộp bài</button>`;
+  $("tabs").innerHTML = h;
+}
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.part) showPart(+b.dataset.part);
+  else if(b.dataset.go === "summary") showSummary();
+  else if(b.dataset.go === "results") showResults();
+});
+
+function show(id){
+  ["startView","partView","summaryView","resultsView"].forEach(v => $(v).classList.toggle("hidden", v!==id));
+}
+
+/* =========================================================
+   PART VIEW
+   ========================================================= */
+function showPart(p, focusQ){
+  view = "part"; curPart = p; show("partView");
+  const P = PARTS[p-1];
+  $("passagePanel").innerHTML =
+    `<p class="p-label">${P.label} · Questions ${P.from}–${P.to}</p>` +
+    (P.title ? `<h2>${P.title}</h2>` : `<h2>${P.label}</h2>`) +
+    `<p class="hint">Từ/cụm từ được hỏi được gạch chân, số nhỏ bên cạnh là số câu hỏi. Bấm vào để xem câu hỏi tương ứng.</p>` +
+    P.html;
+  $("passagePanel").scrollTop = 0;
+  renderQuestions();
+  renderTabs(); updateMobileCount();
+  if(focusQ){ setMobile("questions"); setTimeout(()=>focusQuestion(focusQ), 30); }
+}
+
+function renderQuestions(){
+  const P = PARTS[curPart-1], review = S.submitted;
+  let h = `<div class="q-head"><h2>Questions ${P.from}–${P.to}</h2>` +
+          (review ? "" : `<span class="muted" id="partCount">Đã làm ${answeredCount(P.from,P.to)}/10</span>`) + `</div>`;
+  if(review){
+    h += `<label class="review-bar"><input type="checkbox" id="onlyWrong" ${onlyWrong?"checked":""}> Chỉ hiện câu sai và câu chưa làm</label>`;
+  }
+  for(let n=P.from;n<=P.to;n++){
+    const q = QMAP[n], mine = S.answers[n];
+    const hasRef = P.html.includes(`data-q="${n}"`);
+    let badge = "", cls = "q" + (mine ? " answered" : "");
+    if(review){
+      if(!mine){ badge = `<span class="badge skip">Chưa làm</span>`; }
+      else if(mine === q.a){ badge = `<span class="badge ok">Đúng</span>`; }
+      else { badge = `<span class="badge bad">Sai</span>`; }
+      if(onlyWrong && mine === q.a) cls += " hidden";
+    }
+    h += `<div class="${cls}" id="q${n}"><div class="q-top"><div class="qnum">${n}</div><p class="qtext">${q.q}${badge}</p></div>`;
+    if(q.quote) h += `<div class="quote">${q.quote}</div>`;
+    if(hasRef) h += `<button class="find" data-find="${n}">Tìm trong bài đọc</button>`;
+    h += `<div class="opts${review?" reviewing":""}" role="radiogroup" aria-label="Câu ${n}">`;
+    ["A","B","C","D"].forEach((L,i) => {
+      let oc = "opt";
+      if(review){ if(L===q.a) oc += " correct"; else if(L===mine) oc += " wrong"; }
+      h += `<label class="${oc}"><input type="radio" name="q${n}" value="${L}" ${mine===L?"checked":""} ${review?"disabled":""}><span class="letter">${L}</span><span>${q.o[i]}</span></label>`;
+    });
+    h += `</div>`;
+    if(review){
+      h += `<div class="exp"><b class="key">Đáp án: ${q.a}.</b> ${mine && mine!==q.a ? `Bạn chọn ${mine}. ` : (!mine ? "Bạn chưa chọn đáp án. " : "")}${q.e}</div>`;
+    }
+    h += `</div>`;
+  }
+  h += `<div class="nav-row">`;
+  h += curPart>1 ? `<button class="btn" data-nav="prev">← Phần ${curPart-1}</button>` : `<span></span>`;
+  if(curPart<4) h += `<button class="btn primary" data-nav="next">Phần ${curPart+1} →</button>`;
+  else h += review ? `<button class="btn primary" data-nav="results">Xem kết quả →</button>`
+                   : `<button class="btn primary" data-nav="summary">Kiểm tra &amp; Nộp bài →</button>`;
+  h += `</div>`;
+  $("qPanel").innerHTML = h;
+  $("qPanel").scrollTop = 0;
+}
+
+$("qPanel").addEventListener("change", e => {
+  if(e.target.id === "onlyWrong"){ onlyWrong = e.target.checked; renderQuestions(); return; }
+  if(e.target.type !== "radio" || S.submitted) return;
+  const n = +e.target.name.slice(1);
+  S.answers[n] = e.target.value; save();
+  $("q"+n).classList.add("answered");
+  const P = PARTS[curPart-1];
+  const pc = $("partCount"); if(pc) pc.textContent = `Đã làm ${answeredCount(P.from,P.to)}/10`;
+  renderTabs(); updateMobileCount();
+});
+$("qPanel").addEventListener("click", e => {
+  const f = e.target.closest("[data-find]");
+  if(f){
+    setMobile("passage");
+    const r = $("passagePanel").querySelector(`.ref[data-q="${f.dataset.find}"]`);
+    if(r){ r.scrollIntoView({behavior:"smooth",block:"center"}); r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash"); }
+    return;
+  }
+  const nav = e.target.closest("[data-nav]"); if(!nav) return;
+  const d = nav.dataset.nav;
+  if(d==="prev") showPart(curPart-1);
+  else if(d==="next") showPart(curPart+1);
+  else if(d==="summary") showSummary();
+  else if(d==="results") showResults();
+});
+$("passagePanel").addEventListener("click", e => {
+  const r = e.target.closest(".ref"); if(!r) return;
+  setMobile("questions"); focusQuestion(+r.dataset.q);
+});
+
+function focusQuestion(n){
+  const el = $("q"+n); if(!el) return;
+  el.classList.remove("hidden");
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  el.classList.add("focus"); setTimeout(()=>el.classList.remove("focus"), 1600);
+}
+
+/* Mobile switch */
+function setMobile(which){
+  $("partView").dataset.show = which;
+  $("mswitch").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.show===which));
+}
+$("mswitch").addEventListener("click", e => { const b = e.target.closest("button"); if(b) setMobile(b.dataset.show); });
+function updateMobileCount(){
+  const P = PARTS[curPart-1];
+  $("mcnt").textContent = S.submitted ? `(${scorePart(P).ok}/10 đúng)` : `(${answeredCount(P.from,P.to)}/10)`;
+}
+
+/* =========================================================
+   SUMMARY (trước khi nộp)
+   ========================================================= */
+function showSummary(){
+  view = "summary"; show("summaryView"); renderTabs();
+  const done = answeredCount(), left = TOTAL - done;
+  const missing = QS.filter(q => !S.answers[q.n]).map(q => q.n);
+  let cells = QS.map(q => `<button class="cell${S.answers[q.n]?" done":""}" data-q="${q.n}" title="Câu ${q.n}">${q.n}</button>`).join("");
+  let perPart = PARTS.map(p => `<div><b>Phần ${p.id}</b> · đã làm ${answeredCount(p.from,p.to)}/10</div>`).join("");
+  $("summaryView").innerHTML = `
+  <div class="center">
+    <div class="card">
+      <h2>Kiểm tra bài làm trước khi nộp</h2>
+      <div class="stats">
+        <div class="stat info"><b>${done}</b><span>câu đã hoàn thành</span></div>
+        <div class="stat skip"><b>${left}</b><span>câu chưa hoàn thành</span></div>
+        <div class="stat info"><b id="sumTime">--:--</b><span>thời gian còn lại</span></div>
+      </div>
+      ${left ? `<div class="missing">Bạn còn <b>${left}</b> câu chưa làm: ${missing.map(n=>`<a href="#" data-q="${n}" style="color:inherit;font-weight:700">${n}</a>`).join(", ")}. Bấm vào số câu để quay lại làm.</div>`
+             : `<div class="missing all">Bạn đã hoàn thành tất cả 40 câu. Bạn có thể xem lại hoặc nộp bài ngay.</div>`}
+      <div class="legend"><span><i style="background:var(--accent)"></i>Đã làm</span><span><i style="border:1.5px solid var(--line);background:var(--surface)"></i>Chưa làm</span></div>
+      <div class="grid40" id="grid">${cells}</div>
+      <div class="parts-list">${perPart}</div>
+      <div class="actions">
+        <button class="btn" id="backBtn">← Quay lại Phần 4</button>
+        <button class="btn primary big" id="submitBtn">Nộp bài</button>
+      </div>
+    </div>
+  </div>`;
+  updateTimer();
+  $("summaryView").scrollTop = 0;
+  $("summaryView").querySelectorAll("[data-q]").forEach(el => el.addEventListener("click", ev => {
+    ev.preventDefault(); const n = +el.dataset.q; showPart(partOf(n), n);
+  }));
+  $("backBtn").onclick = () => showPart(4);
+  $("submitBtn").onclick = () => {
+    const l = TOTAL - answeredCount();
+    confirmBox(
+      "Nộp bài?",
+      l ? `Bạn còn ${l} câu chưa hoàn thành. Sau khi nộp sẽ không thể sửa đáp án. Bạn có chắc muốn nộp bài?`
+        : "Bạn đã làm đủ 40 câu. Sau khi nộp sẽ không thể sửa đáp án.",
+      "Nộp bài", () => submit(false)
+    );
+  };
+}
+
+/* =========================================================
+   NỘP BÀI & KẾT QUẢ
+   ========================================================= */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted = true; S.auto = auto; S.submittedAt = Math.min(Date.now(), S.endTime || Date.now());
+  save(); stopTimer(); $("timer").classList.add("hidden");
+  onlyWrong = false; closeModal(); showResults();
+}
+
+function scorePart(p){
+  let ok=0, bad=0, skip=0;
+  for(let n=p.from;n<=p.to;n++){ const m=S.answers[n]; if(!m) skip++; else if(m===QMAP[n].a) ok++; else bad++; }
+  return {ok,bad,skip};
+}
+
+function showResults(){
+  view = "results"; show("resultsView"); renderTabs();
+  let ok=0,bad=0,skip=0;
+  PARTS.forEach(p => { const s=scorePart(p); ok+=s.ok; bad+=s.bad; skip+=s.skip; });
+  const pct = Math.round(ok/TOTAL*100), ten = (ok/TOTAL*10).toFixed(2).replace(/\.?0+$/,"");
+  const used = S.endTime ? Math.max(0, S.submittedAt - (S.endTime - DURATION)) : 0;
+  const um = Math.floor(used/60000), us = Math.floor(used%60000/1000);
+  const C = 2*Math.PI*54, dash = C*ok/TOTAL;
+  const cells = QS.map(q => { const m=S.answers[q.n]; const c = !m ? "skip" : (m===q.a ? "ok" : "bad");
+    return `<button class="cell ${c}" data-q="${q.n}" title="Câu ${q.n}">${q.n}</button>`; }).join("");
+  const bars = PARTS.map(p => { const s=scorePart(p);
+    return `<div class="bar-row"><b>Phần ${p.id}</b><div class="bar"><i style="width:${s.ok*10}%"></i></div><span>${s.ok}/10</span><button class="link" data-part="${p.id}">Xem đáp án</button></div>`; }).join("");
+  $("resultsView").innerHTML = `
+  <div class="center">
+    ${S.auto ? `<div class="banner warn">Hết giờ – bài làm đã được nộp tự động.</div>` : ""}
+    <div class="card">
+      <h2>Kết quả bài làm</h2>
+      <div class="score-hero">
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} ${C}"/></svg>
+          <div class="num"><div><b>${ok}</b><span>/40 câu đúng</span></div></div>
+        </div>
+        <div class="score-meta">
+          <p class="ten">Điểm hệ 10: ${ten}</p>
+          <p>Tỉ lệ đúng: ${pct}%</p>
+          <p>Thời gian làm bài: ${um} phút ${us} giây</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat ok"><b>${ok}</b><span>Đúng</span></div>
+        <div class="stat bad"><b>${bad}</b><span>Sai</span></div>
+        <div class="stat skip"><b>${skip}</b><span>Chưa làm</span></div>
+      </div>
+      <div class="bars">${bars}</div>
+    </div>
+    <div class="card">
+      <h2>Bảng câu trả lời</h2>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Đúng</span><span><i style="background:var(--bad)"></i>Sai</span><span><i style="background:var(--warn-soft);border:1.5px solid var(--warn)"></i>Chưa làm</span></div>
+      <div class="grid40">${cells}</div>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 18px">Bấm vào số câu để xem đáp án đúng và giải thích chi tiết.</p>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Làm lại từ đầu</button>
+        <button class="btn primary" data-part="1">Xem giải thích đáp án →</button>
+      </div>
+    </div>
+  </div>`;
+  $("resultsView").scrollTop = 0;
+  $("resultsView").querySelectorAll("[data-part]").forEach(b => b.onclick = () => showPart(+b.dataset.part));
+  $("resultsView").querySelectorAll(".cell").forEach(b => b.onclick = () => { const n=+b.dataset.q; showPart(partOf(n), n); });
+  $("retryBtn").onclick = () => confirmBox("Làm lại từ đầu?", "Toàn bộ đáp án và kết quả hiện tại sẽ bị xoá.", "Làm lại", () => {
+    S = fresh(); save(); closeModal(); onlyWrong=false; view="start"; show("startView"); renderTabs(); setStartBtn();
+  });
+}
+
+/* =========================================================
+   ĐỒNG HỒ
+   ========================================================= */
+function fmt(ms){ ms=Math.max(0,ms); const t=Math.ceil(ms/1000), m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+function updateTimer(){
+  if(!S.endTime || S.submitted) return;
+  const left = S.endTime - Date.now();
+  $("timerText").textContent = fmt(left);
+  const st = $("sumTime"); if(st) st.textContent = fmt(left);
+  $("timer").classList.toggle("warn", left <= 10*60000 && left > 5*60000);
+  $("timer").classList.toggle("danger", left <= 5*60000);
+  if(left <= 0) submit(true);
+}
+function startTimer(){ $("timer").classList.remove("hidden"); updateTimer(); stopTimer(); tick = setInterval(updateTimer, 250); }
+function stopTimer(){ if(tick){ clearInterval(tick); tick=null; } }
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+let modalOk = null;
+function confirmBox(title, text, okLabel, onOk){
+  $("mTitle").textContent = title; $("mText").textContent = text; $("mOk").textContent = okLabel;
+  modalOk = onOk; $("modal").classList.remove("hidden"); $("mOk").focus();
+}
+function closeModal(){ $("modal").classList.add("hidden"); modalOk = null; }
+$("mCancel").onclick = closeModal;
+$("mOk").onclick = () => { if(modalOk) modalOk(); };
+$("modal").addEventListener("click", e => { if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("modal").classList.contains("hidden")) closeModal(); });
+
+/* =========================================================
+   KHỞI ĐỘNG
+   ========================================================= */
+function setStartBtn(){
+  const b = $("startBtn");
+  if(S.endTime && !S.submitted) b.textContent = `Tiếp tục làm bài (còn ${fmt(S.endTime-Date.now())})`;
+  else b.textContent = "Bắt đầu làm bài";
+}
+/* ===== NÚT THOÁT ===== */
+$("exitBtn").onclick = () => {
+  try{
+    if(window.top !== window.self){            // đang mở trong trang làm bài của website
+      window.top.location.href = window.top.location.origin + "/";
+      return;
+    }
+  }catch(e){}
+  if(document.referrer && history.length > 1){ history.back(); return; }
+  window.close();                              // mở trực tiếp file: thử đóng tab
+  setTimeout(() => { if(!window.closed) location.href = location.protocol.startsWith("http") ? location.origin + "/" : "about:blank"; }, 150);
+};
+$("startBtn").onclick = () => {
+  if(!S.endTime){ S.endTime = Date.now() + DURATION; save(); }
+  startTimer(); setMobile("passage"); showPart(1);
+};
+
+(function init(){
+  if(S.submitted){ showResults(); return; }
+  if(S.endTime && Date.now() >= S.endTime){ submit(true); return; }
+  if(S.endTime){ startTimer(); }
+  setStartBtn(); renderTabs();
+})();
+</script>
+</body>
+</html>
