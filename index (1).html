@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSTEP – Tan.ed</title>
+<link rel="stylesheet" href="kieu.css">
+<link rel="icon" href="logo.png">
+<style>
+/* --- Các khối bài tập --- */
+.khoi-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.khoi-nav a {
+  text-decoration: none; color: var(--chu); background: var(--the);
+  border: 1px solid var(--vien); border-radius: 999px;
+  padding: 6px 12px; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.khoi-nav a:hover { border-color: var(--chinh); }
+.khoi-nav b { color: var(--chinh); margin-left: 2px; }
+.khoi-nav a { display: inline-flex; align-items: center; gap: 6px; }
+.bt-nho { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--chinh); font-style: normal; }
+.khoi-nav svg, .khoi-dau .bieu-tuong svg {
+  width: 100%; height: 100%; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.khoi { margin: 0 0 26px; scroll-margin-top: 12px; }
+.khoi-dau {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--khoi-nen, var(--chinh)); color: var(--khoi-chu, #fff);
+  border: 1px solid var(--khoi-vien, transparent);
+  box-shadow: var(--khoi-bong, none);
+  border-radius: 12px; padding: 10px 14px; margin: 0 0 10px;
+}
+.khoi-dau .bieu-tuong {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  background: var(--khoi-nut, rgba(255,255,255,.22));
+  border: 1px solid var(--khoi-vien, transparent);
+  display: grid; place-items: center; padding: 8px; color: inherit;
+}
+.khoi-dau h2 { margin: 0; font-size: 18px; flex: 1; min-width: 0; color: inherit; }
+.khoi-dau .dem-khoi {
+  background: var(--khoi-nut, rgba(255,255,255,.22));
+  border: 1px solid var(--khoi-vien, transparent);
+  border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.khoi .ds-bai { margin: 0; }
+.khoi-trong {
+  color: var(--phu); background: var(--the); border: 1px dashed var(--vien);
+  border-radius: 12px; padding: 14px 16px; margin: 0; font-size: 14px;
+}
+</style>
+<style>
+/* --- Phần giới thiệu (bấm để mở trang giới thiệu) --- */
+.gioi-thieu {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  text-decoration: none; text-align: center;
+  background: var(--the); border: 1px solid var(--vien); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 18px;
+  color: var(--chinh); font-size: 17px; font-weight: 700; letter-spacing: .5px;
+  box-shadow: var(--khoi-bong, none); transition: border-color .15s, transform .15s;
+}
+.gioi-thieu:hover { border-color: var(--chinh); transform: translateY(-1px); }
+.gt-mui {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--chinh); color: #fff; font-size: 15px;
+}
+</style>
+<script src="giaodien.js"></script>
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <img class="logo" src="logo.png" alt="VSTEP" style="object-fit:cover;background:none">
+    <div>
+      <h1>VSTEP</h1>
+      <p>Tan.ed</p>
+    </div>
+  </div>
+</header>
+
+<main class="khung">
+  <section class="thong-ke" aria-label="Statistics">
+    <div class="o-so"><b id="soTruyCap">…</b><span>Visits</span></div>
+    <div class="o-so"><b id="soLamBai">…</b><span>Attempts</span></div>
+    <div class="o-so"><b id="soBai">…</b><span>Exercises</span></div>
+  </section>
+
+  <a class="gioi-thieu" href="gioi-thieu.html">About VSTEP-HUB <span class="gt-mui" aria-hidden="true">→</span></a>
+  <a class="gioi-thieu" href="quy-doi-diem.html">Quy đổi điểm &amp; bậc VSTEP <span class="gt-mui" aria-hidden="true">→</span></a>
+  <a class="gioi-thieu" href="phieu-danh-gia.html">Phiếu chấm chi tiết Nói &amp; Viết (mẫu) <span class="gt-mui" aria-hidden="true">→</span></a>
+
+  <input id="oTim" class="tim" type="search" placeholder="Search exercises…" aria-label="Search exercises">
+  <nav id="khoiNav" class="khoi-nav" aria-label="Sections"></nav>
+  <div id="dsKhoi"></div>
+  <p id="thongBao" class="thong-bao">Loading exercises…</p>
+</main>
+
+<footer>VSTEP</footer>
+
+<script src="chung.js"></script>
+<script>
+(function () {
+  var CAP_NHAT_SAU = 5 * 60 * 1000;   // tự cập nhật số mỗi 5 phút
+  var oTruyCap = document.getElementById("soTruyCap");
+  var oLamBai  = document.getElementById("soLamBai");
+  var tb = document.getElementById("thongBao");
+  var oTim = document.getElementById("oTim");
+  var KHOA_DS = "vstep-ds-hien-" + khongGianDem();
+
+  // 1) Hiện NGAY số đã nhớ từ lần trước (không phải chờ)
+  hienSoNgay(oTruyCap, "truy-cap");
+  hienSoNgay(oLamBai, "lam-bai-tong");
+
+  // 2) Đếm lượt truy cập: mỗi phiên trình duyệt tính 1 lượt
+  if (!docTam("sessionStorage", "vstep-da-dem")) {
+    luuTam("sessionStorage", "vstep-da-dem", "1");
+    demTang("truy-cap").then(function (n) { oTruyCap.textContent = dinhDangSo(n); });
+  } else {
+    docSoDem("truy-cap").then(function (n) { oTruyCap.textContent = dinhDangSo(n); });
+  }
+  docSoDem("lam-bai-tong").then(function (n) { oLamBai.textContent = dinhDangSo(n); });
+
+  // 3) Danh sách bài, chia thành các khối theo kỹ năng
+  //    Bài được xếp vào khối dựa vào chữ trong tên bài (thẻ <title>) hoặc tên file:
+  //    FULL TEST / 4 SKILLS -> 4 Skills Test; LISTENING; READING; SPEAKING; WRITING.
+  var KHOI = [
+    { id: "4-skills",  ten: "VSTEP 4 Skills Test", icon: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>', mau: /(^|-)full(-|$)|4-?skills?|four-skills?|mock-test/ },
+    { id: "listening", ten: "VSTEP Listening",     icon: '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>', mau: /listening/ },
+    { id: "reading",   ten: "VSTEP Reading",       icon: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v14"/></svg>', mau: /reading/ },
+    { id: "speaking",  ten: "VSTEP Speaking",      icon: '<svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/></svg>', mau: /speaking/ },
+    { id: "writing",   ten: "VSTEP Writing",       icon: '<svg viewBox="0 0 24 24"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg>', mau: /writing/ }
+  ];
+  var KHOI_KHAC = { id: "khac", ten: "More exercises", icon: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>' };
+  var khung = document.getElementById("dsKhoi");
+  var nav = document.getElementById("khoiNav");
+
+  // Xếp bài vào khối: xét TÊN BÀI trước, chỉ khi tên bài không có chữ nào khớp mới xét tên file.
+  // Trong mỗi lần xét, chữ của kỹ năng (Listening/Reading/Speaking/Writing) được ưu tiên hơn chữ FULL/4 SKILLS.
+  function timKhoi(chu) {
+    if (!chu) return null;
+    for (var i = 1; i < KHOI.length; i++) if (KHOI[i].mau.test(chu)) return KHOI[i].id;
+    if (KHOI[0].mau.test(chu)) return KHOI[0].id;
+    return null;
+  }
+  function xepKhoi(muc) {
+    return timKhoi(vietTat(muc.title || "")) || timKhoi(vietTat(muc.file)) || KHOI_KHAC.id;
+  }
+
+  function veDanhSach(ds) {
+    // Sắp xếp: file có số thứ tự ở đầu tên (01_, 02-…) xếp trước theo số đó;
+    // các bài còn lại xếp theo TÊN BÀI hiển thị (Test 01, Test 02, Test 03…).
+    function soDau(f) { var m = /^(\d+)[\s._-]/.exec(f); return m ? parseInt(m[1], 10) : null; }
+    function tenHienThi(m) { return (m.title || tenTuFile(m.file)).trim(); }
+    ds = ds.slice().sort(function (a, b) {
+      var sa = soDau(a.file), sb = soDau(b.file);
+      if (sa !== null && sb !== null && sa !== sb) return sa - sb;
+      if ((sa === null) !== (sb === null)) return sa === null ? 1 : -1;
+      return tenHienThi(a).localeCompare(tenHienThi(b), "vi", { numeric: true, sensitivity: "base" });
+    });
+    document.getElementById("soBai").textContent = ds.length;
+    khung.innerHTML = ""; nav.innerHTML = "";
+    if (!ds.length) { tb.style.display = ""; tb.textContent = "No exercises yet."; return; }
+    tb.style.display = "none";
+
+    var nhom = {};
+    ds.forEach(function (m) { var k = xepKhoi(m); (nhom[k] = nhom[k] || []).push(m); });
+
+    KHOI.concat(nhom[KHOI_KHAC.id] ? [KHOI_KHAC] : []).forEach(function (k) {
+      var bai = nhom[k.id] || [];
+      var sec = document.createElement("section");
+      sec.className = "khoi"; sec.id = "khoi-" + k.id;
+      sec.innerHTML = '<div class="khoi-dau"><span class="bieu-tuong" aria-hidden="true">' + k.icon + '</span>' +
+        '<h2></h2><span class="dem-khoi">' + bai.length + (bai.length === 1 ? " exercise" : " exercises") + '</span></div>';
+      sec.querySelector("h2").textContent = k.ten;
+
+      var lien = document.createElement("a");
+      lien.href = "#khoi-" + k.id;
+      lien.innerHTML = '<i class="bt-nho" aria-hidden="true">' + k.icon + '</i><span></span><b>' + bai.length + '</b>';
+      lien.querySelector("span").textContent = k.ten.replace(/^VSTEP /, "");
+      nav.appendChild(lien);
+
+      if (!bai.length) {
+        var trong = document.createElement("p");
+        trong.className = "khoi-trong"; trong.textContent = "Coming soon.";
+        sec.appendChild(trong);
+      } else {
+        var ul = document.createElement("ul");
+        ul.className = "ds-bai";
+        bai.forEach(function (muc, i) {
+          var li = document.createElement("li");
+          li.dataset.tim = vietTat(muc.file) + " " + vietTat(muc.title || "");
+          li.dataset.khoa = khoaBai(muc.file);
+          var a = document.createElement("a");
+          a.href = "lam-bai.html?bai=" + encodeURIComponent(muc.file);
+          a.innerHTML =
+            '<span class="so-tt">' + (i + 1) + '</span>' +
+            '<span class="ten-bai"><strong></strong><small>Attempts: <span class="dl">…</span></small></span>' +
+            '<span class="nut-lam">Start</span>';
+          a.querySelector("strong").textContent = muc.title || tenTuFile(muc.file);
+          hienSoNgay(a.querySelector(".dl"), li.dataset.khoa);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+      }
+      khung.appendChild(sec);
+    });
+    locTheoTuKhoa();
+  }
+
+  function giaiMa(t) {
+    var tam = document.createElement("textarea");
+    tam.innerHTML = t;
+    return tam.value;
+  }
+
+  function capNhatSoTungBai() {
+    Array.prototype.forEach.call(khung.querySelectorAll("li[data-khoa]"), function (li) {
+      var o = li.querySelector(".dl");
+      docSoDem(li.dataset.khoa).then(function (n) { o.textContent = dinhDangSo(n); });
+    });
+  }
+
+  var dsCu = null;
+  try { dsCu = JSON.parse(docTam("localStorage", KHOA_DS) || "null"); } catch (e) {}
+  if (Array.isArray(dsCu) && dsCu.length) veDanhSach(dsCu);
+
+  layDanhSachBai().then(function (ds) {
+    // lấy tên bài: dùng tên đã nhớ nếu có, thiếu thì đọc từ file
+    var nhoTen = {};
+    (dsCu || []).forEach(function (m) { if (m.title) nhoTen[m.file] = m.title; });
+    return Promise.all(ds.map(function (m) {
+      if (m.title) return { file: m.file, title: giaiMa(m.title) };
+      return layTieuDe(m.file).then(function (t) { return { file: m.file, title: t || nhoTen[m.file] || "" }; });
+    }));
+  }).then(function (ds) {
+    if (!ds.length && Array.isArray(dsCu) && dsCu.length) ds = dsCu; // lỗi tạm thời: giữ danh sách cũ
+    luuTam("localStorage", KHOA_DS, JSON.stringify(ds));
+    veDanhSach(ds);
+    capNhatSoTungBai();
+  });
+
+  // 4) Tự cập nhật các con số mỗi 5 phút
+  setInterval(function () {
+    docSoDem("truy-cap").then(function (n) { oTruyCap.textContent = dinhDangSo(n); });
+    docSoDem("lam-bai-tong").then(function (n) { oLamBai.textContent = dinhDangSo(n); });
+    capNhatSoTungBai();
+  }, CAP_NHAT_SAU);
+
+  // 5) Ô tìm bài
+  function locTheoTuKhoa() {
+    var q = vietTat(oTim.value);
+    Array.prototype.forEach.call(khung.querySelectorAll(".khoi"), function (sec) {
+      var con = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll("li"), function (li) {
+        var hien = !q || li.dataset.tim.indexOf(q) !== -1;
+        li.style.display = hien ? "" : "none";
+        if (hien) con++;
+      });
+      sec.style.display = !q || con ? "" : "none";
+    });
+    nav.style.display = q ? "none" : "";
+  }
+  oTim.addEventListener("input", locTheoTuKhoa);
+})();
+</script>
+</body>
+</html>
