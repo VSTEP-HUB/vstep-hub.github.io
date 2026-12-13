@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Listening Comprehension 01 – The Natural Wonders of India</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5f6b7e; --line:#dfe4ec; --bg:#f4f6fa; --card:#fff;
+  --brand:#1f5fae; --brand-soft:#e7f0fb; --ok:#1e8a4c; --ok-soft:#e5f5ec; --bad:#c0392b; --bad-soft:#fbeaea; --warn:#b7791f; --warn-soft:#fdf3e1;
+  --head:56px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+header.top{height:var(--head);background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:600}
+header.top .sub{font-size:13px;opacity:.88}
+.btn{border:0;border-radius:8px;padding:10px 18px;background:var(--brand);color:#fff;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+/* start */
+#start{max-width:720px;margin:28px auto}
+#start h2{margin-top:0;font-size:22px}
+.field{margin:16px 0}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2px solid var(--line);border-radius:10px;padding:14px;background:#fff;text-align:left}
+.mode.sel{border-color:var(--brand);background:var(--brand-soft)}
+.mode b{display:block;margin-bottom:4px}
+.mode span{font-size:13.5px;color:var(--muted)}
+.info{background:var(--brand-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.info ul{margin:6px 0 0;padding-left:20px}
+#history{margin-top:18px;font-size:14px}
+#history table{width:100%;border-collapse:collapse}
+#history td,#history th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+/* split layout */
+#test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:calc(100vh - var(--head))}
+.left{padding:18px;overflow:auto;border-right:1px solid var(--line);background:#fff}
+.right{position:relative;overflow:auto;padding:18px 20px 40px;scroll-behavior:smooth}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.video #player,.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.shield{position:absolute;inset:0;z-index:5;background:transparent}
+.vmsg{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:20px;background:rgba(0,0,0,.82);font-size:15px}
+.vmsg a{color:#9fc6ff}
+.controls{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:18px;flex:none}
+.pbtn:disabled{background:#9db3d4;cursor:not-allowed}
+.track{flex:1;min-width:160px}
+.bar{position:relative;height:8px;background:#e3e8f0;border-radius:4px;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--brand);width:0}
+.times{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
+.status{font-size:13.5px;padding:8px 12px;border-radius:8px;background:var(--bg);margin-top:12px}
+.status.warn{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.panel{margin-top:16px}
+.count{font-weight:600;margin-bottom:8px}
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 0;font-size:13px;position:relative}
+.nav button.ans{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nav button.flag::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#e0a100}
+.nav button.r-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nav button.r-bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.legend{font-size:12.5px;color:var(--muted);margin:8px 0 14px}
+.directions{font-size:14px;margin-bottom:14px}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;scroll-margin-top:12px}
+.q.hl{box-shadow:0 0 0 2px var(--brand)}
+.qhead{display:flex;justify-content:space-between;gap:10px}
+.qtext{font-weight:600;margin-bottom:8px}
+.flagbtn{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12px;padding:3px 8px;color:var(--muted);height:fit-content;white-space:nowrap}
+.flagbtn.on{background:#fff6d9;border-color:#e0a100;color:#8a6200}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer;margin:2px 0}
+.opt:hover{background:var(--bg)}
+.opt input{margin-top:4px}
+.opt .l{font-weight:600;width:18px;flex:none}
+.opt.sel{background:var(--brand-soft);border-color:#bcd3f0}
+.opt.correct{background:var(--ok-soft);border-color:#9fd6b6}
+.opt.wrong{background:var(--bad-soft);border-color:#eab0aa}
+.locked .opt{cursor:default}
+.expl{margin-top:8px;font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.expl .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#fff;border:1px solid var(--line);margin-left:6px}
+.submitrow{text-align:center;margin:18px 0}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{flex:1;min-width:110px;background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--brand)}
+.stat span{font-size:13px;color:var(--muted)}
+.types{width:100%;border-collapse:collapse;font-size:14px}
+.types td,.types th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details.script{margin-top:16px}
+details.script summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.sline{font-size:14px;margin:6px 0}
+.sline .who{font-weight:600}
+.sline.foreign{color:var(--muted);font-style:italic}
+.modal{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:12px;padding:22px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@media (max-width:900px){
+  #test{display:block;height:auto}
+  .left{position:sticky;top:0;z-index:10;border-right:0;border-bottom:1px solid var(--line);padding:10px;overflow:visible}
+  .panel,.left .status{display:none}
+  .right{overflow:visible}
+  .modes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Listening Comprehension 01</h1><div class="sub">The Natural Wonders of India · Video · 40 câu hỏi</div></div>
+  <div class="sub" id="who"></div>
+</header>
+
+<!-- START -->
+<section id="start" class="card">
+  <h2>Luyện nghe hiểu qua video – The Natural Wonders of India</h2>
+  <div class="info">
+    Bạn sẽ xem một phim tài liệu về các kỳ quan thiên nhiên của Ấn Độ (video bên trái) và trả lời <b>40 câu hỏi trắc nghiệm</b> (bên phải). Câu hỏi xếp theo đúng thứ tự của video.
+    <ul>
+      <li>Cần có kết nối Internet để xem video.</li>
+      <li>Có thể dừng, tua và xem lại video bao nhiêu lần tùy ý.</li>
+      <li>Đọc lướt vài câu hỏi đầu trước khi bấm phát video.</li>
+      <li>Có thể đánh dấu ★ những câu muốn xem lại.</li>
+    </ul>
+  </div>
+  <button class="btn" id="begin" style="margin-top:16px">Bắt đầu làm bài</button>
+  <div id="history"></div>
+</section>
+
+<!-- TEST -->
+<div id="test" class="hidden">
+  <div class="left">
+    <div class="video">
+      <div id="player"></div>
+      <div class="vmsg hidden" id="vmsg"></div>
+    </div>
+    <div class="status" id="status">Đang tải video…</div>
+    <div class="panel">
+      <div class="count" id="count">Đã làm: 0/40</div>
+      <div class="nav" id="nav"></div>
+      <div class="legend" id="legend">Ô xanh: đã chọn đáp án · Chấm vàng: đánh dấu xem lại</div>
+    </div>
+  </div>
+  <div class="right" id="right">
+    <div class="card directions">
+      <b>Directions:</b> In this test, you will watch a documentary about the natural wonders of India and the people who live among them. There are FORTY questions, and they follow the order of the recording. Answer all the questions on the basis of what is stated or implied by the speakers. For each question, choose the right answer A, B, C or D.
+    </div>
+    <div id="qs"></div>
+    <div class="submitrow" id="submitrow"><button class="btn" id="submit">Nộp bài</button></div>
+    <div id="result" class="hidden"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="box">
+  <h3 id="mTitle"></h3><div id="mBody"></div>
+  <div class="acts"><button class="btn ghost" id="mCancel">Quay lại</button><button class="btn" id="mOk">Đồng ý</button></div>
+</div></div>
+
+<script>
+const DATA = {"q": [{"q": "According to the narrator, roughly what proportion of Indians live in the countryside?", "o": ["About 50 percent", "About 60 percent", "About 70 percent", "About 75 percent"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "About 70% of the population of India lives in rural parts."}, {"q": "What was the Rann of Kutch thousands of years ago?", "o": ["A shallow stretch of sea water", "A fertile plain used for farming", "A large lake filled by the rains", "A thick forest full of wildlife"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Thousands of years ago, it was a shallow arm of the Arabian Sea."}, {"q": "When does Lakshman work in the salt fields each year?", "o": ["From September to March", "From October to June", "From October to March", "From March to June"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Lakshman rises at dawn every morning between October and June to mine salt."}, {"q": "How much of India's salt is produced by farmers in the Rann of Kutch?", "o": ["Roughly 25 percent", "Roughly 50 percent", "Roughly 70 percent", "Roughly 75 percent"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Lakshman and his fellow farmers in the Rann of Kutch produce three-quarters of India's salt."}, {"q": "What is said about the method Lakshman uses to obtain salt?", "o": ["It dates back several generations", "It relies on heavy modern machinery", "It was introduced by foreign experts", "It changes after every monsoon"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Lakshman uses a technique to extract it that hasn't changed for over five generations."}, {"q": "Where does the salty water in Lakshman's pans come from?", "o": ["Rainwater collected in the monsoon", "Seawater carried in from the coast", "Temporary lakes left by the rain", "Water stored below the surface"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Lakshman uses solar pumps to fill the pans with saltwater from beneath the ground."}, {"q": "How much salt is ready to collect after about two weeks of work?", "o": ["Between 6 and 9 tons", "Between 10 and 13 tons", "Between 13 and 16 tons", "Between 20 and 30 tons"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "After 15 days of tough physical work, anywhere between 13 to 16 tons of salt is ready for harvest"}, {"q": "Why does the narrator mention the saying “Atithi Devo Bhava”?", "o": ["To explain why guests are deeply honoured", "To describe a prayer said before harvests", "To show the origin of a village's name", "To introduce a well-known Indian poem"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "Literally translated, it means: \"A guest is equivalent to God.\""}, {"q": "What does the narrator say about farming in Khichan?", "o": ["Most farmers grow rice and wheat", "Crops depend on the salt trade", "Good farmland is hard to find", "The birds help fertilise the soil"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Productive agricultural land is scarce."}, {"q": "According to legend, why did the birds get their name?", "o": ["They reminded a queen of elegant girls", "They were first seen near a French palace", "Their calls resemble a woman's voice", "They always travel in royal pairs"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "She believed the birds looked like graceful young women."}, {"q": "How much grain does Bhavar Ramji give the cranes over a season?", "o": ["About 1.2 million pounds", "About 1.4 million pounds", "About 2 million pounds", "About 6.6 million pounds"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "He feeds them nearly 1.4 million pounds of grain over six months between October and March."}, {"q": "Where does most of the birds' food come from?", "o": ["Funding from the state government", "Surplus crops from local farms", "Profits from the village market", "Contributions from global donors"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Most of this food is given to the villagers by donors from around the world."}, {"q": "How does the narrator portray the people of Khichan?", "o": ["As traders who sell grain abroad", "As generous and welcoming hosts", "As people afraid of wild birds", "As villagers who dislike tourists"], "t": "Ý kiến, thái độ", "tv": "Ý kiến, thái độ", "e": "a cozy winter home with Bhavar Ramji and the kind souls of Khichan"}, {"q": "Why does the narrator refer to India's share of the world's fresh water?", "o": ["To compare India with its neighbours", "To explain why the monsoon is weak", "To stress the need to save water", "To show that its rivers are polluted"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "Conservation of this precious resource is crucial in an arid state like Rajasthan."}, {"q": "How does the narrator describe the Chand Baori stepwell?", "o": ["As an impressive piece of design", "As a ruin in urgent need of repair", "As a simple, ordinary village well", "As a dangerous place for visitors"], "t": "Ý kiến, thái độ", "tv": "Ý kiến, thái độ", "e": "The villagers would walk 100 feet down this architectural marvel to fetch water."}, {"q": "What makes the student's school unusual?", "o": ["It can only be reached on foot", "It rests on the water's surface", "It teaches pupils how to fish", "It is the oldest in the region"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "But this school is unlike any other in India because it floats"}, {"q": "What are the phumdis made of?", "o": ["Bamboo poles tied with roots", "Rocks carried down by the river", "Layers of fossilised marble", "Dense soil and decaying plants"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The phumdis are made up of thickened soil, vegetation, and organic matter in various stages of decay."}, {"q": "What are the circular athaphums used for?", "o": ["Building homes for families", "Anchoring the floating school", "Raising and catching fish", "Growing vegetables for sale"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Fish farming is the Meitei's primary source of income."}, {"q": "What is the average depth of Loktak Lake?", "o": ["About 6.6 feet", "About 8.8 feet", "About 15 feet", "About 95 feet"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "It covers 95 square miles, but it's just 8.8 feet deep on average."}, {"q": "What is special about Keibul Lamjao National Park?", "o": ["No other national park floats like it", "It has World Heritage status already", "It covers the whole of Loktak Lake", "It was founded by the Meitei people"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "the only floating national park in the world"}, {"q": "Where does the monsoon first reach land?", "o": ["Meghalaya, in the northeast", "Kerala, in the southwest", "Rajasthan, in the northwest", "Gujarat, in the far west"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "It makes landfall over the state of Kerala on the southwest coast: the Indian monsoon."}, {"q": "What share of India's yearly rainfall does the monsoon bring?", "o": ["Around 20 percent", "Around 40 percent", "Around 70 percent", "Around 80 percent"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "This weather pattern delivers nearly 80% of India's annual rainfall."}, {"q": "Why is the approaching monsoon a problem for Kumaran?", "o": ["Fish swim away into the rivers", "Rough seas endanger his boat", "The harbour is closed to boats", "Fuel becomes too costly to buy"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The coming monsoon makes the sea choppy. Sudden downpours could flood the boat within minutes."}, {"q": "What helps Kumaran decide when to return to the harbour?", "o": ["Warnings broadcast on the radio", "A forecast on his mobile phone", "Signals from other fishing crews", "Advice passed on by his elders"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Kumaran must use the wisdom handed down to him through generations"}, {"q": "What can be inferred about the weeks after the monsoon arrives?", "o": ["Fishing will be difficult for a while", "Fish prices will drop very sharply", "The crew will move to another port", "Kumaran will give up fishing for good"], "t": "Suy luận, hàm ý", "tv": "Suy luận, hàm ý", "e": "large enough to feed their families over the lean days that lie ahead"}, {"q": "What causes the heavy rainfall in Meghalaya?", "o": ["Hot winds blowing from the desert", "Melting ice from the Himalaya", "Mountains force damp air upwards", "Storms forming over the rivers"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The mountains in Meghalaya, in the northeast of the country, push the warm, moist air above 4,000 feet."}, {"q": "What does Elbin do for a living?", "o": ["He guides tourists through caves", "He builds bridges over rivers", "He farms rice in the hills", "He transports goods on foot"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "He works as a porter and carries vital supplies by foot between communities"}, {"q": "Why can villages become isolated during the monsoon?", "o": ["Landslides block the main roads", "Porters refuse to work in the rain", "Swollen streams cannot be crossed", "Mist makes the paths invisible"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "these raging torrents of water feed into waterfalls and are impossible to wade across. Entire communities can be cut off."}, {"q": "What role does bamboo play in building a root bridge?", "o": ["It supports roots while they grow", "It becomes the bridge's lasting floor", "It is twisted to make the ropes", "It replaces roots that are too weak"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Eventually, the bamboos are removed."}, {"q": "How many people can a fully grown root bridge support at once?", "o": ["Up to 15 people", "Up to 25 people", "Up to 35 people", "Up to 250 people"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "It can hold as many as 35 people at one time."}, {"q": "How was the marble at Bhedaghat formed?", "o": ["Volcanic lava was cooled by the river", "Ancient fossils were crushed and heated", "An asteroid struck the area long ago", "Sand was pressed by flowing water"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The Earth's intense heat and pressure transformed them into a crystalline form."}, {"q": "Why is the marble in the gorge fairly soft?", "o": ["It formed quite recently", "It is constantly under water", "It is heated by hot springs", "It is rich in magnesium"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The marble here contains high amounts of magnesium. This makes the rocks soft."}, {"q": "What does the name “Dhuandhar” refer to?", "o": ["The great height of the falls", "The colour of the marble cliffs", "The mist that looks like smoke", "The sound of the falling water"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The river falls almost 100 feet, causing huge clouds of smoke-like mist."}, {"q": "What is the main focus of the narration about Lonar Lake?", "o": ["A lake that has puzzled scientists", "The search for fresh water in India", "How farmers use salty water for crops", "The wildlife living around a lake"], "t": "Ý chính", "tv": "Ý chính", "e": "Lonar Lake is a mystery."}, {"q": "What formed the hollow in which Lonar Lake lies?", "o": ["A collapsed ancient volcano", "A space rock hitting the Earth", "A river cutting through rock", "The collision of two continents"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Scientists believe that an asteroid weighing around 2 million tons crashed in central India around 50,000 years ago."}, {"q": "What is suggested about some organisms found in Lonar Lake?", "o": ["Their origins are fully understood", "They were brought by local farmers", "They cannot survive in salty water", "They may have come from beyond Earth"], "t": "Suy luận, hàm ý", "tv": "Suy luận, hàm ý", "e": "Some believe that the origins of a few of these life forms could lie elsewhere in our solar system."}, {"q": "What makes the BSF different from other armed forces?", "o": ["It recruits only female soldiers", "It patrols using desert vehicles", "It has camel units on active duty", "It guards both sea and land borders"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "It is the only armed force that has an operational camel contingent as a force multiplier."}, {"q": "How do the camels' wide feet help them?", "o": ["They let them run faster than horses", "They keep them steady on loose sand", "They protect them from the hot ground", "They help them find hidden water"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Their wide feet spread the load of their bodies to keep them stable on loose, shifting sands."}, {"q": "What does Julie do after discovering the footprints?", "o": ["She informs her commanding officer", "She follows them across the border", "She arrests a suspected smuggler", "She calls off the day's patrol"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Julie reports her findings to the post commander."}, {"q": "What is the main message of the documentary as a whole?", "o": ["India's wildlife is under serious threat", "Modern technology has changed rural India", "Water shortages threaten India's future", "Nature and people together shape India"], "t": "Ý chính", "tv": "Ý chính", "e": "India's spectacular landscape is shaped by its unique geography, history, and people."}], "k": "cddaacabcddabbccdbdbbcdaabbdabdacddacaca", "s": [{"w": "Narrator", "x": "India. Land of snow-capped mountains, dense jungles, vast deserts, and enchanting lakes.", "f": 0}, {"w": "Narrator", "x": "One of the most biodiverse countries in the world, India is home to countless species found nowhere else on Earth.", "f": 0}, {"w": "Narrator", "x": "This incredible aerial journey captures the nation's stunning natural wonders from above for the first time, showing how geography and the patterns of nature mold both the landscape and the lives of its people.", "f": 0}, {"w": "Narrator", "x": "India. Covering almost 1.2 million square miles and home to over a billion people, this vast country stretches nearly 2,000 miles from the warm Indian Ocean in the south to the mighty, frozen Himalaya mountains in the far north.", "f": 0}, {"w": "Narrator", "x": "Water is a precious natural resource here, especially for agriculture. About 70% of the population of India lives in rural parts. The majority of them depend on agriculture for their livelihoods. Some of these farmers living in desolate areas use water to cultivate a crop that is neither vegetable nor animal.", "f": 0}, {"w": "Narrator", "x": "Seen from above, the Rann of Kutch looks completely barren. \"Rann\" means desert. Thousands of years ago, it was a shallow arm of the Arabian Sea. The salt from the sea is now locked 20 to 30 feet below the cracked earth. Annual rains create temporary lakes. The temperature here can reach 122 degrees Fahrenheit.", "f": 0}, {"w": "Narrator", "x": "When this extreme heat begins to dry up the lake, farmers rush to harvest a valuable product. Lakshman rises at dawn every morning between October and June to mine salt.", "f": 0}, {"w": "Lakshman (Gujarati)", "x": "આ મીઠાનો ધંધો કરીએ છીએ. પચ્ચીસ વર્ષથી, એમનેમ. ગરમીનો મીઠાનો ધંધો હું કરું છું. ઉનાળો હોય કે શિયાળો હોય, એમનેમ ધંધો કરું છું. અને મને આ એક ઘર જેવું જ લાગે છે બધુંય. અને કાયમના કામ કરું એમનેમ.", "f": 1}, {"w": "Narrator", "x": "Lakshman is a salt farmer from the Agariya community. The name is derived from the word \"agar\", meaning salt in Gujarati, one of India's 22 official languages. Lakshman and his fellow farmers in the Rann of Kutch produce three-quarters of India's salt. The earlier they start piling the salt, the more they will earn.", "f": 0}, {"w": "Narrator", "x": "Lakshman uses a technique to extract it that hasn't changed for over five generations. First, he uses his own body weight to level out the earth into shallow flat basins called pans. Our aerial view reveals these roughly rectangular pans which spring up after the monsoon season. Lakshman uses solar pumps to fill the pans with saltwater from beneath the ground.", "f": 0}, {"w": "Narrator", "x": "The hot sun starts to evaporate the water. The salt that is left behind crystallizes. Lakshman uses a salt rake to loosen the crystals from the soil. He tends to his pans 10 hours a day to ensure maximum yield. After 15 days of tough physical work, anywhere between 13 to 16 tons of salt is ready for harvest and then selling at the market.", "f": 0}, {"w": "Lakshman (Gujarati)", "x": "અમારા બાપ-દાદા આના ધંધો કરતા હતા. અને એની અહીંની પર હું આના ધંધો કરું છું.", "f": 1}, {"w": "Narrator", "x": "Lakshman will keep working until June, when the ground has given up all the salt it can for this season.", "f": 0}, {"w": "Narrator", "x": "India is on the crossroads between the East and the West. It has welcomed visitors for millennia. This spirit is part of its culture and tradition. Indians believe in an ancient line in the Hindu scriptures that reads: \"Atithi Devo Bhava.\" Literally translated, it means: \"A guest is equivalent to God.\"", "f": 0}, {"w": "Narrator", "x": "This philosophy represents a unique relationship of a host and guest, irrespective of where they come from. One particular village in the state of Rajasthan in the northwest welcomes a special kind of guest each fall.", "f": 0}, {"w": "Narrator", "x": "Nearly 500 miles away from the Rann of Kutch is a town called Khichan. A section of the state is engulfed in the Great Indian Thar Desert. The town receives very little rainfall. Productive agricultural land is scarce. Although grain is a precious commodity here, one of Khichan's residents pours out dozens of bags onto the ground.", "f": 0}, {"w": "Narrator", "x": "Bhavar Ramji has done this every day between September and March for the past 10 years. A ritual he has maintained to host a special visitor. This is the reason why: the demoiselle crane.", "f": 0}, {"w": "Narrator", "x": "Legend says the infamous French queen, Marie Antoinette, named them in the 18th century. She believed the birds looked like graceful young women. Come September, and thousands of these hungry birds fill the sky above Khichan.", "f": 0}, {"w": "Local resident (Hindi)", "x": "तादाद करीब पैंतीस हजार जाती है, चालीस हजार चली जाती है। ज्यादा सर्दी, ज्यादा आती है। सर्दी कम है तो कम आ जाती है।", "f": 1}, {"w": "Narrator", "x": "The cranes are seasonal visitors to India. They spend the summer months in Mongolia. When the temperature drops, they embark on an epic journey, following an ancient migratory route. They fly south at an altitude of about 26,000 feet over the Himalayas. It's a journey of approximately two weeks.", "f": 0}, {"w": "Narrator", "x": "Khichan has become a destination for the demoiselle cranes for approximately 70 years. Villagers like Bhavar Ramji take this age-old tradition forward. He understands the value of feeding these birds through the winter months. He feeds them nearly 1.4 million pounds of grain over six months between October and March. That is enough to make close to 2 million loaves of bread.", "f": 0}, {"w": "Narrator", "x": "Most of this food is given to the villagers by donors from around the world.", "f": 0}, {"w": "Bhavar Ramji (Hindi)", "x": "इसके लिए बहुत पैसा आते हैं साहब। चंदा भी बहुत देते हैं, भरपूर देते हैं। ज्वार के लिए कोई कमी नहीं है, बहुत... अभी तो चारों गोदाम भरा हुआ है। इतनी ज्वार अभी आ गई।", "f": 1}, {"w": "Narrator", "x": "This generosity ensures the villagers of Khichan are able to feed and water the cranes that come to stay for the winter.", "f": 0}, {"w": "Local resident (Hindi)", "x": "बढ़िया लगता नहीं है, हमारा खीचन गांव ऐसा है। मार्च के बाद बहुत बुरा लगता है कि सूना-सूना हो जाता है गांव। ये बोलती नहीं है, घूमती नहीं है, बहुत सूना हो जाता है।", "f": 1}, {"w": "Narrator", "x": "The birds take to the wing when spring arrives. But they'll be back in six months to find a cozy winter home with Bhavar Ramji and the kind souls of Khichan. And with that, Bhavar Ramji's task will start all over again.", "f": 0}, {"w": "Narrator", "x": "India accounts for about 4% of the world's fresh water. Conservation of this precious resource is crucial in an arid state like Rajasthan. So, for nearly a thousand years, people in the village of Abhaneri used groundwater from this stepwell.", "f": 0}, {"w": "Narrator", "x": "The Chand Baori stepwell has 3,500 steps across 13 levels. The villagers would walk 100 feet down this architectural marvel to fetch water. Countless lives in Abhaneri relied on this remarkable water management system.", "f": 0}, {"w": "Narrator", "x": "Water also rules the lives of a unique group of people on the opposite side of the country, in the far northeast. It's early morning on Loktak Lake. A student arrives by boat at her elementary school. But this school is unlike any other in India because it floats—the first of its kind in the country.", "f": 0}, {"w": "Narrator", "x": "A bird's-eye view of Loktak reveals that the lake is covered in patches of vegetation floating on the surface of the water. Some are circular. Others are more irregular in shape and support structures like the school. These islands are called phumdis.", "f": 0}, {"w": "Narrator", "x": "The Meitei people have lived on them for hundreds of years. The phumdis are made up of thickened soil, vegetation, and organic matter in various stages of decay. On these phumdis, they build their homes, called phumsangs.", "f": 0}, {"w": "Narrator", "x": "At Loktak Lake, the Meitei have pioneered a unique fish-farming technique. They cut the phumdis into rectangular strips and arrange them in circular shapes called athaphums. Once the athaphum is anchored, a net is cast within it.", "f": 0}, {"w": "Narrator", "x": "Fish farming is the Meitei's primary source of income. Here, fishermen make their livelihood by catching 6.6 million pounds of fish every year. Loktak Lake is the largest body of fresh water in northeast India. It covers 95 square miles, but it's just 8.8 feet deep on average.", "f": 0}, {"w": "Narrator", "x": "The largest island spreads across an area of 15 square miles and supports the Keibul Lamjao National Park, the only floating national park in the world. Today, Loktak Lake and the surrounding area is in line to become a UNESCO World Heritage site. As the school day comes to an end for this young student, she journeys home by boat across this unique ecosystem she calls home.", "f": 0}, {"w": "Narrator", "x": "India covers 2.4% of the Earth's landmass. Some of the nation's most spectacular landscapes are molded by fresh water. Yet, it is a weather phenomenon that begins over the salty ocean that dictates the lives of Indians more than any other. It makes landfall over the state of Kerala on the southwest coast: the Indian monsoon.", "f": 0}, {"w": "Narrator", "x": "It has watered these lands for at least 40 million years. This weather pattern delivers nearly 80% of India's annual rainfall. It swells rivers and irrigates crops. Monsoon is a lifeline for India's millions of farmers.", "f": 0}, {"w": "Narrator", "x": "It's an early June morning in the village of Vizhinjam. Kumaran and his uncle are preparing to go fishing, as they do every day. The powerful swells of the Arabian Sea can sometimes make catching fish off Vizhinjam harbor a big challenge. And today, Kumaran has to battle more than just the moods of the sea.", "f": 0}, {"w": "Narrator", "x": "The dark clouds signal the approach of an occurrence that sweeps in from the ocean every year. The stormy weather poses a problem for fishermen like Kumaran.", "f": 0}, {"w": "Kumaran (Malayalam)", "x": "മഴ നല്ലതാണ്, മഴ എല്ലാവർക്കും നല്ലതാണ്. പക്ഷേ ഞങ്ങൾ പണിക്ക് പോകുമ്പോൾ മീൻ കിട്ടത്തില്ല അധികം. അതുകൊണ്ട് ഞങ്ങൾക്ക് കുടുംബത്തിൽ കഴിക്കാൻ പോലും ഇല്ലാതാകുന്ന ഒരുപാട് ദിവസമുണ്ട്. മഴ വന്നാൽ മീൻ പെരുത്ത് കിട്ടുന്ന ദിവസവും ഉണ്ടാകും. ഒരുപാട് ദിവസം മീൻ കിട്ടത്തില്ല.", "f": 1}, {"w": "Narrator", "x": "Kumaran and his crew venture far out to sea. The coming monsoon makes the sea choppy. Sudden downpours could flood the boat within minutes. Off the coast of Vizhinjam, Kumaran and his crew see the deadly storm brewing in the distance.", "f": 0}, {"w": "Narrator", "x": "Kumaran must use the wisdom handed down to him through generations to survive this encounter with nature and bring home the catch.", "f": 0}, {"w": "Kumaran (Malayalam)", "x": "ഇന്ന ദിശയ്ക്ക് ഇരുളേറുമ്പോൾ കാറ്റ് വരുന്നത് ഇങ്ങനെയാണ്, അപ്പോൾ നമ്മൾ എങ്ങനെ പോകണം വരണം എന്ന് പറഞ്ഞ് നമ്മുടെ മൂത്തവർ, വലിയവർ നമുക്ക് പറഞ്ഞു തന്നിട്ടുണ്ട്. ആ ദിശയിലാണ് ഞങ്ങൾ പോകുന്നതും അതനുസരിച്ച് പണിക്ക് പോകുമ്പോൾ തിരിച്ചു വരുന്നതും.", "f": 1}, {"w": "Narrator", "x": "Now the clouds tell Kumaran that the heavy rain is approaching. It is time to return to Vizhinjam harbor. Kumaran and his crew haul their lines. Safely back on the beach, they take stock of their day's work. They have a good catch—one that is large enough to feed their families over the lean days that lie ahead, and even have some leftover fish to sell in the market.", "f": 0}, {"w": "Narrator", "x": "The monsoon sweeps from the ocean northwards across India. The mountains in Meghalaya, in the northeast of the country, push the warm, moist air above 4,000 feet. The condensing clouds then burst and dump over 450 inches of rainfall each year on the land below. The result is the wettest place on Earth, and a unique challenge for the people who live here.", "f": 0}, {"w": "Narrator", "x": "Meghalaya is home to the Khasis, an indigenous tribe who have lived off this land for generations. Elbin is a Khasi born and raised in these hills, living in a village near Cherrapunji. He works as a porter and carries vital supplies by foot between communities along a network of ancient mountain paths.", "f": 0}, {"w": "Narrator", "x": "But Elbin must negotiate big natural obstacles along the way. A view from the air reveals how water shaped the rugged terrain here. Elbin must cross steep-sided gorges carved into the rock by fast-flowing streams to reach his destination. During the monsoon rains, these raging torrents of water feed into waterfalls and are impossible to wade across. Entire communities can be cut off.", "f": 0}, {"w": "Narrator", "x": "But the Khasi people have come up with an ingenious solution: bridges made from the roots of rubber trees.", "f": 0}, {"w": "Local resident (Hindi)", "x": "सबसे ज्यादा बारिश तो चेरापूंजी में हो। इसलिए वो रूट ब्रिज पहले वाला लोग तो बना लिया, क्योंकि अगर रूट ब्रिज नहीं बनाएगा तो हम लोग तो जाने नहीं मिलेंगे क्योंकि पानी ज्यादा भरा है ना।", "f": 1}, {"w": "Narrator", "x": "The Khasi people have built root bridges here for over a hundred years. They are made from exposed roots that grow big in the thin mountain soil. The Khasi train these roots to grow across the streams. The bridge builders then rope together multiple roots to make platforms, threading them across bamboo poles.", "f": 0}, {"w": "Narrator", "x": "They intertwine and grow stronger to make sturdy decks as the trees age over the decades. Eventually, the bamboos are removed. A mature root bridge can stretch up to 250 feet long. It can hold as many as 35 people at one time. Thanks to these ingenious root bridges, Elbin can safely cross the rivers that become swollen during the monsoon season and deliver supplies to Khasi villages across the mountains in Meghalaya.", "f": 0}, {"w": "Narrator", "x": "The landmass containing India was its own separate continent until 50 million years ago. The aftermath of its collision with Eurasia shaped India's landscape. And over the years, mighty geological formations have crafted many wonders of nature across the nation. One such site is situated in the heart of the country, in the state of Madhya Pradesh.", "f": 0}, {"w": "Narrator", "x": "It's early morning in Bhedaghat. A group of boys gather atop a cliff above the Narmada River. The boys' 100-foot-tall diving platform is made from a stack of marble. The rock started life as layers of fossil laid down over millions of years. The Earth's intense heat and pressure transformed them into a crystalline form.", "f": 0}, {"w": "Narrator", "x": "And over time, flowing water carved these marble rocks into a spectacular three-mile-long gorge. The marble here contains high amounts of magnesium. This makes the rocks soft.", "f": 0}, {"w": "Narrator", "x": "The strong flow of the Narmada has molded one of India's most spectacular natural wonders: the Dhuandhar Falls. \"Dhuandhar\" means \"flow of smoke.\" The river falls almost 100 feet, causing huge clouds of smoke-like mist. From here, the water moves upstream through the towering marble cliffs that make the perfect spots for cliff diving.", "f": 0}, {"w": "Narrator", "x": "There is one natural wonder in the country that owes its origin to something that is out of this world: Lonar Lake is a mystery. It is unlike any other body of water in India. The lake is 500 feet deep. The water here is both alkaline and saline, and on the banks are pools of fresh water. A clue to unlocking why lies in the lake's unique topography.", "f": 0}, {"w": "Narrator", "x": "From the air, we see that the lake sits in a depression, hemmed in on all sides by a steep, 450-foot-tall slope. What could create a lake with such bizarre topography? A curious terrain with patches of life and emptiness. A satellite view reveals the answer: Lonar Lake lies inside an impact crater.", "f": 0}, {"w": "Narrator", "x": "Scientists believe that an asteroid weighing around 2 million tons crashed in central India around 50,000 years ago. The crater filled with water, then life appeared. Around a decade ago, scientists discovered special organisms living in the water of Lonar Lake.", "f": 0}, {"w": "Narrator", "x": "Study suggests one type of bacteria here uses the Earth's magnetic field to navigate. Some believe that the origins of a few of these life forms could lie elsewhere in our solar system. Scientists continue their search for answers to the mystery of Lonar Lake.", "f": 0}, {"w": "Narrator", "x": "India's land border of over 9,000 miles circles some of the country's natural wonders. The political relationship between India and Pakistan can sometimes make these international borders some of the most volatile in the world. A border area with Pakistan is in the state of Rajasthan.", "f": 0}, {"w": "Narrator", "x": "The Thar Desert covers an area of over 77,000 square miles—roughly the same size as Nebraska in the United States. And the job of securing this 646-mile-long frontier falls on the elite Border Security Force, or BSF. Formed in 1965, it is considered India's first line of defense.", "f": 0}, {"w": "Narrator", "x": "It's 9:00 a.m. at a remote border post in Rajasthan. Constable Julie Devi assembles her squad. She's one of the Mahila Prahari, women soldiers who are tasked with monitoring the border here.", "f": 0}, {"w": "Julie Devi (Hindi)", "x": "मुझे यहां पे जॉब करते हुए 8 साल हो गए हैं। मेरे फादर बीएसएफ में थे। उनको देख के मुझे ऐसा लगा कि मैं भी ये यूनिफॉर्म है जो इसको पहनूं और बॉर्डर पे ड्यूटी करूं।", "f": 1}, {"w": "Commanding officer (Hindi)", "x": "सावधान! विश्राम! आज हम बीओपी नलका के एरिया ऑफ रिस्पॉन्सिबिलिटी में पेट्रोलिंग करने जा रहे हैं। आपके पेट्रोलिंग कमांडर होंगे कॉन्स्टेबल जूली देवी।", "f": 1}, {"w": "Narrator", "x": "Today, Julie must venture deep into the desert.", "f": 0}, {"w": "Julie Devi", "x": "Party, move!", "f": 0}, {"w": "Narrator", "x": "Their job is to guard the Indian borders against unlawful activities. Julie assigns three BSF soldiers to accompany her on patrol. The rest of the squad stays behind to guard the border post. Temperatures in the Thar Desert can reach up to 120 degrees Fahrenheit.", "f": 0}, {"w": "Julie Devi (Hindi)", "x": "सबसे बड़ा चैलेंज तो हमारे लिए राजस्थान में रहना है। और यहां पे सबसे डिफिकल्ट है यहां की गर्मी, यहां की धूल भरी आंधी, जो कि यहां पे थोड़ा ड्यूटी करने में प्रॉब्लम होता है।", "f": 1}, {"w": "Narrator", "x": "Despite the scorching heat and adverse conditions, the dedication of the BSF troops sets them a class apart. The BSF uses camels to navigate the desert. It is the only armed force that has an operational camel contingent as a force multiplier. Out on patrol, Julie and her three squad members each ride with a trained camel handler.", "f": 0}, {"w": "Narrator", "x": "These animals are perfectly adapted to operate here. Studies show they can survive without water for a long period of time. Their wide feet spread the load of their bodies to keep them stable on loose, shifting sands. When required, they can run at 40 miles an hour in short bursts.", "f": 0}, {"w": "Narrator", "x": "Julie reaches the location of some reported suspicious activity. She discovers footprints in this restricted area. It's likely they were made by a human. Julie believes the footprints are evidence of illegal movement. They could belong to a smuggler or a terrorist. Julie reports her findings to the post commander.", "f": 0}, {"w": "Julie Devi (Hindi)", "x": "अल्फा फाइव फोर, कंट्रोल रिपोर्ट ओवर। सर, हमें फुटप्रिंट मिला है।", "f": 1}, {"w": "Narrator", "x": "The commandant receives the incident report.", "f": 0}, {"w": "Julie Devi (Hindi)", "x": "सर हमारे एरिया देके काउंटरपार्ट की तरफ हरकत हुई है सर।", "f": 1}, {"w": "Commanding officer (Hindi)", "x": "इसके अलावा कोई हरकत?", "f": 1}, {"w": "Julie Devi (Hindi)", "x": "नो सर, इसके अलावा कोई हरकत नहीं हुई।", "f": 1}, {"w": "Narrator", "x": "All further action is classified. Julie and her team mount up and move out to continue the patrol. 550 Mahila Praharis like them monitor this stretch of India's border. They endure one of the harshest of India's natural wonders to keep their country safe and secure.", "f": 0}, {"w": "Narrator", "x": "India reveals a nation of spectacular and diverse natural wonders from above. Some are the work of mighty geological processes. Others are crafted by humans to overcome the challenges of their environment. India's spectacular landscape is shaped by its unique geography, history, and people.", "f": 0}]};
+const VIDEO_ID = "m1lTclSK5AE";
+(function(){
+"use strict";
+const L = "ABCD";
+const KEY = DATA.k.split("").map((c,i)=>L[(c.charCodeAt(0)-97-i*3%4+8)%4]);
+const Qs = DATA.q;
+const STORE = "vstep_listening_india_video_practice_v1";
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(STORE)) || {history:[]}; }catch(e){ return {history:[]}; } },
+  set(v){ try{ localStorage.setItem(STORE, JSON.stringify(v)); }catch(e){} }
+};
+const $ = id => document.getElementById(id);
+let mode = "practice", answers = Array(40).fill(null), flags = Array(40).fill(false);
+let player = null, ready = false, started = false, ended = false, submitted = false;
+let graceTimer = null, graceLeft = 300, pollTimer = null, lastT = 0;
+
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ----- start screen
+(function renderHistory(){
+  const h = store.get().history;
+  if(!h.length) return;
+  $("history").innerHTML = "<p><b>Kết quả các lần làm trước (lưu trên máy này)</b></p><table><tr><th>Ngày</th><th>Điểm</th></tr>" +
+    h.slice(-8).reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${r.score}/40</td></tr>`).join("") + "</table>";
+})();
+
+$("begin").onclick = () => {
+  $("start").classList.add("hidden"); $("test").classList.remove("hidden");
+  loadPlayer();
+};
+
+// ----- YouTube player
+function showVideoMsg(html){ $("vmsg").innerHTML = html; $("vmsg").classList.remove("hidden"); }
+const watchUrl = "https://www.youtube.com/watch?v=" + VIDEO_ID;
+function loadPlayer(){
+  if(location.protocol === "file:"){
+    $("status").innerHTML = "Lưu ý: YouTube có thể không phát video khi mở file trực tiếp từ máy. Nếu video báo lỗi, hãy mở bài qua trang web (ví dụ VSTEP-HUB).";
+  }
+  window.onYouTubeIframeAPIReady = createPlayer;
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = () => { $("status").textContent = "Không tải được video. Hãy kiểm tra kết nối Internet."; showVideoMsg(`Không tải được trình phát YouTube.<a href="${watchUrl}" target="_blank" rel="noopener">Mở video trên YouTube</a>`); };
+  document.head.appendChild(s);
+}
+function createPlayer(){
+  const exam = false;
+  player = new YT.Player("player", {
+    videoId: VIDEO_ID,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: { controls: exam?0:1, disablekb: exam?1:0, fs: exam?0:1, rel:0, modestbranding:1, playsinline:1, iv_load_policy:3, start:0,
+      origin: location.protocol.startsWith("http") ? location.origin : undefined },
+    events: {
+      onReady: () => {
+        ready = true;
+        if(location.protocol !== "file:") $("status").textContent = "Dùng nút điều khiển của YouTube để dừng, tua hoặc xem lại.";
+      },
+      onError: e => {
+        const why = (e.data===101||e.data===150) ? "Chủ sở hữu không cho phép phát video này trên trang khác."
+                  : (e.data===153) ? "YouTube chặn phát khi mở file trực tiếp từ máy. Hãy mở bài qua trang web (http/https)."
+                  : "Video không phát được (mã lỗi " + e.data + ").";
+        showVideoMsg(`${why}<a href="${watchUrl}" target="_blank" rel="noopener">Mở video trên YouTube trong tab mới</a>`);
+        $("status").textContent = why;
+      }
+    }
+  });
+}
+
+// ----- questions
+function buildQuestions(){
+  $("qs").innerHTML = Qs.map((q,i)=>`
+    <div class="q" id="q${i}">
+      <div class="qhead"><div class="qtext">${i+1}. ${esc(q.q)}</div><button class="flagbtn" data-f="${i}" type="button">★ Xem lại</button></div>
+      ${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"><span class="l">${L[j]}.</span><span>${esc(o)}</span></label>`).join("")}
+      <div class="expl hidden" id="e${i}"></div>
+    </div>`).join("");
+  $("nav").innerHTML = Qs.map((_,i)=>`<button type="button" data-n="${i}">${i+1}</button>`).join("");
+  $("qs").addEventListener("change", e => {
+    if(submitted) return;
+    const i = +e.target.name.slice(1); answers[i] = +e.target.value; refresh(i);
+  });
+  $("qs").addEventListener("click", e => {
+    const f = e.target.closest(".flagbtn"); if(!f || submitted) return;
+    const i = +f.dataset.f; flags[i] = !flags[i]; f.classList.toggle("on", flags[i]); refresh(i);
+  });
+  $("nav").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const el = $("q"+b.dataset.n); goTo(el);
+  });
+}
+function goTo(el){
+  const r = $("right");
+  if(getComputedStyle($("test")).display === "grid") r.scrollTop = el.offsetTop - 12;
+  else el.scrollIntoView({behavior:"smooth"});
+  el.classList.add("hl"); setTimeout(()=>el.classList.remove("hl"), 1200);
+}
+function refresh(i){
+  const nb = $("nav").children[i];
+  nb.classList.toggle("ans", answers[i]!==null); nb.classList.toggle("flag", flags[i]);
+  document.querySelectorAll(`#q${i} .opt`).forEach((el,j)=>el.classList.toggle("sel", answers[i]===j));
+  $("count").textContent = `Đã làm: ${answers.filter(a=>a!==null).length}/40`;
+}
+buildQuestions();
+
+// ----- modal
+function ask(title, body, okText){
+  return new Promise(res=>{
+    $("mTitle").textContent = title; $("mBody").innerHTML = body; $("mOk").textContent = okText || "Đồng ý";
+    $("modal").classList.remove("hidden");
+    const close = v => { $("modal").classList.add("hidden"); $("mOk").onclick=$("mCancel").onclick=null; res(v); };
+    $("mOk").onclick = ()=>close(true); $("mCancel").onclick = ()=>close(false);
+  });
+}
+
+// ----- submit
+$("submit").onclick = async () => {
+  const left = answers.filter(a=>a===null).length;
+  let msg = left ? `Bạn còn <b>${left}</b> câu chưa trả lời.` : "Bạn đã trả lời đủ 40 câu.";
+  if(await ask("Nộp bài?", msg + "<br>Sau khi nộp sẽ không sửa được đáp án.", "Nộp bài")) submit(false);
+};
+function submit(auto){
+  if(submitted) return; submitted = true;
+  clearInterval(graceTimer); clearInterval(pollTimer);
+  $("status").textContent = "Đã nộp bài – bạn vẫn có thể xem lại video";
+  $("qs").classList.add("locked");
+  document.querySelectorAll("#qs input").forEach(x=>x.disabled = true);
+  let score = 0; const byType = {};
+  Qs.forEach((q,i)=>{
+    const k = L.indexOf(KEY[i]), a = answers[i], ok = a===k;
+    if(ok) score++;
+    byType[q.t] = byType[q.t] || [0,0]; byType[q.t][1]++; if(ok) byType[q.t][0]++;
+    document.querySelectorAll(`#q${i} .opt`).forEach((el,j)=>{ el.classList.remove("sel"); if(j===k) el.classList.add("correct"); else if(j===a) el.classList.add("wrong"); });
+    const nb = $("nav").children[i]; nb.classList.remove("ans","flag"); nb.classList.add(ok?"r-ok":"r-bad");
+    const e = $("e"+i); e.classList.remove("hidden");
+    e.innerHTML = `<b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"Đúng":(a===null?"Chưa trả lời":"Sai")}</b> · Đáp án: <b>${KEY[i]}</b><span class="tag">${esc(q.t)}</span><br>Căn cứ trong bài nghe: <i>“${esc(q.e)}”</i>`;
+  });
+  $("legend").textContent = "Xanh lá: đúng · Đỏ: sai hoặc chưa làm";
+  $("submitrow").classList.add("hidden");
+  const ten = (score/4).toFixed(1).replace(".0","");
+  const typeRows = Object.entries(byType).map(([t,[c,n]])=>`<tr><td>${esc(t)}</td><td>${c}/${n}</td></tr>`).join("");
+  $("result").innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Kết quả</h2>
+    <div class="score">
+      <div class="stat"><b>${score}/40</b><span>Số câu đúng</span></div>
+      <div class="stat"><b>${ten}</b><span>Điểm hệ 10</span></div>
+      <div class="stat"><b>${Math.round(score/40*100)}%</b><span>Tỷ lệ đúng</span></div>
+    </div>
+    <table class="types"><tr><th>Dạng câu hỏi</th><th>Đúng</th></tr>${typeRows}</table>
+    <p style="font-size:14px;color:var(--muted)">Cuộn lên để xem từng câu: đáp án đúng tô xanh, lựa chọn sai tô đỏ, kèm câu trích trong bài nghe.</p>
+    <div class="rowbtns"><button class="btn" id="again" type="button">Làm lại</button><button class="btn ghost" id="toTop" type="button">Xem lại từ câu 1</button></div>
+    <details class="script"><summary>Xem audioscript</summary>${DATA.s.map(l=>`<p class="sline${l.f?" foreign":""}"><span class="who">${esc(l.w)}:</span> ${esc(l.x)}</p>`).join("")}</details>
+  </div>`;
+  $("result").classList.remove("hidden");
+  goTo($("result"));
+  $("again").onclick = ()=> location.reload();
+  $("toTop").onclick = ()=> goTo($("q0"));
+  const st = store.get();
+  st.history.push({date:new Date().toLocaleString("vi-VN"), mode, score});
+  st.history = st.history.slice(-30); store.set(st);
+}
+window.addEventListener("beforeunload", e => { if(answers.some(a=>a!==null) && !submitted){ e.preventDefault(); e.returnValue=""; } });
+})();
+</script>
+</body>
+</html>
