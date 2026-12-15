@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Listening Comprehension 02 – Planet of the Birds</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5f6b7e; --line:#dfe4ec; --bg:#f4f6fa; --card:#fff;
+  --brand:#1f5fae; --brand-soft:#e7f0fb; --ok:#1e8a4c; --ok-soft:#e5f5ec; --bad:#c0392b; --bad-soft:#fbeaea; --warn:#b7791f; --warn-soft:#fdf3e1;
+  --head:56px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+header.top{height:var(--head);background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:600}
+header.top .sub{font-size:13px;opacity:.88}
+.btn{border:0;border-radius:8px;padding:10px 18px;background:var(--brand);color:#fff;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+/* start */
+#start{max-width:720px;margin:28px auto}
+#start h2{margin-top:0;font-size:22px}
+.field{margin:16px 0}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2px solid var(--line);border-radius:10px;padding:14px;background:#fff;text-align:left}
+.mode.sel{border-color:var(--brand);background:var(--brand-soft)}
+.mode b{display:block;margin-bottom:4px}
+.mode span{font-size:13.5px;color:var(--muted)}
+.info{background:var(--brand-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.info ul{margin:6px 0 0;padding-left:20px}
+#history{margin-top:18px;font-size:14px}
+#history table{width:100%;border-collapse:collapse}
+#history td,#history th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+/* split layout */
+#test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:calc(100vh - var(--head))}
+.left{padding:18px;overflow:auto;border-right:1px solid var(--line);background:#fff}
+.right{position:relative;overflow:auto;padding:18px 20px 40px;scroll-behavior:smooth}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.video #player,.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.shield{position:absolute;inset:0;z-index:5;background:transparent}
+.vmsg{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:20px;background:rgba(0,0,0,.82);font-size:15px}
+.vmsg a{color:#9fc6ff}
+.controls{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:18px;flex:none}
+.pbtn:disabled{background:#9db3d4;cursor:not-allowed}
+.track{flex:1;min-width:160px}
+.bar{position:relative;height:8px;background:#e3e8f0;border-radius:4px;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--brand);width:0}
+.times{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
+.status{font-size:13.5px;padding:8px 12px;border-radius:8px;background:var(--bg);margin-top:12px}
+.status.warn{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.panel{margin-top:16px}
+.count{font-weight:600;margin-bottom:8px}
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 0;font-size:13px;position:relative}
+.nav button.ans{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nav button.flag::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#e0a100}
+.nav button.r-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nav button.r-bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.legend{font-size:12.5px;color:var(--muted);margin:8px 0 14px}
+.directions{font-size:14px;margin-bottom:14px}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;scroll-margin-top:12px}
+.q.hl{box-shadow:0 0 0 2px var(--brand)}
+.qhead{display:flex;justify-content:space-between;gap:10px}
+.qtext{font-weight:600;margin-bottom:8px}
+.flagbtn{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12px;padding:3px 8px;color:var(--muted);height:fit-content;white-space:nowrap}
+.flagbtn.on{background:#fff6d9;border-color:#e0a100;color:#8a6200}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer;margin:2px 0}
+.opt:hover{background:var(--bg)}
+.opt input{margin-top:4px}
+.opt .l{font-weight:600;width:18px;flex:none}
+.opt.sel{background:var(--brand-soft);border-color:#bcd3f0}
+.opt.correct{background:var(--ok-soft);border-color:#9fd6b6}
+.opt.wrong{background:var(--bad-soft);border-color:#eab0aa}
+.locked .opt{cursor:default}
+.expl{margin-top:8px;font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.expl .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#fff;border:1px solid var(--line);margin-left:6px}
+.submitrow{text-align:center;margin:18px 0}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{flex:1;min-width:110px;background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--brand)}
+.stat span{font-size:13px;color:var(--muted)}
+.types{width:100%;border-collapse:collapse;font-size:14px}
+.types td,.types th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details.script{margin-top:16px}
+details.script summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.sline{font-size:14px;margin:6px 0}
+.sline .who{font-weight:600}
+.sline.foreign{color:var(--muted);font-style:italic}
+.modal{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:12px;padding:22px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@media (max-width:900px){
+  #test{display:block;height:auto}
+  .left{position:sticky;top:0;z-index:10;border-right:0;border-bottom:1px solid var(--line);padding:10px;overflow:visible}
+  .panel,.left .status{display:none}
+  .right{overflow:visible}
+  .modes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Listening Comprehension 02</h1><div class="sub">Planet of the Birds · Video · 40 câu hỏi</div></div>
+  <div class="sub" id="who"></div>
+</header>
+
+<!-- START -->
+<section id="start" class="card">
+  <h2>Luyện nghe hiểu qua video – Planet of the Birds</h2>
+  <div class="info">
+    Bạn sẽ xem một phim tài liệu về cách các loài chim sinh tồn khắp thế giới (video bên trái) và trả lời <b>40 câu hỏi trắc nghiệm</b> (bên phải). Câu hỏi xếp theo đúng thứ tự của video.
+    <ul>
+      <li>Cần có kết nối Internet để xem video.</li>
+      <li>Có thể dừng, tua và xem lại video bao nhiêu lần tùy ý.</li>
+      <li>Đọc lướt vài câu hỏi đầu trước khi bấm phát video.</li>
+      <li>Có thể đánh dấu ★ những câu muốn xem lại.</li>
+    </ul>
+  </div>
+  <button class="btn" id="begin" style="margin-top:16px">Bắt đầu làm bài</button>
+  <div id="history"></div>
+</section>
+
+<!-- TEST -->
+<div id="test" class="hidden">
+  <div class="left">
+    <div class="video">
+      <div id="player"></div>
+      <div class="vmsg hidden" id="vmsg"></div>
+    </div>
+    <div class="status" id="status">Đang tải video…</div>
+    <div class="panel">
+      <div class="count" id="count">Đã làm: 0/40</div>
+      <div class="nav" id="nav"></div>
+      <div class="legend" id="legend">Ô xanh: đã chọn đáp án · Chấm vàng: đánh dấu xem lại</div>
+    </div>
+  </div>
+  <div class="right" id="right">
+    <div class="card directions">
+      <b>Directions:</b> In this test, you will watch a documentary about how birds survive in different environments around the world. There are FORTY questions, and they follow the order of the recording. Answer all the questions on the basis of what is stated or implied by the speakers. For each question, choose the right answer A, B, C or D.
+    </div>
+    <div id="qs"></div>
+    <div class="submitrow" id="submitrow"><button class="btn" id="submit">Nộp bài</button></div>
+    <div id="result" class="hidden"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="box">
+  <h3 id="mTitle"></h3><div id="mBody"></div>
+  <div class="acts"><button class="btn ghost" id="mCancel">Quay lại</button><button class="btn" id="mOk">Đồng ý</button></div>
+</div></div>
+
+<script>
+const DATA = {"q": [{"q": "What is the documentary mainly about?", "o": ["How birds cope with different habitats", "Why many bird species are dying out", "How scientists track migrating birds", "How humans have domesticated wild birds"], "t": "Ý chính", "tv": "Ý chính", "e": "From pole to pole, and all the spaces in between, birds have range."}, {"q": "According to the narrator, what allows birds to succeed in so many different habitats?", "o": ["Their large size and great strength", "Their habit of living in big groups", "Their ability to adapt in many ways", "Their skill at building strong nests"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "How do they thrive in such different environments? It's their genius of versatility."}, {"q": "How does the narrator describe migrating birds?", "o": ["As hunters that stay in one place", "As travellers who follow old routes", "As animals that avoid long flights", "As birds that often lose their way"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "They are the nomads of the sky, following ancient routes that bring them to feed and breed."}, {"q": "Why is winter a hard season for some birds?", "o": ["Their feathers freeze in the cold", "Their nests are destroyed by snow", "Food becomes difficult to locate", "The rivers become too dangerous"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "A tough time for some birds to find food."}, {"q": "How far away is the great gray owl when it listens for its prey?", "o": ["About 50 feet", "About 90 feet", "About 120 feet", "About 160 feet"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "At almost 160 feet away, this great gray owl may seem an unlikely threat."}, {"q": "What allows great gray owls to approach their prey unnoticed?", "o": ["Special feathers that reduce noise", "Excellent eyesight in the dark", "White feathers that match the snow", "Hunting only during snowstorms"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Their unique feathers muffle flapping, so they fly in total silence."}, {"q": "Why are the coots unable to fly away easily?", "o": ["Their wings are wet and heavy", "The eagles are blocking their path", "They are too young to take off", "The water around them has frozen"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "With a runway this frozen over, takeoff for these coots is nearly impossible."}, {"q": "Why do the other eagles suddenly appear in the sky?", "o": ["To hunt the rest of the flock", "To protect their young nearby", "To take food from another bird", "To chase him off their territory"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "They're not here to hunt, but to steal."}, {"q": "What happens at the end of the coot hunt?", "o": ["The first eagle regains its catch", "The coot finally escapes to safety", "The eagles share the meal fairly", "The hunter gives up and leaves"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Our proud hunter is determined to win it back. And he does."}, {"q": "What happens to the river in Gorongosa during the dry season?", "o": ["It disappears completely for months", "Its water becomes very shallow", "It overflows onto nearby plains", "It fills with fish from the sea"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "The river levels drop to only a few inches"}, {"q": "What does the narrator say about the storks, cranes and pelicans?", "o": ["They hunt together as one group", "They fight constantly over fish", "They arrive only every few years", "Each catches fish in its own way"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Each uses a different technique to get the job done."}, {"q": "What does the African fish eagle do before it starts fishing?", "o": ["It waits for the catfish to go", "It steals fish from the pelicans", "It drives away rival eagles", "It circles high above the river"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "First, the fish eagle gets rid of the competition before the hunt."}, {"q": "How does the golden eagle find marmots on the steppe?", "o": ["It sees traces invisible to humans", "It hears them moving underground", "It follows their tracks in the snow", "It listens for their alarm calls"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Some raptors see into the ultraviolet part of the spectrum, which is invisible to us. Urine trails left by his favorite prey glow under the sun's UV rays."}, {"q": "How do the marmots protect themselves from the eagle?", "o": ["They fight back as a large group", "They warn each other of danger", "They hide among rocks and grass", "They freeze and stay very still"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "They're on the alert for the beat of wings above, and their air defense system sets off an alarm."}, {"q": "Why does the golden eagle fail in the end?", "o": ["The marmot is too heavy to carry", "Another eagle steals its catch", "Its feathers are damaged in a fight", "Rain removes the signs of its prey"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "A sudden storm blasts the steppe, and it washes away the urine trails."}, {"q": "What is unusual about the way the secretary bird hunts?", "o": ["It hunts from high in the trees", "It hunts in large family groups", "It hunts while walking on foot", "It hunts mostly along rivers"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Yet, the strange secretary bird chooses to hunt keeping its feet on the ground, sometimes stalking 20 miles a day."}, {"q": "What protects the secretary bird from snake bites?", "o": ["The hard scales on its legs", "The thick feathers on its body", "Its speed when running away", "A natural resistance to venom"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Tough scales on her legs protect her from snake bites."}, {"q": "How does the secretary bird kill its victims?", "o": ["By biting them with her beak", "By crushing them with her feet", "By dropping them from a height", "By hitting them with her wings"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Then, with her dreadful legs and talons, she stomps her victims to death."}, {"q": "What is the purpose of the reddish egret's strange movements?", "o": ["They are meant to attract a mate", "They help him scare off rivals", "They are part of a hunting method", "They keep his feathers dry and clean"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "But his frenetic moves are the key to his clever hunting strategy."}, {"q": "How often do hummingbirds beat their wings?", "o": ["About 20 times a second", "About 30 times a second", "About 40 times a second", "About 50 times a second"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Hummingbirds flap their wings around 50 times a second, allowing them to feed in place."}, {"q": "Why does the hummingbird keep feeding as the storm approaches?", "o": ["It needs a huge amount of energy", "It cannot find shelter in time", "Rain will wash the nectar away", "It is protecting its young nearby"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "If they don't consume double their body weight in calories every day, they won't survive."}, {"q": "What does the narrator say about gannet couples?", "o": ["They change partners every season", "They breed only once in their lives", "They choose mates by their songs", "They stay with one partner for life"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Gannets mate for life, so they better get it right from the beginning."}, {"q": "Why has the four-year-old gannet returned to the colony?", "o": ["To feed his newly hatched chicks", "To look for his first partner", "To escape the Australian winter", "To repair the nest he left behind"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "His flight back to his birthplace to find his first mate."}, {"q": "What is suggested about the young gannet's gift of seaweed?", "o": ["It starts a lasting relationship", "It is taken by an older male", "It is used to build a new nest", "It fails to win the female over"], "t": "Suy luận, hàm ý", "tv": "Suy luận, hàm ý", "e": "She shows only a flicker of interest, and then the moment passes. Awkward."}, {"q": "Why is the kakapo unable to fly?", "o": ["It is overweight from eating too much", "Its wings were injured in a fight", "Its wings are too weak for its weight", "It lives in forests too dense to fly"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "But his wings aren't strong enough to lift him, so he can't fly."}, {"q": "How far away can the kakapo's low booming call be heard?", "o": ["Just over three miles", "About five miles", "About seven miles", "Almost nine miles"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "This low-frequency boom can be heard just over three miles away."}, {"q": "What can be inferred about the young kakapo's night?", "o": ["He finds a mate before dawn", "His display does not succeed", "A predator interrupts his song", "He gives up soon after midnight"], "t": "Suy luận, hàm ý", "tv": "Suy luận, hàm ý", "e": "As dawn approaches, the young Romeo returns home alone."}, {"q": "What is the peahen looking for in a male?", "o": ["A loud and very attractive call", "A safe place to build a nest", "A generous gift of fresh food", "Signs of health and good genes"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "both unfakeable proof of the bird's strength and genetic vigor"}, {"q": "Why does the peacock fold his feathers away?", "o": ["Another bird signals nearby danger", "The peahen loses interest in him", "A rival male enters his territory", "Heavy rain begins to fall on him"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "A far-off peacock call warns of a predator"}, {"q": "Which blue manakin has a real chance of mating?", "o": ["The youngest and fastest dancer", "The dominant, usually oldest male", "The male with the brightest colour", "Any male who dances on his own"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "There is a strict hierarchy amongst the manakins, and the alpha male is often the oldest bird. Only he has a chance of mating."}, {"q": "Why do the other males dance even though they rarely mate?", "o": ["Females only choose group displays", "They are forced to by the alpha", "They want to impress other males", "Dancing keeps them warm at night"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "She won't mate with a lone dancer; apparently, she likes a crowd."}, {"q": "How long can it take a male manakin to become the top bird?", "o": ["Up to 2 years", "Up to 5 years", "Up to 10 years", "Up to 20 years"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "It may take as long as 10 years to become top bird."}, {"q": "How does the male sage grouse make his popping sound?", "o": ["By beating his wings very fast", "By snapping his beak shut loudly", "By stamping his feet on the ground", "By pushing air out of special sacs"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "These are inflatable sacs. They begin with a whistle, then suck the air in, and force it out."}, {"q": "Who is “Johnny Rook”?", "o": ["A seabird that steals fish at sea", "An albatross chick in the colony", "A bird of prey that eats eggs", "A scientist who studies seabirds"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "An egg tumbled from a nest is fair game for Johnny Rook."}, {"q": "What does the albatross father do while the mother waits on the nest?", "o": ["He flies great distances for food", "He guards the nest from Johnny Rook", "He builds a second nest nearby", "He looks after the older chicks"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "He, meanwhile, may be covering thousands of miles on the wing, simply to find food for his brood."}, {"q": "How many prey animals can the peregrine chicks need in a day?", "o": ["As many as 6", "As many as 12", "As many as 20", "As many as 50"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Gaping beaks demand up to a dozen corpses a day."}, {"q": "What does the narrator say about raising chicks in the Antarctic winter?", "o": ["Only the mother looks after the chick", "Chicks are left alone after hatching", "Parents leave before winter begins", "Both parents risk their lives for it"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "Over many months, both parents will come close to paying the ultimate price in order to provide enough for their offspring."}, {"q": "Why do the parents let their chick face the snowstorm alone?", "o": ["Because they are lost at sea", "To find shelter for themselves", "To teach it to cope by itself", "Because the chick is fully grown"], "t": "Mục đích của người nói", "tv": "Mục đích của người nói", "e": "This time, mom and dad let their chick weather it out on his own—a valuable lesson."}, {"q": "How long will the young penguins spend maturing at sea?", "o": ["About one year", "About three years", "About five years", "About ten years"], "t": "Thông tin chi tiết", "tv": "Thông tin chi tiết", "e": "They will spend the next three years or so maturing and waiting their turn for those hard months on the ice."}, {"q": "What does the narrator suggest when the chicks finally jump into the water?", "o": ["Their parents push them into it", "Their courage overcomes their fear", "They are escaping from a predator", "They have learned to fly at last"], "t": "Suy luận, hàm ý", "tv": "Suy luận, hàm ý", "e": "Finally, instinct wins out over fear."}], "k": "abddddbdaabdaabdaaaaacdacddaaacddbccdbdc", "s": [{"w": "Narrator", "x": "Birds. It takes all kinds to survive in habitats the world over. From pole to pole, and all the spaces in between, birds have range. How do they thrive in such different environments? It's their genius of versatility. In the way they dress, the way they move, the way they sing. For birds, variety is not only the spice of life, it's the reason for life. This is the planet of the birds.", "f": 0}, {"w": "Narrator", "x": "They are the nomads of the sky, following ancient routes that bring them to feed and breed. Extraordinary feats of flight combined with unmatched navigational skills take birds to the farthest reaches. Some chasing the seasons.", "f": 0}, {"w": "Narrator", "x": "Winter. A tough time for some birds to find food. Record snowfall along the banks gives deep cover for animals like the vole. They can easily burrow down in the snowpack to nest and forage for food, unseen by eagles above. But some raptors use more than eyes to find prey. At almost 160 feet away, this great gray owl may seem an unlikely threat. But if he listens carefully, he may actually hear the pitter-patter of little feet, no matter how deep the snow. All winter long, great gray owls hunt along the shores using little more than acute hearing to hone in on their prey. Their unique feathers muffle flapping, so they fly in total silence. More stealth than a stealth bomber.", "f": 0}, {"w": "Narrator", "x": "If prey isn't safe under the snow, perhaps the ice. The river's seasonal changes sometimes come as a surprise to ducks and coots. Ice floes have surrounded a flock. With a runway this frozen over, takeoff for these coots is nearly impossible. So they huddle together in tight rafts for safety in numbers. But this is a situation not wasted on a hungry eagle. Today's special: sitting duck. A perfect execution. But things go wrong. Eagles fill the sky. They're not here to hunt, but to steal. He's intimidated and the coot escapes. But not for long. The battle isn't over. Our proud hunter is determined to win it back. And he does. Here, it's every bird for himself. But one way to avoid conflict is to own your strategy.", "f": 0}, {"w": "Narrator", "x": "On the other side of the world, the dry season tightens its grip on Gorongosa, Africa. The river levels drop to only a few inches, and small fish rocket from the water, pursued by ravenous catfish. But their acrobatic escape acts only buy them little time, for the skies darken above them. Thousands of storks, cranes, and pelicans arrive for the annual feast. Each uses a different technique to get the job done. Some stab and impale. Some trawl. Some hunt in packs. Fights do arise, but mostly it's just jealous eyes focused on the African fish eagle. Of all the fishing techniques on display here, none is more impressive than this aerial ambush. First, the fish eagle gets rid of the competition before the hunt. Rivals spar in mid-air. The victor wins fishing rights to a buffet. The fish eagle is part of that elite group of flyers: birds of prey, and raptors. Bursts of speed, stealthy attacks, and their keen eyesight make them the perfect hunters, and some of the deadliest things on wings.", "f": 0}, {"w": "Narrator", "x": "The unbroken landscape of the Asian steppe looks quite colorful to a golden eagle. Some raptors see into the ultraviolet part of the spectrum, which is invisible to us. Urine trails left by his favorite prey glow under the sun's UV rays. Mongolian marmots are easy for him to spot, but the fat rodents have finely tuned defenses. They're on the alert for the beat of wings above, and their air defense system sets off an alarm. This one makes a run for her burrow. Marmots stay underground for hours. They're masters of patience. But two can play that game. While he waits, he settles on some scraps. A sudden storm blasts the steppe, and it washes away the urine trails. The eagle is thwarted, still hungry, and grounded until his wing feathers dry.", "f": 0}, {"w": "Narrator", "x": "For most winged predators, grasslands stretch below them like vast banquets. Yet, the strange secretary bird chooses to hunt keeping its feet on the ground, sometimes stalking 20 miles a day. She may look feather-brained, but she's a skilled assassin with a wicked arsenal. Her powerful legs target reptiles and rodents. She's four foot, with an eagle's body on powerful stilts. Tough scales on her legs protect her from snake bites. Her wings also fend off snakes and fluster prey. Then, with her dreadful legs and talons, she stomps her victims to death. This formidable hunter is the only bird in the world that hunts this way.", "f": 0}, {"w": "Narrator", "x": "At the southernmost tip of Texas, there's another bird that also makes a killing with some fancy footwork. Only the reddish egret does it with a hop. It looks like shameless exhibitionism. But his frenetic moves are the key to his clever hunting strategy. His unpredictable gyrations disturb the fish. His wings create a shady spot that draws the fish in. It looks crazy, but it works.", "f": 0}, {"w": "Narrator", "x": "Birds live in nearly every kind of environment on the planet. They've adapted to each place with extraordinary quirks and characters. In the New World forests, a bird evolved to fly like an insect. It's all about the hover. Hummingbirds flap their wings around 50 times a second, allowing them to feed in place. It's like treading water, but in mid-air and at high speed. Takes a lot of energy. If they don't consume double their body weight in calories every day, they won't survive. Which is why, as a massive storm approaches, this hummer doesn't stop. Most birds cover in rain, but hummers do the opposite. The cooler temperatures increase their metabolic rate, and every drop of nectar is a matter of life or death. As the storm clears, another male horns in on his territory. He defends it with all he's got. Success. A good flower is worth fighting for. Not just for food, but for love. Nectar is a girl's best friend. The gift of a flower will make him very popular with the ladies.", "f": 0}, {"w": "Narrator", "x": "Exchange of gifts is an important part of bird courtship. Usually, it's food, but sometimes it's purely decorative. Gannets mate for life, so they better get it right from the beginning. Gannet breeding season is in full swing. Some birds are here to find a mate, while others are already busy being parents, from newly hatched chicks to newly fledged fluff balls. The colony is raucous with the sounds of new life. One gannet lands on the outskirts of the colony. At four years old, he's going through a rite of passage. His flight back to his birthplace to find his first mate. He's just arrived from winter holiday in Australia, and he's a bit late to the party. With no nest or partner, he has a lot of catching up to do. He observes a curious ritual: seaweed as a gift. Seems to be a kind of foreplay. Might as well give it a go. He finds a piece of unclaimed seaweed and drops it in front of a female. She shows only a flicker of interest, and then the moment passes. Awkward.", "f": 0}, {"w": "Narrator", "x": "When it comes to birds, awkward finds many styles, the kakapo being perhaps the most expressive. The heaviest parrot in the world, the nearly nine-pound kakapo has to choose his branches carefully. This freak of the parrot family is not obese; he's in his prime. But his wings aren't strong enough to lift him, so he can't fly. Like so many others in this world of walking birds, the kakapo has to hike for what he wants. It's midnight, and he arrives at the top of a hill and chooses a site where he makes himself comfortable, in what is called a bowl. He is a newcomer to the kakapo mating ritual, where each male must display his worth all night long to attract a mate. First, he sucks in air, inflating himself like a balloon. Then he begins his serenade. This low-frequency boom can be heard just over three miles away. Then he adds in a blast of perfume for good measure. All this noise and smell would surely attract stealthy nighttime predators, but the kakapo shows no sign of fear in the dark. It's working. A female draws close. He then changes his song to high-pitched squeaks known as \"chings.\" They're supposed to produce irresistible close-range vibes. He waits. He's young and inexperienced, and doesn't know which techniques work and which don't. It appears tonight's efforts don't. As dawn approaches, the young Romeo returns home alone.", "f": 0}, {"w": "Narrator", "x": "While guys are singing throughout the bird world, there is another group that relies on visual attraction. The most fashionable of them all: India's national bird, the peacock. He's up for shaking a little tail feather. And it seems to be working. A peahen comes to check him out. She is looking for the most impressive tail and flamboyant display—both unfakeable proof of the bird's strength and genetic vigor. A far-off peacock call warns of a predator, and his flashy feathers are put away for the next chance encounter. Throughout the bird world, females have high standards and often need more than just fancy feathers.", "f": 0}, {"w": "Narrator", "x": "What's left for a guy to do but dance? In Brazil's Amazon rainforest, colorful blue manakin males have been practicing their dance routine. Now, they're putting it to the test. A female has arrived. The males quickly assemble. There is a strict hierarchy amongst the manakins, and the alpha male is often the oldest bird. Only he has a chance of mating. The others are just the support act. So why do they dance when they have little prospect of mating? It's the female who calls the shots. She won't mate with a lone dancer; apparently, she likes a crowd. So, every male must join a group and wait his turn. It may take as long as 10 years to become top bird. And in that time, a male will have danced for thousands upon thousands of exhausting hours. The alpha male calls an end to the display. The others bow, and he goes to the mating perch. This female is not impressed. Obviously, more practice is required. Back to the training ground.", "f": 0}, {"w": "Narrator", "x": "It's springtime in the United States, and the male sage grouse has just one thing on his mind. No additional training needed here. This guy's got the goods. Early morning finds him literally strutting his stuff. The way to a grouse woman's heart is through her eyes and her ears. Males are uniquely endowed. These are inflatable sacs. They begin with a whistle, then suck the air in, and force it out. The bigger the sacs, the louder the pop. Surprisingly, she seems underwhelmed. But love favors the persistent. Eventually, he gets the girl. With love in the air, they slip behind a bush and get busy.", "f": 0}, {"w": "Narrator", "x": "And when the honeymoon ends, the real work begins. Here, off the coast of South America, up and down the shores, nests are being tended to, bonds renewed, and eggs laid. For the next two months, the couple has only one goal: to keep the egg alive. Someone else has his eye on the eggs, too. Johnny Rook, otherwise known as the striated caracara, has waited through a brutal winter for this bounty. An egg tumbled from a nest is fair game for Johnny Rook. He'll soon have his own clamoring brood to look after. Already, the albatross chicks are hatching in staggering numbers, downy and demanding. With unending patience, the new mother waits for her mate to return from his foraging, until near starvation if she must. He, meanwhile, may be covering thousands of miles on the wing, simply to find food for his brood. He returns, heavy with seafood. After a brief greeting, they transfer parental responsibilities. He fills the chick's belly, and the family is content.", "f": 0}, {"w": "Narrator", "x": "But Johnny Rook is hungry, too. Sometimes, a parent never returns from the sea, and the raptor executes his cruel mercy. But raptors have families to feed as well.", "f": 0}, {"w": "Narrator", "x": "This adolescent bald eagle works its way along the river bluffs in North America, riding the thermals and updrafts, and finds something worth investigating. These peregrine nestlings are exposed and vulnerable. Their mother is out hunting, but hasn't gone too far. She's onto this one. Gaping beaks demand up to a dozen corpses a day. She returns with songbirds. It's a tough job. She's got to make sure her chicks eat and are not eaten. Today, she pulls it off.", "f": 0}, {"w": "Narrator", "x": "But when it comes to parental pair work, there are no tougher parents than the emperor penguins. Every breeding season, for millions of years, this is what they must contend with: bringing up baby in one of the harshest environments on the planet. Antarctica in winter takes guts and a lot of feathers. These wings and torpedo-shaped bodies don't allow them to fly. Over many months, both parents will come close to paying the ultimate price in order to provide enough for their offspring. It is continuous feeding, feeding, feeding. Mom and dad must rotate fishing expeditions until their babies are old enough to fend for themselves. A snowstorm puts fishing on hold. This time, mom and dad let their chick weather it out on his own—a valuable lesson.", "f": 0}, {"w": "Narrator", "x": "It's nearly time for all of them to march to the sea. And Junior needs to put some muscles and flexibility into those wings. Soon, they will propel him through the water as he learns to hunt for food on his own. Underneath the downy surface, adult feathers are growing and arranging themselves for life in the water. The kids don't know it yet, but the adults are pretty much finished. They've done their job. Drawn to the sea, the chicks keep on trucking toward this forbidden zone: the water. But it's not easy to tell if you're going the right way. There it is. The dark, mysterious place where mom and dad get all that food. Somehow, instinct tells these chicks their destiny lies in the ocean. But right now, it's a terrifying prospect. There go the adults. Thanks for everything. Once the chicks jump in, they'll head out in the direction of New Zealand, then catch a current towards South America. They will spend the next three years or so maturing and waiting their turn for those hard months on the ice. Finally, instinct wins out over fear. Sometimes, there's nothing to do but go for it. It's a big leap into the unknown, and fortune favors the bold. These wings sure are great in the water. But sometimes, you just can't help wishing you could fly.", "f": 0}]};
+const VIDEO_ID = "ufvC32TOBmc";
+(function(){
+"use strict";
+const L = "ABCD";
+const KEY = DATA.k.split("").map((c,i)=>L[(c.charCodeAt(0)-97-i*3%4+8)%4]);
+const Qs = DATA.q;
+const STORE = "listening_comprehension_02_v1";
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(STORE)) || {history:[]}; }catch(e){ return {history:[]}; } },
+  set(v){ try{ localStorage.setItem(STORE, JSON.stringify(v)); }catch(e){} }
+};
+const $ = id => document.getElementById(id);
+let mode = "practice", answers = Array(40).fill(null), flags = Array(40).fill(false);
+let player = null, ready = false, started = false, ended = false, submitted = false;
+let graceTimer = null, graceLeft = 300, pollTimer = null, lastT = 0;
+
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ----- start screen
+(function renderHistory(){
+  const h = store.get().history;
+  if(!h.length) return;
+  $("history").innerHTML = "<p><b>Kết quả các lần làm trước (lưu trên máy này)</b></p><table><tr><th>Ngày</th><th>Điểm</th></tr>" +
+    h.slice(-8).reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${r.score}/40</td></tr>`).join("") + "</table>";
+})();
+
+$("begin").onclick = () => {
+  $("start").classList.add("hidden"); $("test").classList.remove("hidden");
+  loadPlayer();
+};
+
+// ----- YouTube player
+function showVideoMsg(html){ $("vmsg").innerHTML = html; $("vmsg").classList.remove("hidden"); }
+const watchUrl = "https://www.youtube.com/watch?v=" + VIDEO_ID;
+function loadPlayer(){
+  if(location.protocol === "file:"){
+    $("status").innerHTML = "Lưu ý: YouTube có thể không phát video khi mở file trực tiếp từ máy. Nếu video báo lỗi, hãy mở bài qua trang web (ví dụ VSTEP-HUB).";
+  }
+  window.onYouTubeIframeAPIReady = createPlayer;
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = () => { $("status").textContent = "Không tải được video. Hãy kiểm tra kết nối Internet."; showVideoMsg(`Không tải được trình phát YouTube.<a href="${watchUrl}" target="_blank" rel="noopener">Mở video trên YouTube</a>`); };
+  document.head.appendChild(s);
+}
+function createPlayer(){
+  const exam = false;
+  player = new YT.Player("player", {
+    videoId: VIDEO_ID,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: { controls: exam?0:1, disablekb: exam?1:0, fs: exam?0:1, rel:0, modestbranding:1, playsinline:1, iv_load_policy:3, start:0,
+      origin: location.protocol.startsWith("http") ? location.origin : undefined },
+    events: {
+      onReady: () => {
+        ready = true;
+        if(location.protocol !== "file:") $("status").textContent = "Dùng nút điều khiển của YouTube để dừng, tua hoặc xem lại.";
+      },
+      onError: e => {
+        const why = (e.data===101||e.data===150) ? "Chủ sở hữu không cho phép phát video này trên trang khác."
+                  : (e.data===153) ? "YouTube chặn phát khi mở file trực tiếp từ máy. Hãy mở bài qua trang web (http/https)."
+                  : "Video không phát được (mã lỗi " + e.data + ").";
+        showVideoMsg(`${why}<a href="${watchUrl}" target="_blank" rel="noopener">Mở video trên YouTube trong tab mới</a>`);
+        $("status").textContent = why;
+      }
+    }
+  });
+}
+
+// ----- questions
+function buildQuestions(){
+  $("qs").innerHTML = Qs.map((q,i)=>`
+    <div class="q" id="q${i}">
+      <div class="qhead"><div class="qtext">${i+1}. ${esc(q.q)}</div><button class="flagbtn" data-f="${i}" type="button">★ Xem lại</button></div>
+      ${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"><span class="l">${L[j]}.</span><span>${esc(o)}</span></label>`).join("")}
+      <div class="expl hidden" id="e${i}"></div>
+    </div>`).join("");
+  $("nav").innerHTML = Qs.map((_,i)=>`<button type="button" data-n="${i}">${i+1}</button>`).join("");
+  $("qs").addEventListener("change", e => {
+    if(submitted) return;
+    const i = +e.target.name.slice(1); answers[i] = +e.target.value; refresh(i);
+  });
+  $("qs").addEventListener("click", e => {
+    const f = e.target.closest(".flagbtn"); if(!f || submitted) return;
+    const i = +f.dataset.f; flags[i] = !flags[i]; f.classList.toggle("on", flags[i]); refresh(i);
+  });
+  $("nav").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const el = $("q"+b.dataset.n); goTo(el);
+  });
+}
+function goTo(el){
+  const r = $("right");
+  if(getComputedStyle($("test")).display === "grid") r.scrollTop = el.offsetTop - 12;
+  else el.scrollIntoView({behavior:"smooth"});
+  el.classList.add("hl"); setTimeout(()=>el.classList.remove("hl"), 1200);
+}
+function refresh(i){
+  const nb = $("nav").children[i];
+  nb.classList.toggle("ans", answers[i]!==null); nb.classList.toggle("flag", flags[i]);
+  document.querySelectorAll(`#q${i} .opt`).forEach((el,j)=>el.classList.toggle("sel", answers[i]===j));
+  $("count").textContent = `Đã làm: ${answers.filter(a=>a!==null).length}/40`;
+}
+buildQuestions();
+
+// ----- modal
+function ask(title, body, okText){
+  return new Promise(res=>{
+    $("mTitle").textContent = title; $("mBody").innerHTML = body; $("mOk").textContent = okText || "Đồng ý";
+    $("modal").classList.remove("hidden");
+    const close = v => { $("modal").classList.add("hidden"); $("mOk").onclick=$("mCancel").onclick=null; res(v); };
+    $("mOk").onclick = ()=>close(true); $("mCancel").onclick = ()=>close(false);
+  });
+}
+
+// ----- submit
+$("submit").onclick = async () => {
+  const left = answers.filter(a=>a===null).length;
+  let msg = left ? `Bạn còn <b>${left}</b> câu chưa trả lời.` : "Bạn đã trả lời đủ 40 câu.";
+  if(await ask("Nộp bài?", msg + "<br>Sau khi nộp sẽ không sửa được đáp án.", "Nộp bài")) submit(false);
+};
+function submit(auto){
+  if(submitted) return; submitted = true;
+  clearInterval(graceTimer); clearInterval(pollTimer);
+  $("status").textContent = "Đã nộp bài – bạn vẫn có thể xem lại video";
+  $("qs").classList.add("locked");
+  document.querySelectorAll("#qs input").forEach(x=>x.disabled = true);
+  let score = 0; const byType = {};
+  Qs.forEach((q,i)=>{
+    const k = L.indexOf(KEY[i]), a = answers[i], ok = a===k;
+    if(ok) score++;
+    byType[q.t] = byType[q.t] || [0,0]; byType[q.t][1]++; if(ok) byType[q.t][0]++;
+    document.querySelectorAll(`#q${i} .opt`).forEach((el,j)=>{ el.classList.remove("sel"); if(j===k) el.classList.add("correct"); else if(j===a) el.classList.add("wrong"); });
+    const nb = $("nav").children[i]; nb.classList.remove("ans","flag"); nb.classList.add(ok?"r-ok":"r-bad");
+    const e = $("e"+i); e.classList.remove("hidden");
+    e.innerHTML = `<b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"Đúng":(a===null?"Chưa trả lời":"Sai")}</b> · Đáp án: <b>${KEY[i]}</b><span class="tag">${esc(q.t)}</span><br>Căn cứ trong bài nghe: <i>“${esc(q.e)}”</i>`;
+  });
+  $("legend").textContent = "Xanh lá: đúng · Đỏ: sai hoặc chưa làm";
+  $("submitrow").classList.add("hidden");
+  const ten = (score/4).toFixed(1).replace(".0","");
+  const typeRows = Object.entries(byType).map(([t,[c,n]])=>`<tr><td>${esc(t)}</td><td>${c}/${n}</td></tr>`).join("");
+  $("result").innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Kết quả</h2>
+    <div class="score">
+      <div class="stat"><b>${score}/40</b><span>Số câu đúng</span></div>
+      <div class="stat"><b>${ten}</b><span>Điểm hệ 10</span></div>
+      <div class="stat"><b>${Math.round(score/40*100)}%</b><span>Tỷ lệ đúng</span></div>
+    </div>
+    <table class="types"><tr><th>Dạng câu hỏi</th><th>Đúng</th></tr>${typeRows}</table>
+    <p style="font-size:14px;color:var(--muted)">Cuộn lên để xem từng câu: đáp án đúng tô xanh, lựa chọn sai tô đỏ, kèm câu trích trong bài nghe.</p>
+    <div class="rowbtns"><button class="btn" id="again" type="button">Làm lại</button><button class="btn ghost" id="toTop" type="button">Xem lại từ câu 1</button></div>
+    <details class="script"><summary>Xem audioscript</summary>${DATA.s.map(l=>`<p class="sline${l.f?" foreign":""}"><span class="who">${esc(l.w)}:</span> ${esc(l.x)}</p>`).join("")}</details>
+  </div>`;
+  $("result").classList.remove("hidden");
+  goTo($("result"));
+  $("again").onclick = ()=> location.reload();
+  $("toTop").onclick = ()=> goTo($("q0"));
+  const st = store.get();
+  st.history.push({date:new Date().toLocaleString("vi-VN"), mode, score});
+  st.history = st.history.slice(-30); store.set(st);
+}
+window.addEventListener("beforeunload", e => { if(answers.some(a=>a!==null) && !submitted){ e.preventDefault(); e.returnValue=""; } });
+})();
+</script>
+</body>
+</html>
