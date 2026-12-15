@@ -7,6 +7,39 @@
 <link rel="stylesheet" href="kieu.css">
 <link rel="icon" href="logo.png">
 <style>
+/* --- Ô biểu tượng chọn khối (bấm để xem bài của khối đó) --- */
+.khoi-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.khoi-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  font: inherit; cursor: pointer; color: var(--chu);
+  background: var(--the); border: 1px solid var(--vien); border-radius: 16px;
+  padding: 14px 8px 12px; box-shadow: var(--khoi-bong, none);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.khoi-tab:hover { transform: translateY(-2px); border-color: var(--chinh); }
+.khoi-tab:focus-visible { outline: 2px solid var(--chinh); outline-offset: 2px; }
+.khoi-tab .tab-icon {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; padding: 16px;
+  color: var(--icon-net, var(--chinh));
+  background: var(--icon-sen, var(--chinh-nhat, rgba(255,255,255,.12)));
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+.khoi-tab .tab-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.khoi-tab .tab-ten { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.khoi-tab .tab-dem { font-size: 12px; color: var(--phu); }
+.khoi-tab[aria-selected="true"] {
+  background: var(--khoi-nen, var(--chinh)); color: var(--khoi-chu, #fff);
+  border-color: var(--khoi-vien, var(--chinh)); transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+.khoi-tab[aria-selected="true"] .tab-dem { color: inherit; opacity: .85; }
+.khoi-tabs.dang-tim .khoi-tab[aria-selected="true"] { background: var(--the); color: var(--chu); border-color: var(--vien); transform: none; box-shadow: var(--khoi-bong, none); }
+@media (max-width: 600px) {
+  .khoi-tabs { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .khoi-tab { padding: 10px 4px; border-radius: 12px; }
+  .khoi-tab .tab-icon { width: 44px; height: 44px; padding: 12px; }
+  .khoi-tab .tab-ten { font-size: 12.5px; }
+}
 /* --- Các khối bài tập --- */
 .khoi-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .khoi-nav a {
@@ -89,7 +122,7 @@
   <a class="gioi-thieu" href="phieu-danh-gia.html">Phiếu chấm chi tiết Nói &amp; Viết (mẫu) <span class="gt-mui" aria-hidden="true">→</span></a>
 
   <input id="oTim" class="tim" type="search" placeholder="Search exercises…" aria-label="Search exercises">
-  <nav id="khoiNav" class="khoi-nav" aria-label="Sections"></nav>
+  <nav id="khoiNav" class="khoi-tabs" role="tablist" aria-label="Exercise sections"></nav>
   <div id="dsKhoi"></div>
   <p id="thongBao" class="thong-bao">Loading exercises…</p>
 </main>
@@ -133,6 +166,28 @@
   var KHOI_KHAC = { id: "khac", ten: "More exercises", icon: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>' };
   var khung = document.getElementById("dsKhoi");
   var nav = document.getElementById("khoiNav");
+  // Chưa bấm ô nào thì chỉ hiện các ô biểu tượng; mở link có #khoi-... thì mở sẵn khối đó
+  var khoiChon = (function () {
+    var h = (location.hash || "").replace(/^#khoi-/, "");
+    return (h && h !== location.hash) ? h : "";
+  })();
+
+  function apDungKhoi() {
+    if (vietTat(oTim.value)) return;            // đang tìm kiếm: locTheoTuKhoa quyết định
+    Array.prototype.forEach.call(khung.querySelectorAll(".khoi"), function (sec) {
+      sec.style.display = sec.id === "khoi-" + khoiChon ? "" : "none";
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll(".khoi-tab"), function (b) {
+      var on = b.dataset.khoi === khoiChon;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+  function chonKhoi(id) {
+    khoiChon = (khoiChon === id) ? "" : id;     // bấm lại ô đang mở thì thu gọn
+    try { history.replaceState(null, "", khoiChon ? "#khoi-" + khoiChon : location.pathname + location.search); } catch (e) {}
+    apDungKhoi();
+  }
 
   // Xếp bài vào khối: xét TÊN BÀI trước, chỉ khi tên bài không có chữ nào khớp mới xét tên file.
   // Trong mỗi lần xét, chữ của kỹ năng (Listening/Reading/Speaking/Writing) được ưu tiên hơn chữ FULL/4 SKILLS.
@@ -175,11 +230,17 @@
         '<h2></h2><span class="dem-khoi">' + bai.length + (bai.length === 1 ? " exercise" : " exercises") + '</span></div>';
       sec.querySelector("h2").textContent = k.ten;
 
-      var lien = document.createElement("a");
-      lien.href = "#khoi-" + k.id;
-      lien.innerHTML = '<i class="bt-nho" aria-hidden="true">' + k.icon + '</i><span></span><b>' + bai.length + '</b>';
-      lien.querySelector("span").textContent = k.ten.replace(/^VSTEP /, "");
-      nav.appendChild(lien);
+      var nut = document.createElement("button");
+      nut.type = "button"; nut.className = "khoi-tab"; nut.dataset.khoi = k.id;
+      nut.setAttribute("role", "tab"); nut.setAttribute("aria-controls", "khoi-" + k.id);
+      nut.innerHTML = '<span class="tab-icon" aria-hidden="true">' + k.icon + '</span><span class="tab-ten"></span>' +
+        '<span class="tab-dem">' + bai.length + (bai.length === 1 ? " exercise" : " exercises") + '</span>';
+      nut.querySelector(".tab-ten").textContent = k.ten.replace(/^VSTEP /, "");
+      nut.addEventListener("click", function () {
+        if (oTim.value) { oTim.value = ""; locTheoTuKhoa(); }
+        chonKhoi(k.id);
+      });
+      nav.appendChild(nut);
 
       if (!bai.length) {
         var trong = document.createElement("p");
@@ -207,6 +268,8 @@
       }
       khung.appendChild(sec);
     });
+    if (khoiChon && !document.getElementById("khoi-" + khoiChon)) khoiChon = "";
+    apDungKhoi();
     locTheoTuKhoa();
   }
 
@@ -259,11 +322,19 @@
         li.style.display = hien ? "" : "none";
         if (hien) con++;
       });
-      sec.style.display = !q || con ? "" : "none";
+      sec.style.display = con ? "" : "none";
     });
-    nav.style.display = q ? "none" : "";
+    nav.classList.toggle("dang-tim", !!q);
+    if (!q) apDungKhoi();
   }
   oTim.addEventListener("input", locTheoTuKhoa);
+  nav.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var ds = Array.prototype.slice.call(nav.querySelectorAll(".khoi-tab"));
+    var i = ds.indexOf(document.activeElement); if (i < 0) return;
+    var n = ds[(i + (e.key === "ArrowRight" ? 1 : ds.length - 1)) % ds.length];
+    n.focus(); n.click(); e.preventDefault();
+  });
 })();
 </script>
 </body>
