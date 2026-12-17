@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSTEP SPEAKING TEST 06</title>
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#ffffff; --surface-2:#faf8f3; --ink:#1d2433; --muted:#5b6474; --line:#e3ddd0;
+  --accent:#1f4e79; --accent-ink:#ffffff; --accent-soft:#e6eef7;
+  --ok:#1e7b4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#a85f00; --warn-soft:#fff1d6;
+  --node:#4a4f58; --node-2:#6f7480; --node-3:#9a9ea7; --sel:#dbe7f3;
+  --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 16px rgba(20,30,50,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171d; --surface:#1d2129; --surface-2:#191c23; --ink:#e8e6e1; --muted:#9aa3b2; --line:#2e3440;
+    --accent:#8fb8e8; --accent-ink:#0f1620; --accent-soft:#1f2a3a;
+    --ok:#5cc28a; --ok-soft:#173022; --bad:#f08a80; --bad-soft:#3a1d1b; --warn:#f0b860; --warn-soft:#382a12;
+    --node:#c9ced8; --node-2:#a3a9b5; --node-3:#7d8390; --sel:#22324a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.brand{font-weight:700;white-space:nowrap}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.skills{display:flex;gap:6px;flex:1 1 auto;flex-wrap:wrap}
+.sk{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line)}
+.sk i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--line);color:var(--muted)}
+.sk.now{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.sk.now i{background:var(--accent);color:var(--accent-ink)}
+.sk.done{color:var(--ok)} .sk.done i{background:var(--ok);color:#fff}
+.timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:5px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.danger{background:var(--bad-soft);color:var(--bad)}
+.subbar{border-top:1px solid var(--line);background:var(--surface)}
+.subbar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:600}
+.tab:hover{background:var(--surface-2);color:var(--ink)}
+.tab.active{background:var(--accent);color:var(--accent-ink)}
+.tab small{font-weight:500;opacity:.8;margin-left:4px}
+.spacer{flex:1}
+
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;border-radius:10px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:13px 28px;font-size:17px;border-radius:12px}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 8px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 48px}
+.center{max-width:860px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+.p-label{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.2;margin:0 0 8px}
+h2.serif{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.order{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.order div{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.order b{display:block;color:var(--accent)}
+.order span{display:block;font-size:13px;color:var(--muted)}
+.order em{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.rules{margin:0 0 18px;padding-left:20px}
+.rules li{margin-bottom:6px}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:600;margin:0 0 18px}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 18px}
+.field label{font-weight:600;font-size:14px}
+.field input{padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.check{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-weight:600}
+
+/* MCQ */
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .stem{font-weight:600;margin-bottom:8px;display:flex;gap:8px}
+.q .stem .n{color:var(--accent);flex:0 0 auto}
+.q .quote{font-style:italic;background:var(--surface-2);border-left:3px solid var(--warn);padding:8px 12px;margin:0 0 8px;border-radius:0 8px 8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;color:var(--ink)}
+.opt:hover{border-color:var(--accent)}
+.opt b{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.opt.on{background:var(--sel);border-color:var(--accent)}
+.opt.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)} .opt.right b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)} .opt.wrong b{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.mark{font-size:13px;font-weight:700;margin-left:6px;white-space:nowrap}
+.mark.ok{color:var(--ok)} .mark.no{color:var(--bad)}
+.ev{margin-top:6px;font-size:14px;background:var(--surface-2);border-radius:8px;padding:8px 12px;color:var(--muted)}
+.ev b{color:var(--ink)}
+.part-head{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:6px 0 12px}
+.part-head h3{margin:0 0 4px;color:var(--accent);font-size:17px}
+.part-head p{margin:0;font-size:14px}
+.group-head{font-weight:700;margin:14px 0 4px;color:var(--ink)}
+.group-head span{font-weight:500;color:var(--muted)}
+.palette{display:flex;flex-wrap:wrap;gap:5px}
+.palette button{width:32px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;padding:0}
+.palette button.ans{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.palette button.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.palette button.w{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* listening audio bar */
+.abar{position:sticky;top:var(--topH,60px);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.abar .main{flex:1;min-width:0}
+.abar .st{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.track{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s linear}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.vol input{width:90px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px}
+.eq i{width:3px;background:var(--accent);animation:eq 1s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.resume{margin-bottom:12px;padding:12px 16px;background:var(--warn-soft);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--warn);font-weight:600}
+
+/* listening split */
+.lsplit{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+.apanel{text-align:center;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.aicon{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 10px}
+.atext{font-weight:700;font-size:15px;min-height:24px}
+.track.big{height:8px;margin:12px 0 6px}
+.atime{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);margin-bottom:10px}
+.apanel .vol{justify-content:center}
+.anote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.ldir summary{cursor:pointer;font-weight:600;font-size:14px}
+.ldir p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.palette.big{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.palette.big button{width:auto;height:40px;border-radius:9px;font-size:15px}
+.q.flash{background:var(--accent-soft);border-radius:10px;transition:background .3s}
+/* reading split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pane{position:sticky;top:calc(var(--topH,60px) + 12px);height:calc(100vh - var(--topH,60px) - 28px);overflow:auto;padding:20px 22px}
+body.fit .wrap{padding:12px 16px 0}
+body.fit .pane{height:calc(100vh - var(--topH,60px) - 24px);margin-bottom:0}
+body.fit{overflow:hidden}
+.passage h3{margin:0 0 6px;color:var(--accent);font-size:15px;letter-spacing:.5px}
+.passage .ptitle{font-family:Georgia,serif;font-size:20px;font-weight:700;text-align:center;margin:0 0 10px}
+.passage p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.75;text-align:justify;margin:0 0 12px}
+.passage p .num{font-family:"Segoe UI",sans-serif;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 5px;margin-right:6px}
+.ref{font-weight:700;text-decoration:underline;text-decoration-color:var(--warn);text-underline-offset:3px}
+.ref sup{font-family:"Segoe UI",sans-serif;font-size:10px;color:#fff;background:var(--warn);border-radius:3px;padding:0 3px;margin-left:2px}
+.slot{font-family:"Segoe UI",sans-serif;font-size:12px;font-weight:700;color:var(--warn);border:1.5px solid var(--warn);border-radius:4px;padding:0 4px;margin:0 2px}
+
+/* writing */
+.wsplit{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.prompt .time-tip{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-soft);padding:3px 10px;border-radius:999px;margin:0 0 14px}
+.prompt .instr{font-weight:700;margin:0 0 12px}
+.prompt .source{font-family:Georgia,serif;font-size:17px;line-height:1.75;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.prompt .source.email{border-left:4px solid var(--accent)}
+.prompt .source .mail-head{font-family:"Segoe UI",sans-serif;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.prompt .source.book{font-style:italic}
+.prompt .source p{margin:0 0 10px} .prompt .source p:last-child{margin:0}
+.prompt .task-q{font-weight:700;font-size:17px;margin:0 0 10px}
+.prompt .req{font-size:14.5px;color:var(--muted);margin:0}
+.editor{display:flex;flex-direction:column;gap:10px}
+.ed-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ed-head h3{margin:0;font-size:16px}
+.wc-pill{padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.wc-pill.low{background:var(--warn-soft);color:var(--warn)} .wc-pill.ok{background:var(--ok-soft);color:var(--ok)}
+textarea.essay{min-height:calc(100vh - 300px);width:100%;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);color:var(--ink);font-family:Georgia,serif;font-size:17px;line-height:1.75;outline:none}
+textarea.essay:focus{border-color:var(--accent)}
+
+/* speaking */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.task{min-height:420px}
+.task h2{font-family:Georgia,serif;font-size:26px;margin:0 0 4px}
+.task .sub{color:var(--muted);margin:0 0 18px}
+.topic{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;background:var(--surface-2)}
+.topic h3{margin:0 0 10px;font-size:18px;color:var(--accent)}
+.qlist{margin:0;padding-left:22px;font-size:18px;line-height:1.6}
+.qlist li{margin-bottom:6px}
+.situation{font-family:Georgia,serif;font-size:20px;line-height:1.65;margin:0 0 18px}
+.situation b,.topic-line b{font-family:"Segoe UI",sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.option{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-weight:600;background:var(--surface-2)}
+.option i{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.topic-line{font-family:Georgia,serif;font-size:22px;margin:0 0 18px}
+.mindmap{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:22px 26px;align-items:center;position:relative;padding:8px 0}
+.mm{border-radius:10px;padding:12px 14px;text-align:center;font-size:16px;position:relative;z-index:1}
+.mm.center{grid-column:2;grid-row:2;background:var(--node);color:var(--surface);font-weight:700;font-size:19px;padding:20px 14px}
+.mm.n1{grid-column:2;grid-row:1;background:var(--node-2);color:var(--surface)}
+.mm.n2{grid-column:1;grid-row:2;background:var(--node-2);color:var(--surface)}
+.mm.n3{grid-column:2;grid-row:3;background:var(--node-3);color:var(--surface)}
+.mm.n4{grid-column:3;grid-row:2;background:var(--surface);color:var(--muted);border:2px dashed var(--node-3);font-style:italic}
+.mindmap::before{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:3px;background:var(--node-3);transform:translateX(-50%)}
+.mindmap::after{content:"";position:absolute;top:50%;left:10%;right:10%;height:3px;background:var(--node-3);transform:translateY(-50%)}
+.followup .qlist{font-size:19px}
+.reminder{font-size:14px;color:var(--muted);margin:0 0 16px;padding:8px 12px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--line)}
+.timer-card{position:sticky;top:calc(var(--topH,60px) + 16px);text-align:center}
+.phase{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.phase.prep{background:var(--warn-soft);color:var(--warn)} .phase.answer{background:var(--accent-soft);color:var(--accent)} .phase.over{background:var(--ok-soft);color:var(--ok)}
+.ring{width:200px;height:200px;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{stroke:var(--line)}
+.ring .fill{transition:stroke-dashoffset .25s linear}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring.prep .fill{stroke:var(--warn)} .ring.prep .num{color:var(--warn)}
+.ring.answer .fill{stroke:var(--accent)} .ring.answer .num{color:var(--accent)}
+.ring.low .fill{stroke:var(--bad)} .ring.low .num{color:var(--bad)}
+.ring.over .fill{stroke:var(--ok)} .ring.over .num{color:var(--ok);font-size:28px}
+.hint{margin:14px 0 4px;color:var(--muted);font-size:14px;min-height:42px}
+
+
+/* ghi âm */
+.recbox{margin:6px 0 10px;text-align:center}
+.recbox audio,.recrow audio{width:100%;max-width:100%}
+.recon{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--bad)}
+.recdot{width:12px;height:12px;border-radius:50%;background:var(--bad);animation:recblink 1s infinite}
+@keyframes recblink{50%{opacity:.25}}
+.lvl{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:220px}
+.lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .1s linear}
+.recok{font-weight:700;color:var(--ok)}
+.micwarn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;text-align:left;line-height:1.5}
+.micwarn a{color:inherit;font-weight:700}
+.miccheck{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface-2);margin:0 0 18px}
+.miccheck h3{margin:0 0 6px;font-size:16px}
+.miccheck .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.miccheck .lvl{flex:1;min-width:140px;margin:0;max-width:none}
+.recrow{display:grid;grid-template-columns:220px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--surface-2)}
+.recrow b{display:block}
+@media (max-width:700px){.recrow{grid-template-columns:1fr}}
+
+/* results */
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.score{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-2)}
+.score h3{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.score .big{font-size:32px;font-weight:800;color:var(--accent);line-height:1.1}
+.score .big small{font-size:15px;color:var(--muted);font-weight:600}
+.score p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.essay-out{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface-2);font-family:Georgia,serif;font-size:16px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word;max-height:360px;overflow:auto;margin:0 0 6px}
+.meta{font-size:13px;color:var(--muted);margin:0 0 16px}
+
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,25,.5);display:grid;place-items:center;padding:16px;z-index:60}
+.modal{background:var(--surface);border-radius:16px;padding:24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px;font-size:20px}
+.modal p{margin:0 0 18px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;z-index:70}
+
+@media (max-width:900px){
+  .order,.scores{grid-template-columns:1fr 1fr}
+  .split,.wsplit,.exam,.lsplit{grid-template-columns:1fr}
+  .pane{position:static;height:auto;max-height:none}
+  body.fit{overflow:auto} body.fit .pane{height:auto} body.fit .wrap{padding:12px 16px 40px}
+  .timer-card{order:-1;position:static}
+  .options{grid-template-columns:1fr}
+  .mindmap{grid-template-columns:1fr;gap:10px}
+  .mindmap::before,.mindmap::after{display:none}
+  .mm.center,.mm.n1,.mm.n2,.mm.n3,.mm.n4{grid-column:1;grid-row:auto}
+  .mm.center{order:-1}
+  textarea.essay{min-height:340px}
+  h1{font-size:26px}
+  .card{padding:18px 14px}
+}
+@media print{ .top,.actions,.no-print{display:none!important} body{background:#fff} .card{box-shadow:none} }
+
+.tests{display:grid;grid-template-columns:1fr;gap:14px}
+.tcard{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.tc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tc-head b{font-size:20px;color:var(--accent);letter-spacing:.5px}
+.tc-topic{margin:0;font-size:14px;color:var(--muted);flex:1}
+.tc-act{display:flex;gap:8px;flex-wrap:wrap}
+.st{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.st.now{background:var(--warn-soft);color:var(--warn)}
+.st.done{background:var(--ok-soft,#e3f1e8);color:var(--ok)}
+@media (max-width:700px){.tests{grid-template-columns:1fr}}
+.spdone{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.spdone .meta{margin:0;font-size:12.5px;text-align:center}
+.btn.dl{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-inner">
+    <div class="brand">VSTEP SPEAKING TEST 06<small id="brandSub">Speaking · 4 phần</small></div>
+  </div>
+  <div class="subbar hidden" id="subbar"><div class="subbar-inner" id="subbarInner"></div></div>
+</header>
+<div class="wrap" id="app"></div>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h3 id="mTitle"></h3><p id="mText"></p>
+  <div class="actions"><button class="btn" id="mCancel">Quay lại</button><button class="btn primary" id="mOk">Đồng ý</button></div></div></div>
+<script>
+const TESTS = [
+ { code:"06", parts:[
+  { id:1, name:"Part 1: Social Interaction", prep:0, answer:180,
+    html:`<p class="sub">Answer the questions about the two topics below.</p>
+      <div class="topic"><h3>Let’s talk about transport.</h3><ol class="qlist">
+        <li>How do you usually travel to school or work?</li>
+        <li>What do you like or dislike about public transport in your city?</li>
+        <li>Do you think people should cycle more often? Why/why not?</li></ol></div>
+      <div class="topic"><h3>Let’s talk about friends.</h3><ol class="qlist">
+        <li>Do you prefer having a few close friends or many friends? Why?</li>
+        <li>How did you meet your best friend?</li>
+        <li>How often do you keep in touch with your old friends, and how?</li></ol></div>` },
+  { id:2, name:"Part 2: Solution Discussion", prep:60, answer:180,
+    html:`<p class="situation"><b>Situation</b>There are serious traffic jams around your school every morning and afternoon, and many students arrive late. Three solutions have been suggested: providing a school bus service, creating a car-free zone near the school gates, and having different classes start and finish at different times. Which solution do you think is the best?</p>
+      <div class="options">
+        <div class="option"><i>OPTION 1</i>Providing a school bus service</div>
+        <div class="option"><i>OPTION 2</i>Creating a car-free zone near the school gates</div>
+        <div class="option"><i>OPTION 3</i>Having classes start and finish at different times</div>
+      </div>` },
+  { id:3, name:"Part 3: Topic Development", prep:60, answer:180,
+    html:`<p class="topic-line"><b>Topic</b>School violence can be reduced in several ways.</p>
+      <div class="mindmap" role="img" aria-label="Mind map: Ways to reduce school violence – stricter school rules, counselling services for students, closer cooperation with parents, your own ideas">
+        <div class="mm n1">stricter school rules</div>
+        <div class="mm n2">counselling services for students</div>
+        <div class="mm center">Ways to reduce school violence</div>
+        <div class="mm n4">[your own ideas]</div>
+        <div class="mm n3">closer cooperation with parents</div>
+      </div>` },
+  { id:4, name:"Part 4: Follow-up Questions", prep:0, answer:120,
+    html:`<div class="followup"><p class="reminder">Topic: School violence can be reduced in several ways.</p>
+      <ol class="qlist">
+        <li>What are the main causes of violence among students?</li>
+        <li>Do you think social media makes school violence worse? Why/why not?</li>
+        <li>What should a student do if he or she sees a classmate being bullied?</li></ol></div>` } ] }
+];
+
+const STORE = "vstep-speaking-test-06-v2";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fresh = () => ({ name:"", view:"home", cur:null, T: TESTS.map(() => ({ part:0, started:false, done:false, rec:{}, doneAt:null })) });
+function load(){ try{ const s = JSON.parse(localStorage.getItem(STORE)); return s && s.T && s.T.length === TESTS.length ? s : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+let S = load() || fresh();
+
+function setTopH(){ document.documentElement.style.setProperty("--topH", $("top").offsetHeight + "px"); }
+window.addEventListener("resize", setTopH);
+function subbar(html){ if(html){ $("subbarInner").innerHTML = html; $("subbar").classList.remove("hidden"); } else $("subbar").classList.add("hidden"); setTopH(); }
+let modalOk = null;
+function confirmBox(t, txt, ok, fn, danger){ $("mTitle").textContent=t; $("mText").innerHTML=txt; $("mOk").textContent=ok; $("mOk").className="btn "+(danger?"danger":"primary"); modalOk=fn; $("modal").classList.remove("hidden"); }
+function closeModal(){ $("modal").classList.add("hidden"); modalOk=null; }
+$("mCancel").onclick = closeModal;
+$("mOk").onclick = () => { const f = modalOk; closeModal(); if(f) f(); };
+function toast(m){ const d=document.createElement("div"); d.className="toast"; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+
+/* ========================= ÂM BÁO ========================= */
+let actx = null;
+function audioOn(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state === "suspended") actx.resume(); }catch(e){ actx = null; } }
+function beep(pattern){
+  if(!actx || ($("soundOn") && !$("soundOn").checked)) return;
+  let t = actx.currentTime + 0.02;
+  pattern.forEach(([f,d,g]) => { const o=actx.createOscillator(), gn=actx.createGain(); o.type="sine"; o.frequency.value=f;
+    gn.gain.setValueAtTime(0.0001,t); gn.gain.exponentialRampToValueAtTime(0.35,t+0.02); gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(gn).connect(actx.destination); o.start(t); o.stop(t+d+0.05); t += d + (g||0.08); });
+}
+const beepStart = () => beep([[880,0.25]]), beepEnd = () => beep([[660,0.3],[660,0.3],[523,0.6]]);
+
+/* ========================= GHI ÂM ========================= */
+const REC = { stream:null, rec:null, key:"", blobs:{}, wav:{}, analyser:null, err:"", lvlT:null, onDone:null };
+const IN_FRAME = (() => { try{ return window.top !== window.self; }catch(e){ return true; } })();
+const rk = (t,i) => t + "-" + i;
+function recMime(){
+  if(!window.MediaRecorder) return "";
+  for(const m of ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"]){ try{ if(MediaRecorder.isTypeSupported(m)) return m; }catch(e){} }
+  return "";
+}
+async function ensureMic(){
+  if(REC.stream && REC.stream.active) return true;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ REC.err = "unsupported"; return false; }
+  try{
+    REC.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+    REC.err = "";
+    try{ audioOn(); const src = actx.createMediaStreamSource(REC.stream); REC.analyser = actx.createAnalyser(); REC.analyser.fftSize = 1024; src.connect(REC.analyser); }catch(e){ REC.analyser = null; }
+    return true;
+  }catch(e){ REC.err = (e && e.name) || "denied"; return false; }
+}
+function micLevel(){
+  if(!REC.analyser) return 0;
+  const a = new Uint8Array(REC.analyser.fftSize); REC.analyser.getByteTimeDomainData(a);
+  let s = 0; for(let i=0;i<a.length;i++){ const v = (a[i]-128)/128; s += v*v; }
+  return Math.min(1, Math.sqrt(s/a.length)*4);
+}
+function micErrHtml(){
+  const why = REC.err === "unsupported" ? "Trình duyệt này không hỗ trợ ghi âm. Hãy dùng Chrome, Edge hoặc Safari bản mới."
+    : "Chưa được phép dùng micro. Hãy bấm vào biểu tượng ổ khoá/micro trên thanh địa chỉ, chọn <b>Cho phép</b> rồi bấm “Thử lại”.";
+  return `<div class="micwarn">⚠ ${why}${IN_FRAME ? `<br>Nếu trang đề đang nằm trong một khung của website, hãy <a href="${esc(location.href)}" target="_blank" rel="noopener">mở đề ở tab riêng</a> để ghi âm (bài làm vẫn được giữ nguyên).` : ""}</div>`;
+}
+const IDBR = { db:null };
+function idb(){ return new Promise(res => { if(IDBR.db) return res(IDBR.db); try{ const r = indexedDB.open("vstep-recordings", 1); r.onupgradeneeded = () => r.result.createObjectStore("rec"); r.onsuccess = () => { IDBR.db = r.result; res(IDBR.db); }; r.onerror = () => res(null); }catch(e){ res(null); } }); }
+async function recPut(k, blob){ const db = await idb(); if(!db) return; try{ db.transaction("rec","readwrite").objectStore("rec").put(blob, STORE+"#"+k); }catch(e){} }
+async function recGet(k){
+  if(REC.blobs[k]) return REC.blobs[k];
+  const db = await idb(); if(!db) return null;
+  return new Promise(res => { try{ const q = db.transaction("rec").objectStore("rec").get(STORE+"#"+k); q.onsuccess = () => { if(q.result) REC.blobs[k] = q.result; res(q.result || null); }; q.onerror = () => res(null); }catch(e){ res(null); } });
+}
+async function recClear(t){
+  TESTS[t].parts.forEach((p,i) => { delete REC.blobs[rk(t,i)]; delete REC.wav[rk(t,i)]; });
+  const db = await idb(); if(!db) return;
+  try{ const st = db.transaction("rec","readwrite").objectStore("rec"); TESTS[t].parts.forEach((p,i) => st.delete(STORE+"#"+rk(t,i))); }catch(e){}
+}
+async function recStart(t, i){
+  recStop();
+  const ok = await ensureMic();
+  if(spMode !== "answer" || spOpen !== rk(t,i)) return;
+  if(!ok){ recUI(); return; }
+  const mime = recMime(), chunks = [], k = rk(t,i);
+  let r;
+  try{ r = new MediaRecorder(REC.stream, mime ? { mimeType:mime, audioBitsPerSecond:64000 } : {}); }
+  catch(e){ try{ r = new MediaRecorder(REC.stream); }catch(e2){ REC.err = "unsupported"; recUI(); return; } }
+  r.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+  r.onstop = () => {
+    const blob = new Blob(chunks, { type: r.mimeType || mime || "audio/webm" });
+    if(blob.size > 0){ REC.blobs[k] = blob; delete REC.wav[k]; recPut(k, blob); S.T[t].rec[i] = true; save(); }
+    if(REC.rec === r) REC.rec = null;
+    const f = REC.onDone; REC.onDone = null; if(f) f(k); else recUI();
+  };
+  REC.rec = r; REC.key = k; r.start(1000); recUI();
+}
+function recStop(cb){
+  const r = REC.rec;
+  if(r && r.state !== "inactive"){ REC.onDone = cb || null; try{ r.stop(); }catch(e){ REC.rec = null; if(cb) cb(REC.key); } }
+  else if(cb) cb(REC.key);
+}
+function recUI(doneKey){
+  const box = $("recBox"); if(!box) return;
+  clearInterval(REC.lvlT);
+  if(REC.rec && REC.rec.state === "recording"){
+    box.innerHTML = `<div class="recon"><span class="recdot"></span>Đang ghi âm</div><div class="lvl"><i id="lvlFill"></i></div>`;
+    REC.lvlT = setInterval(() => { const f = $("lvlFill"); if(f) f.style.width = Math.round(micLevel()*100) + "%"; }, 120);
+  } else if(REC.err && spMode === "answer"){
+    box.innerHTML = micErrHtml() + `<button class="btn ghost" id="micRetry" style="margin-top:8px">Thử lại</button>`;
+    $("micRetry").onclick = () => { const [t,i] = spOpen.split("-").map(Number); recStart(t,i); };
+  } else if(doneKey && REC.blobs[doneKey]){
+    const pi = Number(doneKey.split("-")[1]);
+    box.innerHTML = `<div class="recok">✓ Đã ghi âm Phần ${pi+1}</div><div class="meta" style="margin:4px 0 6px">Nghe lại phần vừa nói:</div><div id="miniPlay">Đang chuẩn bị…</div>`;
+    recWav(doneKey).then(b => { const m = $("miniPlay"); if(m) m.innerHTML = b ? `<audio controls preload="metadata" src="${URL.createObjectURL(b)}"></audio>` : `<i>Không phát lại được bản ghi này.</i>`; });
+  } else box.innerHTML = "";
+}
+/* WAV 16 kHz mono: nghe và tải được trên mọi máy */
+const WAV_RATE = 16000;
+async function blobToPCM(blob){
+  const buf = await blob.arrayBuffer();
+  audioOn(); const ctx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  const ab = await new Promise((res, rej) => { const p = ctx.decodeAudioData(buf.slice(0), res, rej); if(p && p.then) p.then(res, rej); });
+  const len = Math.max(1, Math.ceil(ab.duration * WAV_RATE));
+  const off = new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1, len, WAV_RATE);
+  const src = off.createBufferSource(); src.buffer = ab; src.connect(off.destination); src.start(0);
+  const out = await off.startRendering();
+  return out.getChannelData(0);
+}
+function pcmToWav(parts){
+  const total = parts.reduce((n,p) => n + p.length, 0);
+  const b = new ArrayBuffer(44 + total*2), v = new DataView(b);
+  const ws = (o,s) => { for(let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); };
+  ws(0,"RIFF"); v.setUint32(4, 36 + total*2, true); ws(8,"WAVE"); ws(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24, WAV_RATE, true); v.setUint32(28, WAV_RATE*2, true); v.setUint16(32,2,true); v.setUint16(34,16,true); ws(36,"data"); v.setUint32(40, total*2, true);
+  let o = 44; for(const p of parts) for(let i=0;i<p.length;i++){ const s = Math.max(-1, Math.min(1, p[i])); v.setInt16(o, s < 0 ? s*0x8000 : s*0x7FFF, true); o += 2; }
+  return new Blob([b], { type:"audio/wav" });
+}
+async function recPCM(k){ const blob = await recGet(k); if(!blob) return null; if(REC.wav[k] && REC.wav[k].pcm) return REC.wav[k].pcm; try{ const pcm = await blobToPCM(blob); REC.wav[k] = { pcm }; return pcm; }catch(e){ return null; } }
+async function recWav(k){
+  if(REC.wav[k] && REC.wav[k].blob) return REC.wav[k].blob;
+  const pcm = await recPCM(k);
+  if(!pcm) return await recGet(k);
+  const w = pcmToWav([pcm]); REC.wav[k].blob = w; return w;
+}
+function nameSlug(){ return (S.name||"hoc_vien").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"") || "hoc_vien"; }
+function extOf(blob){ const t = (blob && blob.type) || ""; return t.includes("wav") ? "wav" : t.includes("mp4") ? "m4a" : t.includes("ogg") ? "ogg" : "webm"; }
+function saveBlob(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+const fmtSec = s => Math.floor(s/60) + ":" + String(Math.round(s%60)).padStart(2,"0");
+
+/* ========================= TRANG CHÍNH ========================= */
+function micBlock(){
+  return `<div class="miccheck"><h3>🎙 Kiểm tra micro trước khi thi</h3><p class="meta" style="margin:0 0 10px">Bấm “Bật micro”, chọn <b>Cho phép</b> khi trình duyệt hỏi, rồi nói thử: thanh màu xanh chuyển động là micro hoạt động tốt.</p>
+    <div class="row"><button class="btn" id="micBtn">Bật micro</button><div class="lvl"><i id="micLvl"></i></div><span id="micStat" class="meta">Chưa bật</span></div><div id="micErr"></div></div>`;
+}
+async function micOn(){
+  audioOn();
+  const ok = await ensureMic();
+  if(!$("micStat")) return ok;
+  $("micStat").textContent = ok ? "Micro đã sẵn sàng" : "Chưa dùng được micro"; $("micStat").style.color = ok ? "var(--ok)" : "var(--warn)";
+  $("micErr").innerHTML = ok ? "" : micErrHtml(); $("micBtn").textContent = ok ? "Micro đang bật" : "Thử lại";
+  clearInterval(REC.lvlT); if(ok) REC.lvlT = setInterval(() => { const f = $("micLvl"); if(f) f.style.width = Math.round(micLevel()*100) + "%"; else clearInterval(REC.lvlT); }, 120);
+  return ok;
+}
+function testStatus(t){
+  const T = S.T[t], n = Object.keys(T.rec||{}).length;
+  if(T.done) return `<span class="st done">✓ Đã hoàn thành · ${n}/4 phần có bản ghi</span>`;
+  if(T.started) return `<span class="st now">Đang làm · Phần ${T.part+1}</span>`;
+  return `<span class="st">Chưa làm</span>`;
+}
+function renderHome(){
+  S.view = "home"; save(); subbar(""); $("brandSub").textContent = "Speaking · 4 phần";
+  $("app").innerHTML = `<div class="center"><div class="card">
+    <p class="p-label">VSTEP Speaking · Bậc 3–5</p>
+    <h1>VSTEP SPEAKING TEST 06</h1>
+    <p class="lead">Đề thi Nói VSTEP gồm 4 phần, làm liên tục trong khoảng 12 phút, đúng thời gian của bài thi thật. Chủ đề: <b>giao thông, bạn bè và bạo lực học đường</b>.</p>
+    <div class="order">
+      <div><b>Phần 1</b><span>Social Interaction</span><em>Trả lời 3'</em></div>
+      <div><b>Phần 2</b><span>Solution Discussion</span><em>Chuẩn bị 1' · Trả lời 3'</em></div>
+      <div><b>Phần 3</b><span>Topic Development</span><em>Chuẩn bị 1' · Trả lời 3'</em></div>
+      <div><b>Phần 4</b><span>Follow-up Questions</span><em>Trả lời 2'</em></div>
+    </div>
+    <ul class="rules">
+      <li>Phần 1 và Phần 4 <b>không có thời gian chuẩn bị</b>. Phần 2 và Phần 3 có <b>1 phút chuẩn bị</b>, hết giờ trang tự chuyển sang thời gian trả lời.</li>
+      <li>Có chuông báo khi bắt đầu trả lời và khi hết giờ. Hết giờ, phần thi tự kết thúc. Đã sang phần sau thì không quay lại phần trước.</li>
+      <li><b>Bài nói được ghi âm tự động</b> trong thời gian trả lời. Hết mỗi phần em nghe lại được. Làm xong đề, em có thể nghe lại cả 4 phần và <b>tải bài nói về để gửi giáo viên</b>.</li>
+      <li>Nên dùng tai nghe có micro hoặc ngồi ở nơi yên tĩnh. Không tải lại trang khi đang làm: phần đang làm sẽ phải bắt đầu lại từ đầu.</li>
+    </ul>
+    <div class="field"><label for="nameIn">Họ và tên học viên</label><input id="nameIn" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" value="${esc(S.name||"")}"></div>
+    ${micBlock()}
+    <h3 style="margin:4px 0 10px">Bắt đầu làm bài</h3>
+    <div class="tests">${TESTS.map((T,t) => `<div class="tcard">
+      <div class="tc-head"><b>ĐỀ ${T.code}</b>${testStatus(t)}</div>
+      <p class="tc-topic">${esc(T.parts[2].html.match(/<\/b>([^<]+)<\/p>/)[1])}</p>
+      <div class="tc-act">${S.T[t].done
+        ? `<button class="btn primary" data-res="${t}">🎧 Nghe lại &amp; tải bài nói</button><button class="btn" data-redo="${t}">Làm lại</button>`
+        : `<button class="btn primary" data-go="${t}">${S.T[t].started ? "Tiếp tục Đề " + T.code : "Làm Đề " + T.code}</button>`}</div></div>`).join("")}</div>
+  </div></div>`;
+  $("nameIn").oninput = () => { S.name = $("nameIn").value.trim(); save(); };
+  $("micBtn").onclick = micOn;
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = async () => {
+    const t = +b.dataset.go; S.name = $("nameIn").value.trim(); save();
+    const ok = (REC.stream && REC.stream.active) ? true : await micOn();
+    const go = () => { clearInterval(REC.lvlT); S.cur = t; S.view = "exam"; S.T[t].started = true; save(); openSpeakPart(t, S.T[t].part); };
+    if(ok) go(); else confirmBox("Chưa bật được micro", "Nếu bắt đầu ngay, bài nói sẽ <b>không được ghi âm</b>. Em vẫn muốn làm bài?", "Vẫn bắt đầu", go, true);
+  });
+  document.querySelectorAll("[data-res]").forEach(b => b.onclick = () => renderResult(+b.dataset.res));
+  document.querySelectorAll("[data-redo]").forEach(b => b.onclick = () => {
+    const t = +b.dataset.redo;
+    confirmBox(`Làm lại Đề ${TESTS[t].code}?`, "Các bản ghi âm của đề này sẽ bị xoá khỏi máy. Hãy tải bài nói về trước nếu cần giữ lại.", "Làm lại", () => { S.T[t] = { part:0, started:false, done:false, rec:{}, doneAt:null }; save(); recClear(t); renderHome(); }, true);
+  });
+  window.scrollTo(0,0); setTopH();
+}
+
+/* ========================= LÀM BÀI ========================= */
+const RC = 2*Math.PI*52;
+let spMode = "idle", spEnd = 0, spTotal = 0, spTick = null, spOpen = "";
+function partTabs(t, i){ return `<b>Đề ${TESTS[t].code} · Phần thi Nói</b><span class="spacer"></span>${TESTS[t].parts.map((p,k)=>`<span class="tab${k===i?" active":""}${k<i?" past":""}" style="cursor:default">Phần ${p.id}</span>`).join("")}`; }
+function openSpeakPart(t, i){
+  S.cur = t; S.T[t].part = i; spOpen = rk(t,i); save();
+  audioOn();
+  const P = TESTS[t].parts[i];
+  $("brandSub").textContent = `Đề ${TESTS[t].code}`;
+  subbar(partTabs(t, i));
+  $("app").innerHTML = `<div class="exam"><article class="card task"><p class="p-label">Đề ${TESTS[t].code} · Phần ${P.id} / 4</p><h2>${P.name}</h2>${P.html}</article>
+    <aside class="card timer-card"><div class="phase" id="phase"></div>
+      <div class="ring" id="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="fill" id="ringFill" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round"/></svg><div class="num" id="num"></div></div>
+      <p class="hint" id="hint"></p><div id="recBox" class="recbox"></div><div id="nextBox"></div>
+      <label style="display:flex;gap:6px;justify-content:center;font-size:13px;color:var(--muted);margin-top:10px"><input type="checkbox" id="soundOn" checked> Chuông báo</label></aside></div>`;
+  $("ringFill").style.strokeDasharray = RC;
+  window.scrollTo(0,0); setTopH();
+  if(P.prep > 0) spPhase("prep", P.prep); else spPhase("answer", P.answer);
+}
+function spPhase(m, secs){
+  const t = S.cur, i = S.T[t].part, P = TESTS[t].parts[i];
+  spMode = m; spTotal = secs; spEnd = Date.now() + secs*1000;
+  $("phase").className = "phase " + m; $("phase").textContent = m === "prep" ? "Thời gian chuẩn bị" : "Thời gian trả lời";
+  $("ring").className = "ring " + m;
+  if(m === "prep"){ $("hint").textContent = "Đọc đề và chuẩn bị ý. Hết 1 phút, trang sẽ tự chuyển sang thời gian trả lời.";
+    $("nextBox").innerHTML = `<button class="btn ghost" id="skipPrep">Bắt đầu trả lời ngay</button>`; $("skipPrep").onclick = () => { beepStart(); spPhase("answer", P.answer); }; }
+  else { $("hint").textContent = "Bắt đầu nói. Hãy trả lời đầy đủ trong thời gian cho phép.";
+    $("nextBox").innerHTML = `<button class="btn ghost" id="endEarly">Kết thúc phần này</button>`;
+    $("endEarly").onclick = () => confirmBox("Kết thúc phần này?", "Em sẽ không quay lại phần này được nữa.", "Kết thúc", () => spEndPart(true));
+    if(P.prep === 0) beepStart(); recStart(t, i); }
+  clearInterval(spTick); spUpdate(); spTick = setInterval(spUpdate, 200);
+}
+function spUpdate(){
+  if(spMode !== "prep" && spMode !== "answer") return;
+  const left = (spEnd - Date.now())/1000, s = Math.max(0, Math.ceil(left));
+  $("num").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
+  $("ringFill").style.strokeDashoffset = RC * (1 - Math.max(0,left)/spTotal);
+  $("ring").classList.toggle("low", left <= 15);
+  if(left <= 0){ if(spMode === "prep"){ beepStart(); spPhase("answer", TESTS[S.cur].parts[S.T[S.cur].part].answer); } else spEndPart(false); }
+}
+function spEndPart(early){
+  clearInterval(spTick); if(!early) beepEnd(); spMode = "over";
+  recStop(k => recUI(k));
+  const t = S.cur, T = S.T[t], last = T.part === TESTS[t].parts.length - 1;
+  $("phase").className = "phase over"; $("phase").textContent = "Hết giờ";
+  $("ring").className = "ring over"; $("num").textContent = "Hết giờ"; $("ringFill").style.strokeDashoffset = 0;
+  $("hint").textContent = last ? `Em đã hoàn thành Đề ${TESTS[t].code}.` : `Phần ${T.part+1} đã kết thúc. Bấm để sang phần tiếp theo.`;
+  if(!last){ T.part++; save(); }
+  else { T.done = true; T.doneAt = Date.now(); S.view = "result"; save(); }
+  $("nextBox").innerHTML = last ? `<div class="spdone"><button class="btn dl" id="spDlAll">⬇ Tải toàn bộ bài nói (.wav)</button><p class="meta">Gộp cả 4 phần thành 1 file để gửi giáo viên.</p><button class="btn primary" id="spNext">Hoàn thành · Nghe lại từng phần</button></div>` : `<button class="btn primary" id="spNext">Sang Phần ${T.part+1} →</button>`;
+  $("spNext").onclick = () => last ? recStop(() => renderResult(t)) : openSpeakPart(t, T.part);
+  if(last) $("spDlAll").onclick = () => recStop(() => dlAllSpeak(t, $("spDlAll")));
+}
+
+/* ========================= KẾT QUẢ ========================= */
+function renderResult(t){
+  S.view = "result"; S.cur = t; save(); clearInterval(REC.lvlT);
+  const T = TESTS[t], other = TESTS.findIndex((x,k) => k !== t && !S.T[k].done);
+  $("brandSub").textContent = `Đề ${T.code}`;
+  subbar(`<b>Đề ${T.code} · Bài nói của em</b><span class="spacer"></span><button class="tab" id="toHome">← Trang chính</button>`);
+  $("app").innerHTML = `<div class="center"><div class="card"><p class="p-label">Hoàn thành Đề ${T.code}</p><h2 class="serif">${S.name ? esc(S.name) : "Bài nói của em"}</h2>
+    <p class="meta" style="margin:0 0 14px">${S.T[t].doneAt ? "Hoàn thành lúc " + new Date(S.T[t].doneAt).toLocaleString("vi-VN") + ". " : ""}Nghe lại bài nói của em. Để gửi giáo viên, bấm <b>“Tải toàn bộ bài nói”</b> (gộp 4 phần thành 1 file .wav) hoặc tải từng phần, rồi gửi file qua Zalo, email hoặc Google Classroom.</p>
+    ${T.parts.map((P,i) => `<div class="recrow"><div><b>${P.name}</b><span class="meta" id="rmeta${i}">Đang tải…</span></div><div id="rplay${i}"></div><div id="ract${i}"></div></div>`).join("")}
+    <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="dlAll">⬇ Tải toàn bộ bài nói Đề ${T.code} (1 file .wav)</button></div>
+    <p class="meta" style="margin-top:10px">Bản ghi chỉ lưu trên máy và trình duyệt này. Hãy tải về trước khi bấm “Làm lại” hoặc xoá dữ liệu trình duyệt.</p>
+    <div class="actions"><button class="btn" id="home2">← Về trang chính</button>${other >= 0 ? `<button class="btn primary" id="nextTest">Làm Đề ${TESTS[other].code} →</button>` : ""}</div>
+  </div></div>`;
+  $("toHome").onclick = $("home2").onclick = () => renderHome();
+  if($("nextTest")) $("nextTest").onclick = () => renderHome();
+  T.parts.forEach(async (P, i) => {
+    const k = rk(t,i), blob = await recGet(k), meta = $("rmeta"+i);
+    if(!meta) return;
+    if(!blob){ meta.textContent = "Không có bản ghi âm"; return; }
+    meta.textContent = "Đang xử lý…";
+    const w = await recWav(k), pcm = REC.wav[k] && REC.wav[k].pcm;
+    if(!$("rmeta"+i)) return;
+    meta.textContent = pcm ? `Thời lượng ${fmtSec(pcm.length/WAV_RATE)}` : "Bản ghi gốc";
+    $("rplay"+i).innerHTML = `<audio controls preload="metadata" src="${URL.createObjectURL(w)}"></audio>`;
+    $("ract"+i).innerHTML = `<button class="btn" id="rdl${i}">⬇ Tải Phần ${i+1}</button>`;
+    $("rdl"+i).onclick = () => saveBlob(w, `VSTEP_Speaking_De${T.code}_${nameSlug()}_Part${i+1}.${extOf(w)}`);
+  });
+  $("dlAll").onclick = () => dlAllSpeak(t, $("dlAll"));
+
+  window.scrollTo(0,0); setTopH();
+}
+
+async function dlAllSpeak(t, btn){
+  const T = TESTS[t]; if(btn){ if(btn.disabled) return; btn.disabled = true; }
+  const old = btn ? btn.textContent : ""; if(btn) btn.textContent = "Đang ghép file…";
+  try{
+    const parts = [], gap = new Float32Array(Math.round(WAV_RATE*1.5)); let n = 0;
+    for(let i=0;i<T.parts.length;i++){ const p = await recPCM(rk(t,i)); if(p){ if(n) parts.push(gap); parts.push(p); n++; } }
+    if(!n) toast("Chưa có bản ghi âm nào để tải");
+    else { saveBlob(pcmToWav(parts), `VSTEP_Speaking_De${T.code}_${nameSlug()}_Full.wav`); if(n < T.parts.length) toast(`Đã tải ${n}/${T.parts.length} phần có bản ghi âm`); }
+  }catch(e){ toast("Không ghép được file, hãy tải từng phần"); }
+  if(btn){ btn.disabled = false; btn.textContent = old; }
+}
+
+/* ========================= ĐIỀU HƯỚNG ========================= */
+window.addEventListener("DOMContentLoaded", () => {
+  const t = S.cur;
+  if(S.view === "exam" && t !== null && S.T[t] && S.T[t].started && !S.T[t].done){
+    openSpeakPart(t, S.T[t].part);
+    toast(`Trang vừa được tải lại: Phần ${S.T[t].part+1} bắt đầu lại từ đầu.`);
+  } else if(S.view === "result" && t !== null && S.T[t] && S.T[t].done) renderResult(t);
+  else renderHome();
+  setTopH();
+});
+
+</script>
+</body>
+</html>
