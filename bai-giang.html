@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn / Giải đề bài thi VSTEP – VSTEP</title>
+<link rel="stylesheet" href="kieu.css">
+<link rel="icon" href="logo.png">
+<style>
+.bg-dau { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 14px; }
+.bg-ve {
+  text-decoration: none; font-size: 14px; font-weight: 600; color: var(--chu);
+  background: var(--the); border: 1px solid var(--vien); border-radius: 999px; padding: 6px 14px;
+}
+.bg-ve:hover { border-color: var(--chinh); }
+.bg-tieu-de {
+  margin: 0 0 14px; font-size: 22px; text-align: center; color: var(--chu);
+  background: var(--khoi-nen, var(--the)); border: 1px solid var(--khoi-vien, var(--vien));
+  border-radius: 14px; padding: 14px 16px;
+}
+.bg-mo-ta { text-align: center; color: var(--phu); margin: -4px 0 16px; font-size: 14px; }
+/* Chế độ xem một bài giảng */
+body.bg-xem { overflow: hidden; }
+</style>
+<script src="giaodien.js"></script>
+</head>
+<body>
+<!-- Chế độ danh sách -->
+<div id="cheDoDanhSach">
+  <header class="dau">
+    <div class="khung">
+      <img class="logo" src="logo.png" alt="VSTEP" style="object-fit:cover;background:none">
+      <div>
+        <h1>VSTEP</h1>
+        <p>Tan.ed</p>
+      </div>
+    </div>
+  </header>
+  <main class="khung">
+    <div class="bg-dau"><a class="bg-ve" href="./">← VSTEP-HUB</a></div>
+    <h2 class="bg-tieu-de">Hướng dẫn / Giải đề bài thi VSTEP</h2>
+    <p class="bg-mo-ta">Bài giảng hướng dẫn làm bài và giải chi tiết các đề thi VSTEP.</p>
+    <input id="oTim" class="tim" type="search" placeholder="Tìm bài giảng…" aria-label="Tìm bài giảng">
+    <ul id="dsBaiGiang" class="ds-bai"></ul>
+    <p id="thongBao" class="thong-bao">Đang tải danh sách bài giảng…</p>
+  </main>
+  <footer>VSTEP</footer>
+</div>
+
+<!-- Chế độ xem một bài giảng -->
+<div id="cheDoXem" hidden>
+  <div class="thanh-tren">
+    <div class="khung">
+      <a class="nut" href="bai-giang.html">← Danh sách bài giảng</a>
+      <h2 id="tenBaiGiang">Đang mở bài giảng…</h2>
+      <span class="dem-nho" id="demXem"></span>
+      <a class="nut" id="moRieng" href="#" target="_blank" rel="noopener">Toàn màn hình</a>
+    </div>
+  </div>
+  <iframe class="bai" id="khungBaiGiang" title="Bài giảng"></iframe>
+</div>
+
+<script src="chung.js"></script>
+<script>
+(function () {
+  var THU_MUC = "baigiang";                       // thư mục chứa các file bài giảng .html
+  var duongDan = function (f) { return THU_MUC + "/" + encodeURIComponent(f); };
+  var khoaXem = function (f) { return ("bg-" + khoaBai(f)).slice(0, 60); };
+
+  function tieuDeTuFile(f) {
+    return fetch(duongDan(f))
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        var m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        var t = m ? m[1].replace(/\s+/g, " ").trim() : "";
+        if (!t) return tenTuFile(f);
+        var tam = document.createElement("textarea"); tam.innerHTML = t; return tam.value;
+      })
+      .catch(function () { return tenTuFile(f); });
+  }
+
+  /* ---------- Chế độ xem một bài giảng ---------- */
+  var bai = new URLSearchParams(location.search).get("bai") || "";
+  if (bai) {
+    document.getElementById("cheDoDanhSach").hidden = true;
+    document.getElementById("cheDoXem").hidden = false;
+    document.body.classList.add("bg-xem");
+    var tieuDe = document.getElementById("tenBaiGiang");
+    if (!/\.html?$/i.test(bai) || /[\/\\]|\.\./.test(bai)) { tieuDe.textContent = "Không tìm thấy bài giảng."; return; }
+    document.getElementById("khungBaiGiang").src = duongDan(bai);
+    document.getElementById("moRieng").href = duongDan(bai);
+    tieuDeTuFile(bai).then(function (t) { tieuDe.textContent = t; document.title = t + " – VSTEP"; });
+    demTang(khoaXem(bai)).then(function (n) {
+      if (n !== null) document.getElementById("demXem").textContent = "Lượt xem: " + dinhDangSo(n);
+    });
+    return;
+  }
+
+  /* ---------- Chế độ danh sách ---------- */
+  var ul = document.getElementById("dsBaiGiang");
+  var tb = document.getElementById("thongBao");
+  var oTim = document.getElementById("oTim");
+  var KHOA_DS = "vstep-bg-ds-" + khongGianDem();
+
+  function layDanhSach() {
+    var kho = layKhoGitHub();
+    if (!kho) return Promise.resolve([]);
+    var cache = null;
+    try { cache = JSON.parse(docTam("localStorage", KHOA_DS) || "null"); } catch (e) {}
+    if (cache && Date.now() - cache.luc < 5 * 60 * 1000) return Promise.resolve(cache.ds);
+    return fetch("https://api.github.com/repos/" + kho.user + "/" + kho.repo + "/contents/" + THU_MUC + "?t=" + Date.now(),
+                 { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function (r) { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (ds) {
+        var ten = ds.filter(function (f) { return f.type === "file" && /\.html?$/i.test(f.name); })
+                    .map(function (f) { return f.name; });
+        return Promise.all(ten.map(function (f) {
+          var cu = cache && cache.ds ? cache.ds.filter(function (x) { return x.file === f; })[0] : null;
+          return cu && cu.title ? cu : tieuDeTuFile(f).then(function (t) { return { file: f, title: t }; });
+        }));
+      })
+      .then(function (ds) { luuTam("localStorage", KHOA_DS, JSON.stringify({ luc: Date.now(), ds: ds })); return ds; })
+      .catch(function () { return cache ? cache.ds : []; });
+  }
+
+  function soDau(f) { var m = /^(\d+)[\s._-]/.exec(f); return m ? parseInt(m[1], 10) : null; }
+  function ve(ds) {
+    ds = ds.slice().sort(function (a, b) {
+      var sa = soDau(a.file), sb = soDau(b.file);
+      if (sa !== null && sb !== null && sa !== sb) return sa - sb;
+      if ((sa === null) !== (sb === null)) return sa === null ? 1 : -1;
+      return (a.title || a.file).localeCompare(b.title || b.file, "vi", { numeric: true, sensitivity: "base" });
+    });
+    ul.innerHTML = "";
+    if (!ds.length) { tb.style.display = ""; tb.textContent = "Chưa có bài giảng nào. Sắp ra mắt!"; return; }
+    tb.style.display = "none";
+    ds.forEach(function (m, i) {
+      var li = document.createElement("li");
+      li.dataset.tim = vietTat(m.file) + " " + vietTat(m.title || "");
+      var a = document.createElement("a");
+      a.href = "bai-giang.html?bai=" + encodeURIComponent(m.file);
+      a.innerHTML = '<span class="so-tt">' + (i + 1) + '</span>' +
+        '<span class="ten-bai"><strong></strong><small>Lượt xem: <span class="dl">…</span></small></span>' +
+        '<span class="nut-lam">Xem</span>';
+      a.querySelector("strong").textContent = m.title || tenTuFile(m.file);
+      var o = a.querySelector(".dl");
+      hienSoNgay(o, khoaXem(m.file));
+      docSoDem(khoaXem(m.file)).then(function (n) { o.textContent = dinhDangSo(n); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    loc();
+  }
+  function loc() {
+    var q = vietTat(oTim.value);
+    Array.prototype.forEach.call(ul.children, function (li) {
+      li.style.display = !q || li.dataset.tim.indexOf(q) !== -1 ? "" : "none";
+    });
+  }
+  oTim.addEventListener("input", loc);
+
+  var cu = null;
+  try { cu = JSON.parse(docTam("localStorage", KHOA_DS) || "null"); } catch (e) {}
+  if (cu && cu.ds && cu.ds.length) ve(cu.ds);
+  layDanhSach().then(ve);
+})();
+</script>
+</body>
+</html>
