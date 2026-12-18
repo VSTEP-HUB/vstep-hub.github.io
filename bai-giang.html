@@ -100,14 +100,15 @@ body.bg-xem { overflow: hidden; }
   var ul = document.getElementById("dsBaiGiang");
   var tb = document.getElementById("thongBao");
   var oTim = document.getElementById("oTim");
-  var KHOA_DS = "vstep-bg-ds-" + khongGianDem();
+  var KHOA_DS = "vstep-bg2-ds-" + khongGianDem();   // đổi khoá để bỏ danh sách cũ đã nhớ
+  var loiTai = false;
 
   function layDanhSach() {
     var kho = layKhoGitHub();
     if (!kho) return Promise.resolve([]);
     var cache = null;
     try { cache = JSON.parse(docTam("localStorage", KHOA_DS) || "null"); } catch (e) {}
-    if (cache && Date.now() - cache.luc < 5 * 60 * 1000) return Promise.resolve(cache.ds);
+    if (cache && cache.ds && cache.ds.length && Date.now() - cache.luc < 2 * 60 * 1000) return Promise.resolve(cache.ds);
     return fetch("https://api.github.com/repos/" + kho.user + "/" + kho.repo + "/contents/" + THU_MUC + "?t=" + Date.now(),
                  { headers: { "Accept": "application/vnd.github+json" } })
       .then(function (r) { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -119,8 +120,8 @@ body.bg-xem { overflow: hidden; }
           return cu && cu.title ? cu : tieuDeTuFile(f).then(function (t) { return { file: f, title: t }; });
         }));
       })
-      .then(function (ds) { luuTam("localStorage", KHOA_DS, JSON.stringify({ luc: Date.now(), ds: ds })); return ds; })
-      .catch(function () { return cache ? cache.ds : []; });
+      .then(function (ds) { if (ds.length) luuTam("localStorage", KHOA_DS, JSON.stringify({ luc: Date.now(), ds: ds })); return ds; })
+      .catch(function () { loiTai = true; return cache && cache.ds ? cache.ds : []; });
   }
 
   function soDau(f) { var m = /^(\d+)[\s._-]/.exec(f); return m ? parseInt(m[1], 10) : null; }
@@ -132,7 +133,7 @@ body.bg-xem { overflow: hidden; }
       return (a.title || a.file).localeCompare(b.title || b.file, "vi", { numeric: true, sensitivity: "base" });
     });
     ul.innerHTML = "";
-    if (!ds.length) { tb.style.display = ""; tb.textContent = "Chưa có bài giảng nào. Sắp ra mắt!"; return; }
+    if (!ds.length) { tb.style.display = ""; tb.textContent = loiTai ? "Chưa tải được danh sách bài giảng. Vui lòng tải lại trang sau ít phút." : "Chưa có bài giảng nào. Sắp ra mắt!"; return; }
     tb.style.display = "none";
     ds.forEach(function (m, i) {
       var li = document.createElement("li");
