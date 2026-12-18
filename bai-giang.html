@@ -90,8 +90,10 @@ body.bg-xem { overflow: hidden; }
     document.getElementById("khungBaiGiang").src = duongDan(bai);
     document.getElementById("moRieng").href = duongDan(bai);
     tieuDeTuFile(bai).then(function (t) { tieuDe.textContent = t; document.title = t + " – VSTEP"; });
+    // Mỗi lần mở bài giảng được tính là 1 lượt làm bài: cộng vào ô Attempts ở trang chủ
+    demTang("lam-bai-tong");
     demTang(khoaXem(bai)).then(function (n) {
-      if (n !== null) document.getElementById("demXem").textContent = "Lượt xem: " + dinhDangSo(n);
+      if (n !== null) document.getElementById("demXem").textContent = "Attempts: " + dinhDangSo(n);
     });
     return;
   }
@@ -141,7 +143,7 @@ body.bg-xem { overflow: hidden; }
       var a = document.createElement("a");
       a.href = "bai-giang.html?bai=" + encodeURIComponent(m.file);
       a.innerHTML = '<span class="so-tt">' + (i + 1) + '</span>' +
-        '<span class="ten-bai"><strong></strong><small>Lượt xem: <span class="dl">…</span></small></span>' +
+        '<span class="ten-bai"><strong></strong><small>Attempts: <span class="dl">…</span></small></span>' +
         '<span class="nut-lam">Xem</span>';
       a.querySelector("strong").textContent = m.title || tenTuFile(m.file);
       var o = a.querySelector(".dl");
